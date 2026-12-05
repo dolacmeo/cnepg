@@ -1,0 +1,1 @@
+{"aliases":["宁波交通"],"days":[{"count":21,"date":"2026-12-04","source":"cnrtv-cn"},{"count":21,"date":"2026-12-05","source":"cnrtv-cn"}],"frequencies":[{"band":"FM","city":"宁波","unit":"MHz","value":93.9}],"gb":"330200","id":"nbjtgb.cn","level":"city","logo":null,"mediaType":"radio","name":"宁波交通广播","number":"3302001003","province":"浙江","schema":"cnepg/channel/v1","status":"active"}

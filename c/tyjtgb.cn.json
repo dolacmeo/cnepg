@@ -1,0 +1,1 @@
+{"aliases":["太原交通"],"days":[{"count":19,"date":"2026-12-04","source":"cnrtv-cn"},{"count":19,"date":"2026-12-05","source":"cnrtv-cn"}],"frequencies":[{"band":"FM","city":"太原","unit":"MHz","value":107.0}],"gb":"140100","id":"tyjtgb.cn","level":"city","logo":null,"mediaType":"radio","name":"太原交通广播","number":"1401001002","province":"山西","schema":"cnepg/channel/v1","status":"active"}

@@ -1,0 +1,1 @@
+{"aliases":["温州交通"],"days":[{"count":21,"date":"2026-12-04","source":"cnrtv-cn"},{"count":21,"date":"2026-12-05","source":"cnrtv-cn"}],"frequencies":[{"band":"FM","city":"温州","unit":"MHz","value":103.9}],"gb":"330300","id":"wzjtgb.cn","level":"city","logo":null,"mediaType":"radio","name":"温州交通广播","number":"3303001004","province":"浙江","schema":"cnepg/channel/v1","status":"active"}

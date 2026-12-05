@@ -1,0 +1,1 @@
+{"aliases":["杭州综合"],"days":[{"count":28,"date":"2026-12-04","source":"cnrtv-cn"},{"count":28,"date":"2026-12-05","source":"cnrtv-cn"}],"frequencies":[{"band":"MW","city":"杭州","unit":"kHz","value":954.0}],"gb":"330100","id":"hzzhgb.cn","level":"city","logo":null,"mediaType":"radio","name":"杭州综合广播","number":"3301001001","province":"浙江","schema":"cnepg/channel/v1","status":"active"}
