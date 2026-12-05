@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: ccsh-iptv-xmltv
+name: CCSH/IPTV（e.xml）
+channel_tier: community
+origin: aggregator
+adapter: xmltv
+url: "https://raw.githubusercontent.com/CCSH/IPTV/main/e.xml.gz"
+days: 1
+coverage: "498 频道"
+priority: 9
+status: pending
+license: 未声明
+probe: ccsh-iptv-xmltv.json
+note: 只 1 天，疑似滞后
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在本机探测记录，不入库）

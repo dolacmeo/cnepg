@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: pts-tw
+name: 公视 PTS
+channel_tier: official
+origin: broadcaster
+adapter: pts
+url: "https://schedule.pts.org.tw/"
+days: 7
+coverage: "1 频道（pts）"
+priority: 2
+status: pilot
+license: 版权归公视
+probe: pts-tw.json
+note: "周表 236 个节目块，article[aria-label]"
+runtime:
+  cors: false
+  render: false
+  throttleMs: 300
+  corsNote: "探测 HTTP 200，无 ACAO 头"

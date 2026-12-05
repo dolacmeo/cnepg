@@ -1,0 +1,11 @@
+{
+  "schema": "cnepg/ops/v1",
+  "cacheTtlMinutes": { "tmp/cnrtv-cache": 26, "tmp/tvmao-cache": 1440 },
+  "tmpMaxMB": 100,
+  "siteKeepDays": 7,
+  "bundleKeepDays": 30,
+  "collectionKeepDays": 7,
+  "proxy": "http://127.0.0.1:7897",
+  "proxyNote": "港澳台源与 GitHub raw 需经本地代理；每日运行器在代理端口可达时才注入 HTTPS_PROXY",
+  "neverTouch": ["dist/archive", "data/probe", "epg"]
+}

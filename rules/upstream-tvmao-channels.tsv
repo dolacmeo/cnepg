@@ -1,0 +1,721 @@
+# feed_id	upstream_id	upstream_name	local_number	local_id	local_name	media_type	evidence	note
+tvmao-zh	program_satellite/SZTV1	深圳卫视	4403000005	szws.cn	深圳卫视	tv	manual	同名在播；本地补录
+tvmao-zh	program/CCTV-CCTV1	CCTV-1综合	0000000001	cctv1.cn	CCTV-1 综合	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV2	CCTV-2财经	0000000002	cctv2.cn	CCTV-2 财经	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV3	CCTV-3综艺	0000000003	cctv3.cn	CCTV-3 综艺	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV4	CCTV-4国际	0000000004	cctv4.cn	CCTV-4 中文国际（亚洲）	tv	contain	自动匹配 0.919（需复核）
+tvmao-zh	program/CCTV-CCTV5	CCTV-5体育	0000000005	cctv5.cn	CCTV-5 体育	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV6	CCTV-6电影	0000000006	cctv6.cn	CCTV-6 电影	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV7	CCTV-7国防军事	0000000007	cctv7.cn	CCTV-7 国防军事	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV8	CCTV-8电视剧	0000000008	cctv8.cn	CCTV-8 电视剧	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV9	CCTV-9纪录	0000000009	cctv9.cn	CCTV-9 纪录	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV10	CCTV-10科教	0000000010	cctv10.cn	CCTV-10 科教	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV11	CCTV-11戏曲	0000000011	cctvopera.cn	CCTV-11 戏曲	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV12	CCTV-12法制	0000000012	cctv12.cn	CCTV-12 社会与法	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV13	CCTV-13新闻	0000000013	cctv13.cn	CCTV-13 新闻	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV15	CCTV-14少儿	0000000014	cctv14.cn	CCTV-14 少儿	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV16	CCTV-15音乐	0000000015	cctv15.cn	CCTV-15 音乐	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTVOLY	CCTV-16奥林匹克	0000000016	cctv16.cn	CCTV-16 奥林匹克	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV17NY	CCTV-17农业	0000000017	cctv17.cn	CCTV-17 农业农村	tv	contain	自动匹配 0.927（需复核）
+tvmao-zh	program/CCTV-CCTVEUROPE	CCTV-4欧洲	0000000023	cctv4europe.cn	CCTV-4 中文国际（欧洲）	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTVAMERICAS	CCTV-4美洲	0000000024	cctv4america.cn	CCTV-4 中文国际（美洲）	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV19	CGTN	0000000025	cgtn.cn	CGTN 英语新闻	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTV18	CGTN 纪录(英)	0000000026	cgtndocumentary.cn	CGTN 纪录	tv	name-norm	自动匹配
+tvmao-zh	program/CCTV-CCTVF	CGTN 法语	0000000028	cgtnfrench.cn	CGTN 法语	tv	name	自动匹配
+tvmao-zh	program/CCTV-CCTVR	CGTN 俄语	0000000029	cgtnrussian.cn	CGTN 俄语	tv	name	自动匹配
+tvmao-zh	program/CETV-CETV1	中国教育	0000000031	cetv1.cn	CETV-1 综合教育	tv	name-norm	自动匹配
+tvmao-zh	program/CETV-CETV2	中教二台	0000000032	cetv2.cn	CETV-2 空中课堂	tv	name-norm	自动匹配
+tvmao-zh	program/CETV-CETV3	中教三台	0000000033	cetv3.cn	CETV-3 北京地面	tv	name-norm	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE14	央视精品	0000000034	cctv8k.cn	CCTV-8K 超高清	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/CETV-CETV4	中教四台	0000000035	cetv4.cn	CETV-4 职业教育	tv	name-norm	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE15	中视购物	0000000800	cctvchinatelevisionshoppingchannel.cn	CCTV-中视购物	tv	name-norm	自动匹配
+tvmao-zh	program_digital/CNRMALL	央广购物	0000000801	yangguangshoppingchannel.cn	央广购物	tv	name	自动匹配
+tvmao-zh	program/BAMC-GLOBALGO	聚鲨环球精选	0000000802	jshqjx.cn	聚鲨环球精选	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-HUANQIUQIGUAN	环球奇观	0000000900	hqqg.cn	环球奇观	tv	name	自动匹配
+tvmao-zh	program_digital/ZGJTPD	中国交通频道	0000000901	zgjt.cn	中国交通	tv	name-norm	自动匹配
+tvmao-zh	program_digital/SITV13	卫生健康	0000000902	cctvhealth.cn	卫生健康	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE1	风云足球	0000000903	cctvstormfootball.cn	风云足球	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE13	高尔夫网球	0000000904	cctvgolftennis.cn	高尔夫·网球	tv	name-norm	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE2	风云音乐	0000000906	cctvstormmusic.cn	风云音乐	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE3	第一剧场	0000000907	dyjc.cn	第一剧场	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE7	怀旧剧场	0000000908	cctvnostalgiatheater.cn	怀旧剧场	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE4	风云剧场	0000000909	cctvstormtheater.cn	风云剧场	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE5	世界地理	0000000910	cctvworldgeography.cn	世界地理	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE6	电视指南	0000000911	cctvtvguide.cn	电视指南	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE8	兵器科技	0000000912	cctvweapontechnology.cn	兵器科技	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE9	女性时尚	0000000913	cctvwomensfashion.cn	女性时尚	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE36	CCTV央视台球	0000000914	cctvbilliards.cn	央视台球	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/NXTV-NXTV6	宁夏家庭影院	0000000915	chchometheater.cn	家庭影院	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program/CHC-CHC3	CHC影迷电影	0000000916	chcfansmoviechannel.cn	影迷电影	tv	contain	自动匹配 0.883（需复核）
+tvmao-zh	program/CHC-CHC1	CHC动作电影	0000000917	chcaction.cn	动作电影	tv	contain	自动匹配 0.883（需复核）
+tvmao-zh	program/CCTVPAYFEE-CCTVLAOGUSHI	CCTV老故事	0000000921	lgs.cn	老故事	tv	name-norm	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVFXZL	发现之旅	0000000922	cndfilmdiscoverychannel.cn	发现之旅	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE33	早期教育	0000000923	cetvearlyeducation.cn	早期教育	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE37	书画频道	0000000925	sh.cn	书画	tv	name-norm	自动匹配
+tvmao-zh	program/BAMC-ZHTCTV	中华特产	0000000927	chinesespecialitychannel.cn	中华特产	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE17	法律服务	0000000932	flfw.cn	法律服务	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE24	留学世界	0000000933	lxsj.cn	留学世界	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE25	青年学苑	0000000934	qnxy.cn	青年学苑	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-DANGJIAO	全国党教	0000000935	qgdj.cn	全国党教	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-PHOTOGRAPHY-CHANNEL	摄影频道	0000000936	sypd.cn	摄影频道	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-YOUERJIAOYU	幼儿教育	0000000937	yejy.cn	幼儿教育	tv	name	自动匹配
+tvmao-zh	program_satellite/BTV1	北京卫视	1100000001	beijingsatellitetv.cn	北京卫视	tv	name	自动匹配
+tvmao-zh	program/BTV-BTV2	北京文艺频道	1100000002	brtvartschannel.cn	北京文艺频道	tv	name	自动匹配
+tvmao-zh	program/BTV-BTV3	北京体育休闲频道	1100000003	bjtyxxpd.cn	北京体育休闲频道	tv	name	自动匹配
+tvmao-zh	program/BTV-BTV4	北京影视频道	1100000004	brtvfilmtelevisionchannel.cn	北京影视频道	tv	name	自动匹配
+tvmao-zh	program/BTV-BTV5	北京财经频道	1100000005	brtvfinancialchannel.cn	北京财经频道	tv	name	自动匹配
+tvmao-zh	program/BTV-BTV7	北京生活频道	1100000006	brtvlifechannel.cn	北京生活频道	tv	name	自动匹配
+tvmao-zh	program/BTV-BTV9	北京新闻频道	1100000007	brtvnewschannel.cn	北京新闻频道	tv	name	自动匹配
+tvmao-zh	program_satellite/BTV10	卡酷少儿	1100000008	brtvkakuchildrenschannel.cn	北京卡酷少儿频道	tv	name-norm	自动匹配
+tvmao-zh	program/BTV-BTV12	BRTV纪实科教	1100000010	bjjskjpd.cn	北京纪实科教频道	tv	manual	电视猫频道名「BRTV纪实科教」= 本地「北京纪实科教频道」（缺别名时自动匹配漏配，先手工映射；别名入库后 --build-map 可复现）
+tvmao-zh	program/BAMC-BAMC9	爱家购物	1100000800	ajgw.cn	爱家购物	tv	name	自动匹配
+tvmao-zh	program/BAMC-BAMC3	优优宝贝	1100000901	yybb.cn	优优宝贝	tv	name	自动匹配
+tvmao-zh	program/BAMC-BAMC4	四海钓鱼	1100000902	sihaifishingchannel.cn	四海钓鱼	tv	name	自动匹配
+tvmao-zh	program/BAMC-BAMC6	环球旅游	1100000903	hqly.cn	环球旅游	tv	name	自动匹配
+tvmao-zh	program/BAMC-BAMC10	弈坛春秋	1100000904	ytcq.cn	弈坛春秋	tv	name	自动匹配
+tvmao-zh	program/BAMC-BAMC11	置业频道	1100000905	zypd.cn	置业频道	tv	name	自动匹配
+tvmao-zh	program/BAMC-BAMC8	京视剧场	1100000906	jsjc.cn	京视剧场	tv	name	自动匹配
+tvmao-zh	program_digital/DOX-CINEMA	DOX院线	1100000907	doxyx.cn	DOX院线	tv	name	自动匹配
+tvmao-zh	program_digital/DOXJC	DOX剧场	1100000908	doxjc.cn	DOX剧场	tv	name	自动匹配
+tvmao-zh	program_digital/DOXXY	DOX新艺	1100000909	doxxy.cn	DOX新艺	tv	name	自动匹配
+tvmao-zh	program_digital/DOXXZ	DOX新知	1100000910	doxxz.cn	DOX新知	tv	name	自动匹配
+tvmao-zh	program_digital/DOXYAQUPD	DOX雅趣	1100000911	doxyq.cn	DOX雅趣	tv	name	自动匹配
+tvmao-zh	program_digital/DOXYH	DOX映画	1100000912	doxyh.cn	DOX映画	tv	name	自动匹配
+tvmao-zh	program_digital/DOXYJ	DOX怡家	1100000913	doxyj.cn	DOX怡家	tv	name	自动匹配
+tvmao-zh	program_digital/DOXYL	DOX英伦	1100000914	doxyl.cn	DOX英伦	tv	name	自动匹配
+tvmao-zh	program_satellite/TJTV1	天津卫视	1200000001	tianjintv.cn	天津卫视	tv	name	自动匹配
+tvmao-zh	program/TJTV-TJTV2	天津新闻频道	1200000002	tjxwpd.cn	天津新闻频道	tv	name	自动匹配
+tvmao-zh	program/TJTV-TJTV3	天津文艺频道	1200000003	tjwypd.cn	天津文艺频道	tv	name	自动匹配
+tvmao-zh	program/TJTV-TJTV4	天津影视频道	1200000004	tjyspd.cn	天津影视频道	tv	name	自动匹配
+tvmao-zh	program/TJTV-TJTV5	天津都市频道	1200000005	tjdspd.cn	天津都市频道	tv	name	自动匹配
+tvmao-zh	program/TJTV-TJTV6	天津体育频道	1200000006	tjtypd.cn	天津体育频道	tv	name	自动匹配
+tvmao-zh	program/TJTV-TJTV7	天津教育频道	1200000007	tjjypd.cn	天津教育频道	tv	name	自动匹配
+tvmao-zh	program_digital/TTCJMALL	三佳购物	1200000800	tjsjgwpd.cn	天津三佳购物频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/HEBEI1	河北卫视	1300000001	hbws.cn	河北卫视	tv	name	自动匹配
+tvmao-zh	program/HEBEI-HEBEI2	河北经济频道	1300000002	hbjjshpd.cn	河北经济生活频道	tv	contain	自动匹配 0.853（需复核）
+tvmao-zh	program/HEBEI-HEBEI3	河北都市频道	1300000003	hbdspd.cn	河北都市频道	tv	name	自动匹配
+tvmao-zh	program/HEBEI-HEBEI4	河北文旅体育频道	1300000004	hbwltypd.cn	河北文旅体育频道	tv	name	自动匹配
+tvmao-zh	program/HEBEI-HEBEI5	河北少儿科教	1300000005	hbsekjpd.cn	河北少儿·科教频道	tv	name-norm	自动匹配
+tvmao-zh	program/HEBEI-HEBEI7	河北三农频道	1300000006	hbsnpd.cn	河北三农频道	tv	name	自动匹配
+tvmao-zh	program/SHIJIAZHUANG-SHIJIAZHUANG1	石家庄新闻综合	1301000001	shijiazhuangcomprehensivenewschannel.cn	石家庄新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHIJIAZHUANG-SHIJIAZHUANG2	石家庄城市服务	1301000002	sjzcsfwpd.cn	石家庄城市服务频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHIJIAZHUANG-SHIJIAZHUANG3	石家庄文化娱乐	1301000003	sjzwhylpd.cn	石家庄文化娱乐频道	tv	name-norm	自动匹配
+tvmao-zh	program/TSSV-TSSV1	唐山新闻频道	1302000001	tsxwzhpd.cn	唐山新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/TSSV-TSSV3	唐山影视频道	1302000003	tsyspd.cn	唐山影视频道	tv	name	自动匹配
+tvmao-zh	program/TSSV-TSSV4	唐山公共频道	1302000004	tsggpd.cn	唐山公共频道	tv	name	自动匹配
+tvmao-zh	program/QINHUANGDAO-QINHUANGDAO1	秦皇岛新闻台	1303000001	qhdxwzhpd.cn	秦皇岛新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/XTTV-XTTV1	邢台新闻综合频道	1305000001	xtzhpd.cn	邢台综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/XTTV-XTTV3	邢台城市生活频道	1305000002	xtcsshpd.cn	邢台城市生活频道	tv	name	自动匹配
+tvmao-zh	program/BDTV-BDTV1	保定新闻频道	1306000001	bdxwzhpd.cn	保定新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/BDTV-BDTV2	保定民生频道	1306000002	bdmspd.cn	保定民生频道	tv	name	自动匹配
+tvmao-zh	program/ZKJTV-ZJKTV1	张家口新闻综合	1307000001	zjkxwzhpd.cn	张家口新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZKJTV-ZJKTV2	张家口公共	1307000002	zjkggpd.cn	张家口公共频道	tv	name-norm	自动匹配
+tvmao-zh	program/CHENGDETV-CHENGDETV1	承德电视台-1	1308000001	cdzhpd.cn	承德综合频道	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program/CZTV-CZTV1	沧州-1	1309000001	czxwzhpd.cn	沧州新闻综合频道	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program/LFTV-LFTV1	廊坊电视台一套	1310000001	langfangcomprehensivenewschannel.cn	廊坊新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/HSBTV-HSBTV1	衡水新闻频道	1311000001	hsxwzhpd.cn	衡水新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HSBTV-HSBTV2	衡水经济科教频道	1311000002	hsjjkjpd.cn	衡水经济科教频道	tv	name	自动匹配
+tvmao-zh	program_satellite/SXTV1	山西卫视	1400000001	shanxitv.cn	山西卫视	tv	name	自动匹配
+tvmao-zh	program_satellite/HHWS	黄河卫视	1400000002	sxhhdstpd.cn	山西黄河电视台频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/SXTV-SXTV2	山西经济与科技	1400000003	sxjjykjpd.cn	山西经济与科技频道	tv	name-norm	自动匹配
+tvmao-zh	program/SXTV-SXTV3	山西影视频道	1400000004	shanxifilmandvideochannel.cn	山西影视频道	tv	name	自动匹配
+tvmao-zh	program/SXTV-SXTV4	山西社会与法治	1400000005	sxshyfzpd.cn	山西社会与法治频道	tv	name-norm	自动匹配
+tvmao-zh	program/SXTV-SXTV5	山西文体生活	1400000007	sxwtshpd.cn	山西文体生活频道	tv	name-norm	自动匹配
+tvmao-zh	program_digital/UGO	优购物	1400000800	ugoshoptv.cn	优购物	tv	name	自动匹配
+tvmao-zh	program/SXTYTV-SXTYTV1	太原新闻频道	1401000001	tyxwzhpd.cn	太原新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/DATONGTV-DATONGTV1	大同新闻综合	1402000001	dtxwzhpd.cn	大同新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/DATONGTV-DATONGTV2	大同公共频道	1402000002	dtggpd.cn	大同公共频道	tv	name	自动匹配
+tvmao-zh	program/DATONGTV-DATONGTV3	大同生活频道	1402000003	dtshpd.cn	大同生活频道	tv	name	自动匹配
+tvmao-zh	program/DATONGTV-DTEDU	大同教育频道	1402000004	dtjy.cn	大同教育	tv	name-norm	自动匹配
+tvmao-zh	program/YQTV-YQTV1	阳泉综合频道	1403000001	yqxwzhpd.cn	阳泉新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/CZTVCA-CZTVCA1	长治新闻综合频道	1404000001	zzxwzhpd.cn	长治新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/CZTVCA-CZTVCA2	长治公共·少儿频道	1404000002	zzggsepd.cn	长治公共·少儿频道	tv	name	自动匹配
+tvmao-zh	program/JCTV-JCTV1	晋城新闻频道	1405000001	jcxwzhpd.cn	晋城新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SXJZTV-XSJZTV1	晋中综合频道	1407000001	jzzhpd.cn	晋中综合频道	tv	name	自动匹配
+tvmao-zh	program/LINFENTV-LINFENTV1	临汾一套	1410000001	lfzhpd.cn	临汾综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/NMGTV-NMGXC	内蒙古宣传频道	1500000008	nmgxwzhpd.cn	内蒙古新闻综合频道	tv	contain	自动匹配 0.890（需复核）
+tvmao-zh	program/HHHTTV-HHHTTV1	呼和浩特新闻综合	1501000001	hhhtxwzhpd.cn	呼和浩特新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HHHTTV-HHHTTV3	呼和浩特影视娱乐	1501000002	hhhtysylpd.cn	呼和浩特影视娱乐频道	tv	name-norm	自动匹配
+tvmao-zh	program_digital/NMGZQ	足球频道	1501000900	zq.cn	足球	tv	name-norm	自动匹配
+tvmao-zh	program/BTTV-BTTV-1	包头新闻综合频道	1502000001	btxwzhpd.cn	包头新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/BTTV-BTTV-2	包头生活服务频道	1502000002	btshfwpdpd.cn	包头生活服务频道	tv	name	自动匹配
+tvmao-zh	program/WUHAITV-WUHAITV1	乌海新闻综合频道	1503000001	whxwzhpd.cn	乌海新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/WUHAITV-WUHAITV2	乌海都市生活频道	1503000002	whdsshpd.cn	乌海都市生活频道	tv	name	自动匹配
+tvmao-zh	program/CHIFENGTV-CHIFENGZH	赤峰综合频道	1504000001	chifengcomprehensivenewschanel.cn	赤峰新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/NMGTLTV-NMGTLTV1	通辽新闻综合频道	1505000001	tlxwzhpd.cn	通辽新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/NMGTLTV-NMGTLTV2	通辽城市服务	1505000002	tlcsfwpd.cn	通辽城市服务频道	tv	name-norm	自动匹配
+tvmao-zh	program/NMGTLTV-NMGTLTV3	通辽蒙语综合	1505000003	tlmyzhpd.cn	通辽蒙语综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/EEDSTV-EEDSTV1	鄂尔多斯汉语综合	1506000001	eedsxwzhpd.cn	鄂尔多斯新闻综合频道	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program/EEDSTV-EEDSTV2	鄂尔多斯蒙语综合	1506000002	eedsmyxwzhpd.cn	鄂尔多斯蒙语新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HLBRTV-HLBRTV4	呼伦贝尔手机电视	1507000001	hlbexwzhpd.cn	呼伦贝尔新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/WLCBTV-WLCBTV1	乌兰察布新闻综合	1509000001	wlcbxwzhpd.cn	乌兰察布新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/WLCBTV-WLCBTV2	乌兰察布经济生活	1509000002	wlcbjjshpd.cn	乌兰察布经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/LNTV1	辽宁卫视	2100000001	liaoningtv.cn	辽宁卫视	tv	name	自动匹配
+tvmao-zh	program/LNTV-LNTV2	辽宁都市频道	2100000002	lndspd.cn	辽宁都市频道	tv	name	自动匹配
+tvmao-zh	program/LNTV-LNTV7	辽宁公共频道	2100000003	lnggpd.cn	辽宁公共频道	tv	name	自动匹配
+tvmao-zh	program/LNTV-LNTV-FINANCE	辽宁经济频道	2100000005	lnjjpd.cn	辽宁经济频道	tv	name	自动匹配
+tvmao-zh	program/LNTV-LNTV6	辽宁生活频道	2100000006	lnshpd.cn	辽宁生活频道	tv	name	自动匹配
+tvmao-zh	program/LNTV-LNTV3	辽宁影视剧频道	2100000007	lnysjpd.cn	辽宁影视剧频道	tv	name	自动匹配
+tvmao-zh	program/LNTV-LNTV8	辽宁北方频道	2100000009	lnbfpd.cn	辽宁北方频道	tv	name	自动匹配
+tvmao-zh	program/LNTV-LNTV4	辽宁宜佳频道	2100000800	lnyjgwpd.cn	辽宁宜佳购物频道	tv	contain	自动匹配 0.853（需复核）
+tvmao-zh	program/LNSY-LNSY1	沈阳新闻频道	2101000001	syxwzhpd.cn	沈阳新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/DALIAN-DLLTGW	大连购物频道	2102000001	dlxwzhpd.cn	大连新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/AHSHANTV-AHSHANTV1	鞍山新闻综合频道	2103000001	asxwzhpd.cn	鞍山新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/AHSHANTV-AHSHANTV2	鞍山生活服务频道	2103000002	asshfwpd.cn	鞍山生活服务频道	tv	name	自动匹配
+tvmao-zh	program/LNFS-LNFS1	抚顺新闻频道	2104000001	fszhpd.cn	抚顺综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/LNFS-LNFS3	抚顺教育频道	2104000002	fsjypd.cn	抚顺教育频道	tv	name	自动匹配
+tvmao-zh	program/BXTV-BXTV1	本溪一套	2105000001	bxzhpd.cn	本溪综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/JINZHOUTV-JINZHOUTV1	锦州一套	2107000001	jzxwzhpd.cn	锦州新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/YKOTV-YKOTV1	营口新闻综合	2108000001	ykxwzhpd.cn	营口新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/FXTV-FXTV1	阜新导视频道	2109000001	fxzhpd.cn	阜新综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/LAYATV-LAYATV1	辽阳新闻综合	2110000001	lyxwzhpd.cn	辽阳新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/PJTV-PJTV11	盘锦新闻综合	2111000001	pjxwzhpd.cn	盘锦新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/PJTV-PJTV12	盘锦都市	2111000002	pjdspd.cn	盘锦都市频道	tv	name-norm	自动匹配
+tvmao-zh	program/TIELING-TIELING1	铁岭综合频道	2112000001	tlxwzhpd-211200.cn	铁岭新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/TIELING-TIELING2	铁岭生活频道	2112000002	tlshpd.cn	铁岭生活频道	tv	name	自动匹配
+tvmao-zh	program/CHYTV-CHYTV1	朝阳公共频道	2113000001	zyxwzhpd.cn	朝阳新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/HLDTV-HLDTV1	葫芦岛新闻综合	2114000001	hldxwzhpd.cn	葫芦岛新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HLDTV-HLDTV2	葫芦岛生活服务	2114000002	hldshfwpd.cn	葫芦岛生活服务频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/JILIN1	吉林卫视	2200000001	jilinsatellitetv.cn	吉林卫视	tv	name	自动匹配
+tvmao-zh	program/AHTCTV-AHTCTV2	天长影视频道	2200000007	jlzypd.cn	吉林长影频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program_satellite/YANBIAN1	延边卫视	2200000008	jlybws.cn	吉林延边卫视	tv	name-norm	自动匹配
+tvmao-zh	program/JILINETV-JLETV	吉林教育	2200000009	jljy.cn	吉林教育	tv	name	自动匹配
+tvmao-zh	program/CTV-CTV1	长春综合	2201000001	cczhpd.cn	长春综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/CTV-CTV2	长春文旅体育	2201000002	ccwltypd.cn	长春文旅体育频道	tv	name-norm	自动匹配
+tvmao-zh	program/CTV-CTV3	长春市民生活	2201000003	ccsmshpd.cn	长春市民生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/JLCTV-JLCTV1	吉林市新闻频道	2202000001	jlsxwzhpd.cn	吉林市新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/JLCTV-JLCTV2	吉林市科教频道	2202000002	jlskjpd.cn	吉林市科教频道	tv	name	自动匹配
+tvmao-zh	program/JLCTV-JLCTV3	吉林市生活频道	2202000003	jlsshpd.cn	吉林市生活频道	tv	name	自动匹配
+tvmao-zh	program/SYTV-SYTV1	松原新闻综合频道	2207000001	syxwzhpd-220700.cn	松原新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/SYTV-SYTV2	松原生活频道	2207000002	syshpd.cn	松原生活频道	tv	name	自动匹配
+tvmao-zh	program_satellite/HLJTV1	黑龙江卫视	2300000001	hljws.cn	黑龙江卫视	tv	name	自动匹配
+tvmao-zh	program/HLJTV-HLJTV2	黑龙江影视	2300000002	hljyspd.cn	黑龙江影视频道	tv	name-norm	自动匹配
+tvmao-zh	program/HLJTV-HLJTV3	黑龙江文体	2300000003	hljwtpd.cn	黑龙江文体频道	tv	name-norm	自动匹配
+tvmao-zh	program/HLJTV-HLJTV4	黑龙江都市	2300000004	hljdspd.cn	黑龙江都市频道	tv	name-norm	自动匹配
+tvmao-zh	program/HLJTV-HLJTV5	黑龙江新闻法治	2300000005	hljxwfzpd.cn	黑龙江新闻·法治频道	tv	name-norm	自动匹配
+tvmao-zh	program/HLJTV-HLJTV6	黑龙江农业·科教	2300000006	hljnykjpd.cn	黑龙江农业·科教频道	tv	name-norm	自动匹配
+tvmao-zh	program/HLJTV-HLJTV7	黑龙江少儿	2300000007	hljsepd.cn	黑龙江少儿频道	tv	name-norm	自动匹配
+tvmao-zh	program_digital/SITV15	SITV经典剧场	2300000902	jdjc.cn	经典剧场	tv	fuzzy	自动匹配 0.750（需复核）
+tvmao-zh	program/HRBTV-HRBTV1	哈尔滨新闻综合	2301000001	harbincomprehensivenewschannel.cn	哈尔滨新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HRBTV-HRBTV3	哈尔滨生活频道	2301000002	harbinlifestylechannel.cn	哈尔滨生活频道	tv	name	自动匹配
+tvmao-zh	program/HRBTV-HRBTV5	哈尔滨影视频道	2301000003	harbinmoviechannel.cn	哈尔滨影视频道	tv	name	自动匹配
+tvmao-zh	program/QQHRTV-QQHRTV1	齐齐哈尔新闻综合	2302000001	qqhexwzhpd.cn	齐齐哈尔新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/QQHRTV-QQHRTV2	齐齐哈尔经济·法治	2302000002	qqhejjfzpd.cn	齐齐哈尔经济·法治频道	tv	name-norm	自动匹配
+tvmao-zh	program/HGTV-HGTV1	鹤岗综合频道	2304000001	hgxwzhpd.cn	鹤岗新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/DAQINGTV-DAQINGTV1	大庆综合频道	2306000001	dqxwzhpd.cn	大庆新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/DAQINGTV-DQKJTV	大庆教育频道	2306000002	dqjypd.cn	大庆教育频道	tv	name	自动匹配
+tvmao-zh	program/YICHUNTV-YICHUNTV1	伊春新闻综合频道	2307000001	ycxwzhpd.cn	伊春新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/JMSTV-JMSTV1	佳木斯新闻综合	2308000001	jmsxwzhpd.cn	佳木斯新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/MOUDANJIAN-MOUDANJIAN1	牡丹江新闻频道	2310000001	mdjxwzhpd.cn	牡丹江新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/DONGFANG1	东方卫视	3100000002	dragontv.cn	东方卫视	tv	name	自动匹配
+tvmao-zh	program/SHHAI-SHHAI4	东方影视频道	3100000003	shdfyspd.cn	上海东方影视频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHHAI-SHHAI2	第一财经	3100000004	shdycjpd.cn	上海第一财经频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHHAI-SHHAI5	五星体育频道	3100000005	shwxtypd.cn	上海五星体育频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHHAI-SHHAI7	上海都市频道	3100000006	stvcity.cn	上海都市频道	tv	name	自动匹配
+tvmao-zh	program_satellite/TOONMAX1	哈哈炫动	3100000007	shhhxdpd.cn	上海哈哈炫动频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHEDU-SHEDU1	上海教育台	3100000009	shanghaieducationtelevisionstation.cn	上海教育	tv	fuzzy	自动匹配 0.750（需复核）
+tvmao-zh	program/SHHAI-SHHAI10	东方购物频道	3100000800	shdfgwpd.cn	上海东方购物频道	tv	name-norm	自动匹配
+tvmao-zh	program_digital/SITV14	东方财经·浦东	3100000900	dfcj.cn	东方财经	tv	name-norm	自动匹配
+tvmao-zh	program_digital/SITV-CHILDREN	动漫秀场	3100000901	animationshowchannel.cn	动漫秀场	tv	name	自动匹配
+tvmao-zh	program_digital/SITV-DOCUMENTARY	乐游	3100000902	ly.cn	乐游	tv	name	自动匹配
+tvmao-zh	program_digital/SITV3	法治天地	3100000903	channellaw.cn	法治天地	tv	name	自动匹配
+tvmao-zh	program_digital/SITV-SPORTS	劲爆体育	3100000904	jbty.cn	劲爆体育	tv	name	自动匹配
+tvmao-zh	program_digital/SITV-MOVIE	都市剧场	3100000905	citytheaterchannel.cn	都市剧场	tv	name	自动匹配
+tvmao-zh	program_digital/SITV-MOVIES	多彩文体	3100000906	dcwt.cn	多彩文体4K	tv	name-norm	自动匹配
+tvmao-zh	program_digital/SITV6	金色学堂	3100000907	jsxt.cn	金色学堂	tv	name	自动匹配
+tvmao-zh	program_digital/SITV30	新视觉	3100000909	xsj.cn	新视觉	tv	name	自动匹配
+tvmao-zh	program_digital/SITV-GAME	游戏风云	3100000910	yxfy.cn	游戏风云	tv	name	自动匹配
+tvmao-zh	program_digital/SITV-YULE	魅力足球	3100000911	mlyy.cn	魅力音乐	tv	name-norm	自动匹配
+tvmao-zh	program_digital/SITV-FASHION	生活时尚	3100000912	shss.cn	生活时尚	tv	name	自动匹配
+tvmao-zh	program_digital/SITV21	动作影院	3100000913	dzyy.cn	动作影院	tv	name	自动匹配
+tvmao-zh	program_digital/SITV22	英语教室	3100000914	yyjs.cn	英语教室	tv	name	自动匹配
+tvmao-zh	program_digital/SITV26	玩具益智	3100000915	wjyz.cn	玩具益智	tv	name	自动匹配
+tvmao-zh	program_digital/TTGW	亲子游戏	3100000916	qzyx.cn	亲子游戏	tv	name	自动匹配
+tvmao-zh	program_digital/YYTD	音乐天地	3100000917	yytd.cn	音乐天地	tv	name	自动匹配
+tvmao-zh	program_digital/CJWJ	超级玩家	3100000918	cjwj.cn	超级玩家	tv	name	自动匹配
+tvmao-zh	program_digital/RMJC	热门剧场	3100000919	rmjc.cn	热门剧场	tv	name	自动匹配
+tvmao-zh	program_digital/WXJC	武侠剧场	3100000920	wxjc.cn	武侠剧场	tv	name	自动匹配
+tvmao-zh	program_digital/GZJC	古装剧场	3100000921	gzjc.cn	古装剧场	tv	name	自动匹配
+tvmao-zh	program_digital/OMDY	欧美电影	3100000922	omdy.cn	欧美电影	tv	name	自动匹配
+tvmao-zh	program_digital/YZDY	亚洲电影	3100000923	yzdy.cn	亚洲电影	tv	name	自动匹配
+tvmao-zh	program_digital/SSJX2	赛事精选-2	3100000924	ssjx2.cn	赛事精选-2	tv	name	自动匹配
+tvmao-zh	program_digital/SSJX3	赛事精选-3	3100000925	ssjx3.cn	赛事精选-3	tv	name	自动匹配
+tvmao-zh	program_digital/DZJC	谍战剧场	3100000926	dzjc.cn	谍战剧场	tv	name	自动匹配
+tvmao-zh	program_digital/GJFY	港剧风云	3100000927	gjfy.cn	港剧风云	tv	name	自动匹配
+tvmao-zh	program_digital/XJYY2	星光院线	3100000928	xgyx.cn	星光院线	tv	name	自动匹配
+tvmao-zh	program_satellite/JSTV1	江苏卫视	3200000001	jiangsusatellitetv.cn	江苏卫视	tv	name	自动匹配
+tvmao-zh	program/JSTV-JSTV3	江苏城市频道	3200000002	jiangsucitychannel.cn	江苏城市频道	tv	name	自动匹配
+tvmao-zh	program/JSTV-JSTV2	江苏综艺频道	3200000003	jiangsuvarietychannel.cn	江苏综艺频道	tv	name	自动匹配
+tvmao-zh	program/JSTV-JSTV4	江苏影视频道	3200000004	jiangsumoviechannel.cn	江苏影视频道	tv	name	自动匹配
+tvmao-zh	program/JSTV-JSTV8	江苏新闻频道	3200000006	jiangsupublicnewschannel.cn	江苏新闻频道	tv	name	自动匹配
+tvmao-zh	program/JSTV-JSTV7	江苏优漫卡通频道	3200000007	jsymktpd.cn	江苏优漫卡通频道	tv	name	自动匹配
+tvmao-zh	program/JSTV-JSTV10	江苏国际频道	3200000008	jiangsuinternationalchannel.cn	江苏国际频道	tv	name	自动匹配
+tvmao-zh	program/JSTV-JSTV9	江苏教育电视台	3200000009	jsjypd.cn	江苏教育频道	tv	name-norm	自动匹配
+tvmao-zh	program/JSTV-HXGW	好享购物频道	3200000800	jshxgwpd.cn	江苏好享购物频道	tv	name-norm	自动匹配
+tvmao-zh	program/BAMC-CAIFUTIANXIA	财富天下	3200000900	cftx.cn	财富天下	tv	name	自动匹配
+tvmao-zh	program/NJTV-NJTV1	南京新闻综合频道	3201000001	njxwzhpd.cn	南京新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/NJTV-NJTV4	南京十八生活频道	3201000002	njsbshpd.cn	南京十八·生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/NJTV-NJTV5	南京文旅纪录频道	3201000003	njwljlpd.cn	南京文旅纪录频道	tv	name	自动匹配
+tvmao-zh	program/WUXI-WUXI1	无锡新闻综合频道	3202000001	wxxwzhpd.cn	无锡新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/WUXI-WUXI2	无锡娱乐频道	3202000002	wxylpd.cn	无锡娱乐频道	tv	name	自动匹配
+tvmao-zh	program/WUXI-WUXI7	无锡都市资讯频道	3202000003	wxdszxpd.cn	无锡都市资讯频道	tv	name	自动匹配
+tvmao-zh	program/WUXI-WUXI4	无锡经济频道	3202000004	wxjjpd.cn	无锡经济频道	tv	name	自动匹配
+tvmao-zh	program/WUXI-WUXI5	无锡生活频道	3202000005	wxshpd.cn	无锡生活频道	tv	name	自动匹配
+tvmao-zh	program/WUXI-WUXI6	无锡影视频道	3202000006	wxyspd.cn	无锡影视频道	tv	name	自动匹配
+tvmao-zh	program/WUXI-WUXI8	无锡教育频道	3202000007	wxjy.cn	无锡教育	tv	name-norm	自动匹配
+tvmao-zh	program/XZTV-XZTV1	徐州新闻综合	3203000001	xzxwzhpd.cn	徐州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/XZTV-XZTV2	徐州经济生活	3203000002	xuzhoueconomiclifechannel.cn	徐州经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/XZTV-XZTV3	徐州影视文旅	3203000003	xzyswlpd.cn	徐州影视文旅频道	tv	name-norm	自动匹配
+tvmao-zh	program/SUZHOUTV-SUZHOUTV1	苏州新闻综合频道	3205000001	szxwzhpd.cn	苏州新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/SUZHOUTV-SUZHOUTV2	苏州社会经济频道	3205000003	szshjjpd.cn	苏州社会经济频道	tv	name	自动匹配
+tvmao-zh	program/NTTV-NTTV1	南通新闻综合频道	3206000001	ntxwzhpd.cn	南通新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/LYGTV-LYG1	连云港综合频道	3207000001	lygxwzhpd.cn	连云港新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/LYGTV-LYG2	连云港生活频道	3207000002	lygshpd.cn	连云港生活频道	tv	name	自动匹配
+tvmao-zh	program/HATV-HATV1	淮安综合频道	3208000001	hazhpd.cn	淮安综合频道	tv	name	自动匹配
+tvmao-zh	program/HATV-HATV2	淮安公共频道	3208000002	haggpd.cn	淮安公共频道	tv	name	自动匹配
+tvmao-zh	program/YANCHENGTV-YANCHENGTV1	盐城一套	3209000001	ycxwzhpd-320900.cn	盐城新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/YZTV-YZTV1	扬州新闻频道	3210000001	yzxwzhpd.cn	扬州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/YZTV-YZTV2	扬州民生频道	3210000002	yzmspd.cn	扬州民生频道	tv	name	自动匹配
+tvmao-zh	program/YZTV-YZHANJ	扬州邗江频道	3210000003	yzhjpd.cn	扬州邗江频道	tv	name	自动匹配
+tvmao-zh	program/ZHENJIANGTV-ZHENJIANGTV1	镇江新闻综合频道	3211000001	zjxwzhpd.cn	镇江新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/TZTV-TZTV1	泰州一套	3212000001	tzxwzhpd.cn	泰州新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/SQTV-SQXX	宿迁综合频道	3213000001	sqxwzhpd.cn	宿迁新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SQTV-SQGG	宿迁公共频道	3213000002	sqggpd.cn	宿迁公共频道	tv	name	自动匹配
+tvmao-zh	program_satellite/ZJTV1	浙江卫视	3300000001	zhejiangsatellitetv.cn	浙江卫视	tv	name	自动匹配
+tvmao-zh	program/ZJTV-ZJTV2	浙江钱江都市	3300000002	zjqjdspd.cn	浙江钱江都市频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZJTV-ZJTV4	浙江教科影视	3300000004	zhejiangfilmentertainmentchannel.cn	浙江教科影视频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZJTV-ZJTV6	浙江民生休闲	3300000005	zjmsxxpd.cn	浙江民生休闲频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZJTV-ZJTV7	浙江新闻频道	3300000006	zjxwpd.cn	浙江新闻频道	tv	name	自动匹配
+tvmao-zh	program/ZJTV-ZJTV8	浙江少儿频道	3300000007	zhejiangchildrenschannel.cn	浙江少儿频道	tv	name	自动匹配
+tvmao-zh	program/ZJTV-HYG	好易购频道	3300000800	zjhygpd.cn	浙江好易购频道	tv	contain	自动匹配 0.840（需复核）
+tvmao-zh	program/HTV-HTV1	杭州综合频道	3301000001	hzzhpd.cn	杭州综合频道	tv	name	自动匹配
+tvmao-zh	program/HTV-HTV2	杭州西湖明珠	3301000002	hzxhmzpd.cn	杭州西湖明珠频道	tv	name-norm	自动匹配
+tvmao-zh	program/HTV-HTV3	杭州生活频道	3301000003	hzshpd.cn	杭州生活频道	tv	name	自动匹配
+tvmao-zh	program/HTV-HTV4	杭州影视频道	3301000004	hzyspd.cn	杭州影视频道	tv	name	自动匹配
+tvmao-zh	program/HSCM-HSDGYC	动感英超	3301000901	dgyc.cn	动感英超	tv	name	自动匹配
+tvmao-zh	program/HSCM-HSJPJC	HD精品剧场	3301000902	hdjpjc.cn	HD精品剧场	tv	name	自动匹配
+tvmao-zh	program/HSCM-OMYY	HD欧美影院	3301000903	hdomyy.cn	HD欧美影院	tv	name	自动匹配
+tvmao-zh	program/HSCM-QSDW	求索动物	3301000904	qsdw.cn	求索动物	tv	name	自动匹配
+tvmao-zh	program/HSCM-QSKX	求索科学	3301000905	qskx.cn	求索科学	tv	name	自动匹配
+tvmao-zh	program/NBTV-NBTV1	宁波新闻综合	3302000001	nbtv1.cn	宁波新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/NBTV-NBTV2	宁波经济生活	3302000002	nbjjshpd.cn	宁波经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/NBTV-NBTV3	宁波都市文体	3302000003	nbdswtpd.cn	宁波都市文体频道	tv	name-norm	自动匹配
+tvmao-zh	program/WZTV-WZTV1	温州新闻综合	3303000001	wenzhounewsintegratedchannel.cn	温州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/WZTV-WZTV2	温州经济科技	3303000002	wzjjkjpd.cn	温州经济科技频道	tv	name-norm	自动匹配
+tvmao-zh	program/WZTV-WZTV3	温州都市生活	3303000003	wenzhoucitylifechannel.cn	温州都市生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/WZTV-WZTV4	温州公共	3303000004	wenzhoupublicchannel.cn	温州公共频道	tv	name-norm	自动匹配
+tvmao-zh	program/HUZHOUTV-HUZHOUTV1	湖州新闻综合	3305000001	chuzhounewschannel.cn	湖州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HUZHOUTV-HUZHOUTV2	湖州文化娱乐	3305000002	huzhoucultureentertainmentchannel.cn	湖州文化娱乐频道	tv	name-norm	自动匹配
+tvmao-zh	program/HUZHOUTV-HUZHOUTV3	湖州公共频道	3305000003	chuzhoupublicchannel.cn	湖州公共频道	tv	name	自动匹配
+tvmao-zh	program/JINHUATV-JINHUATV1	金华新闻综合	3307000001	jhzhpd.cn	金华综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/JINHUATV-JINHUATV2	金华教育科技	3307000002	jhjykjpd.cn	金华教育科技频道	tv	name-norm	自动匹配
+tvmao-zh	program/JINHUATV-JINHUATV3	金华公共	3307000003	jhggpd.cn	金华公共频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZJQZTV-QZTV-1	衢州新闻综合	3308000001	qzxwzhpd.cn	衢州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZJQZTV-QZTV-2	衢州公共频道	3308000002	qzggpd.cn	衢州公共频道	tv	name	自动匹配
+tvmao-zh	program/ZJZS-ZJZS-ZH	舟山新闻综合频道	3309000001	zhoushannewscomprehensivechannel.cn	舟山新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/ZJZS-ZJZS-LIFE	舟山公共频道	3309000002	zhoushanpublicchannel.cn	舟山公共频道	tv	name	自动匹配
+tvmao-zh	program/TAIZHOUTV-TAIZHOU1	台州新闻综合	3310000001	tzxwzhpd-331000.cn	台州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/TAIZHOUTV-TAIZHOU2	台州文化生活	3310000002	tzwhshpd.cn	台州文化生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/LSTV-LSXW	丽水新闻综合频道	3311000001	lsxwzhpd.cn	丽水新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/LSTV-LSGG	丽水公共频道	3311000002	lsggpd.cn	丽水公共频道	tv	name	自动匹配
+tvmao-zh	program_satellite/AHTV1	安徽卫视	3400000001	anhuitv.cn	安徽卫视	tv	name	自动匹配
+tvmao-zh	program/AHTV-AHTV2	安徽经济生活频道	3400000002	ahjjshpd.cn	安徽经济生活频道	tv	name	自动匹配
+tvmao-zh	program/AHTV-AHTV3	安徽影视频道	3400000003	anhuifilmandvideochannel.cn	安徽影视频道	tv	name	自动匹配
+tvmao-zh	program/AHTV-AHTV4	安徽综艺体育	3400000004	anhuivarietychannel.cn	安徽综艺•体育频道	tv	name-norm	自动匹配
+tvmao-zh	program/AHTV-AHTV6	安徽农业·科教	3400000005	anhuiscienceandeducationchannel.cn	安徽农业•科教频道	tv	name-norm	自动匹配
+tvmao-zh	program/AHTV-AHTV5	安徽公共频道	3400000007	ahggpd.cn	安徽公共频道	tv	name	自动匹配
+tvmao-zh	program/HEFEITV-HEFEITV1	合肥新闻频道	3401000001	hfxwpd.cn	合肥新闻频道	tv	name	自动匹配
+tvmao-zh	program/HEFEITV-HEFEITV2	合肥生活频道	3401000002	hfshpd.cn	合肥生活频道	tv	name	自动匹配
+tvmao-zh	program/HEFEITV-HEFEITV3	合肥文旅体育	3401000003	hfwltypd.cn	合肥文旅体育频道	tv	name-norm	自动匹配
+tvmao-zh	program/HEFEITV-HEFEITV4	合肥科创频道	3401000004	hfkcpd.cn	合肥科创频道	tv	name	自动匹配
+tvmao-zh	program/WUHUTV-WUHUTV1	芜湖新闻综合	3402000001	whxwzhpd-340200.cn	芜湖新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/WUHUTV-WUHUTV2	芜湖生活频道	3402000002	whshpd.cn	芜湖生活频道	tv	name	自动匹配
+tvmao-zh	program/AHBBTV-AHBBTV1	蚌埠新闻频道	3403000001	bbxwpd.cn	蚌埠新闻频道	tv	name	自动匹配
+tvmao-zh	program/AHBBTV-AHBBTV2	蚌埠生活频道	3403000002	bbshpd.cn	蚌埠生活频道	tv	name	自动匹配
+tvmao-zh	program/HUAINANTV-HUAINANTV1	淮南新闻综合	3404000001	hnxwzhpd.cn	淮南新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/AHHBTV-AHHBTV1	淮北新闻综合频道	3406000001	hbxwzhpd.cn	淮北新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/AQBTV-AQXW	安庆新闻频道	3408000001	aqxwzhpd.cn	安庆新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HSTV-HSTV1	黄山一套	3410000001	hsxwzhpd-341000.cn	黄山新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/FUYANGTV-FUYANGXW	阜阳新闻综合频道	3412000001	fyxwzhpd.cn	阜阳新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/FUYANGTV-FUYANGGG	阜阳生活频道	3412000002	fyshpd.cn	阜阳生活频道	tv	name	自动匹配
+tvmao-zh	program/SUZHTV-SUZHTV1	宿州新闻综合	3413000001	szxwzhpd-341300.cn	宿州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/LIUANTV-LIUANTV4	六安综合	3415000001	lazhpd.cn	六安综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/LIUANTV-LIUANTV2	六安社会生活	3415000002	lashshpd.cn	六安社会生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/HAOZHOUTV-HAOZHOUTV1	亳州综合频道	3416000001	bzzhpd.cn	亳州综合频道	tv	name	自动匹配
+tvmao-zh	program/HAOZHOUTV-HAOZHOUTV2	亳州农村频道	3416000002	bzncpd.cn	亳州农村频道	tv	name	自动匹配
+tvmao-zh	program_satellite/FJTV2	东南卫视	3500000002	fjdnpd.cn	福建东南频道	tv	name-norm	自动匹配
+tvmao-zh	program/FJTV-FJTV4	福建新闻频道	3500000003	fujiannewschannel.cn	福建新闻频道	tv	name	自动匹配
+tvmao-zh	program/FJTV-FJTV6	福建文旅·体育频道	3500000004	fujianculturesportschannel.cn	福建文旅·体育频道	tv	name	自动匹配
+tvmao-zh	program/FJTV-FJTV9	福建少儿频道	3500000005	fujianchildrenschannel.cn	福建少儿频道	tv	name	自动匹配
+tvmao-zh	program_satellite/HXTV	海峡卫视	3500000006	fjhxdstpd.cn	福建海峡电视台频道	tv	name-norm	自动匹配
+tvmao-zh	program/FZTV-FZTV1	福州综合频道	3501000001	fuzhounewscomprehensivechannel.cn	福州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/FZTV-FZTV3	福州生活频道	3501000002	fuzhoulifestylechannel.cn	福州生活频道	tv	name	自动匹配
+tvmao-zh	program/XMTV-XMTV1	厦门综合频道	3502000001	xmzhpd.cn	厦门综合频道	tv	name	自动匹配
+tvmao-zh	program/XMTV-XMTV2	厦门海峡频道	3502000002	xmhxpd.cn	厦门海峡频道	tv	name	自动匹配
+tvmao-zh	program_satellite/XMTV5	厦门卫视	3502000003	xmws.cn	厦门卫视	tv	name	自动匹配
+tvmao-zh	program/PTTV-PTTV2	莆田文旅生活频道	3503000002	ptwlshpd.cn	莆田文旅生活频道	tv	name	自动匹配
+tvmao-zh	program/QZTV-QZTV1	泉州综合频道	3505000001	qzxwzhpd-350500.cn	泉州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/QZTV-QZTV4	泉州闽南语频道	3505000002	qzmnypd.cn	泉州闽南语频道	tv	name	自动匹配
+tvmao-zh	program/ZZTV-ZZTV1	漳州新闻综合	3506000001	zzxwzhpd-350600.cn	漳州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZZTV-ZZTV2	漳州文化生活	3506000002	zzwhshpd.cn	漳州文化生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/NPTV-NPTV1	南平新闻综合	3507000001	npxwzhpd.cn	南平新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/FJLY-FJLY1	龙岩综合频道	3508000001	lyxwzhpd-350800.cn	龙岩新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/FJNDTV-FJNDTV2	宁德文化旅游频道	3509000002	ndwhlypd.cn	宁德文化旅游频道	tv	name	自动匹配
+tvmao-zh	program_satellite/JXTV1	江西卫视	3600000001	jxws.cn	江西卫视	tv	name	自动匹配
+tvmao-zh	program/JXTV-JXTV2	江西都市频道	3600000002	jxdspd.cn	江西都市频道	tv	name	自动匹配
+tvmao-zh	program/JXTV-JXTV3	江西经济·生活	3600000003	jxjjshpd.cn	江西经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/JXTV-JXTV5	江西公共·农业	3600000004	jiangxipublicagriculturechannel.cn	江西公共·农业频道	tv	name-norm	自动匹配
+tvmao-zh	program/JXTV-JXTV6	江西少儿频道	3600000005	jxsepd.cn	江西少儿频道	tv	name	自动匹配
+tvmao-zh	program/JXTV-JXTV7	江西新闻频道	3600000006	jxxwpd.cn	江西新闻频道	tv	name	自动匹配
+tvmao-zh	program/JXETV-JXETV	江西教育	3600000007	jxjy.cn	江西教育	tv	name	自动匹配
+tvmao-zh	program/JXTV-FSTVGO	风尚购物频道	3600000800	fsgw.cn	风尚购物	tv	name-norm	自动匹配
+tvmao-zh	program/NANCHANG-NANCHANG1	南昌新闻综合频道	3601000001	ncxwzhpd.cn	南昌新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/NANCHANG-NANCHANG4	南昌都市频道	3601000002	nanchangcitychannel.cn	南昌都市频道	tv	name	自动匹配
+tvmao-zh	program/NANCHANG-NANCHANG3	南昌资讯频道	3601000003	nanchanginformationchannel.cn	南昌资讯频道	tv	name	自动匹配
+tvmao-zh	program/PXITV-PXITV1	萍乡综合频道	3603000001	pxxwzhpd.cn	萍乡新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/JXJJTV-JXJJTV1	九江一套	3604000001	jiujiangcomprehensivenewschannel.cn	九江新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/JXXYTV-JXXYTV1	新余一套	3605000001	xyxwzhpd.cn	新余新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/YTTV-YTTV2	鹰潭二套	3606000001	ytzhpd.cn	鹰潭综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/JXGZTV-JXGZTV1	赣州一套	3607000002	gzxwzhpd.cn	赣州新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/JXJATV-JXJATV1	吉安综合频道	3608000001	jazhpd.cn	吉安综合频道	tv	name	自动匹配
+tvmao-zh	program/JXYCTV-JXYCTV1	宜春一套	3609000001	yczhpd-360900.cn	宜春综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/JXFZTV-JXFZTV1	抚州一套	3610000001	fzzhpd.cn	抚州综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/JXSRTV-JXSRTV1	上饶一套	3611000001	srxwzhpd.cn	上饶新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program_satellite/SDTV1	山东卫视	3700000001	shandongsatellitetv.cn	山东卫视	tv	name	自动匹配
+tvmao-zh	program/SDTV-SDTV2	山东齐鲁频道	3700000002	sdqlpd.cn	山东齐鲁频道	tv	name	自动匹配
+tvmao-zh	program/SDTV-SDTV7	山东文旅频道	3700000003	sdwlpd.cn	山东文旅频道	tv	name	自动匹配
+tvmao-zh	program/SDTV-SDTV8	山东综艺频道	3700000004	sdzypd.cn	山东综艺频道	tv	name	自动匹配
+tvmao-zh	program/SDTV-SDTV3	山东体育休闲频道	3700000006	sdtyxxpd.cn	山东体育休闲频道	tv	name	自动匹配
+tvmao-zh	program/SDTV-SDTV5	山东新闻频道	3700000008	sdxwpd.cn	山东新闻频道	tv	name	自动匹配
+tvmao-zh	program/SDTV-SDTV6	山东少儿频道	3700000009	sdsepd.cn	山东少儿频道	tv	name	自动匹配
+tvmao-zh	program/SDETV-SDETV1	山东教育卫视	3700000010	sdjy.cn	山东教育	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program/SDCATV-SDCATV5	居家购物频道	3700000800	jjgw.cn	居家购物	tv	name-norm	自动匹配
+tvmao-zh	program/SDCATV-SDCATV8	中医药频道	3700000900	zyy.cn	中医药	tv	name-norm	自动匹配
+tvmao-zh	program/JNTV-JNTV1	济南新闻综合	3701000001	jnxwzhpd.cn	济南新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/JNTV-JNTV2	济南都市频道	3701000002	jinancitychannel.cn	济南都市频道	tv	name	自动匹配
+tvmao-zh	program/JNTV-JNTV3	济南文旅体育频道	3701000003	jnwltypd.cn	济南文旅体育频道	tv	name	自动匹配
+tvmao-zh	program/JNTV-JNTV5	济南生活频道	3701000004	jinanlifechannel.cn	济南生活频道	tv	name	自动匹配
+tvmao-zh	program/LWTV-LTV1	济南鲁中	3701000005	jnlzpd.cn	济南鲁中频道	tv	name-norm	自动匹配
+tvmao-zh	program/JNTV-JNETV	济南教育频道	3701000006	jnjy.cn	济南教育	tv	name-norm	自动匹配
+tvmao-zh	program/ZBRT-ZBRT4	淄博文旅频道	3703000002	zbwlpd.cn	淄博文旅频道	tv	name	自动匹配
+tvmao-zh	program/ZBRT-ZBRT3	淄博民生频道	3703000003	zbmspd.cn	淄博民生频道	tv	name	自动匹配
+tvmao-zh	program/ZAOZHUANG-ZAOZHUANG3	枣庄新闻频道	3704000001	zaozhuangcomprehensivenewschannel.cn	枣庄新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZAOZHUANG-ZAOZHUANG1	枣庄经济生活	3704000002	zzjjshpd.cn	枣庄经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZAOZHUANG-ZAOZHUANG2	枣庄公共频道	3704000003	zaozhuangpublicchannel.cn	枣庄公共频道	tv	name	自动匹配
+tvmao-zh	program/DYTVCA-DYTVCA1	东营综合频道	3705000001	dyxwzhpd.cn	东营新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/DYTVCA-DYTVCA2	东营公共频道	3705000002	dyggpd.cn	东营公共频道	tv	name	自动匹配
+tvmao-zh	program/DYTVCA-DYTVCA4	东营科教频道	3705000003	dykjpd.cn	东营科教频道	tv	name	自动匹配
+tvmao-zh	program/YANTAI-YANTAI1	烟台新闻综合	3706000001	yantaicomprehensivenewschannel.cn	烟台新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/YANTAI-YANTAI4	烟台经济科技	3706000002	yantaieconomysciencetechnologychannel.cn	烟台经济科技频道	tv	name-norm	自动匹配
+tvmao-zh	program/YANTAI-YANTAI3	烟台影视频道	3706000003	yantaimoviechannel.cn	烟台影视频道	tv	name	自动匹配
+tvmao-zh	program/YANTAI-YANTAI2	烟台公共频道	3706000004	yantaipublicchannel.cn	烟台公共频道	tv	name	自动匹配
+tvmao-zh	program/SDWF-SDWF1	潍坊新闻频道	3707000001	wfxwzhpd.cn	潍坊新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SDWF-SDWF2	潍坊公共频道	3707000003	wfggpd.cn	潍坊公共频道	tv	name	自动匹配
+tvmao-zh	program/SDJNTV-SDJNTV2	济宁生活频道	3708000002	jnshpd.cn	济宁生活频道	tv	name	自动匹配
+tvmao-zh	program/SDJNTV-SDJNTV3	济宁文旅频道	3708000003	jnwlpd.cn	济宁文旅频道	tv	name	自动匹配
+tvmao-zh	program/TATV-TATV1	泰安综合	3709000001	tazhpd.cn	泰安综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/TATV-TATV2	泰安经济生活	3709000002	tajjshpd.cn	泰安经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/WEIHAI-WEIHAI1	威海新闻综合频道	3710000001	weihaicomprehensivenewschannel.cn	威海新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/WEIHAI-WEIHAI3	威海海洋生活频道	3710000002	weihaioceanchannel.cn	威海海洋生活频道	tv	name	自动匹配
+tvmao-zh	program/RIZHAO-RIZHAO1	日照新闻综合	3711000001	rzxwzhpd.cn	日照新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/RIZHAO-RIZHAO2	日照经济生活频道	3711000002	rzjjshpd.cn	日照经济生活频道	tv	name	自动匹配
+tvmao-zh	program/LINYITV-LINYITV1	临沂综合频道	3713000001	lyzhpd.cn	临沂综合频道	tv	name	自动匹配
+tvmao-zh	program/LINYITV-LINYITV2	临沂经济生活频道	3713000002	lyjjshpd.cn	临沂经济生活频道	tv	name	自动匹配
+tvmao-zh	program/DZTV-DZTV1	德州新闻综合	3714000001	dezhoucomprehensivenewschannel.cn	德州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/DZTV-DZTV3	德州经济生活	3714000002	dzjjshpd.cn	德州经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/LCTV-LCTV1	聊城综合频道	3715000001	liaochenggeneralistchannel.cn	聊城综合频道	tv	name	自动匹配
+tvmao-zh	program/BINZHOUTV-BINZHOUTV1	滨州新闻频道	3716000002	bzxwzhpd.cn	滨州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/BINZHOUTV-BINZHOUTV2	滨州民生频道	3716000003	bzmspd.cn	滨州民生频道	tv	name	自动匹配
+tvmao-zh	program/HZTV-HZTV1	菏泽新闻综合频道	3717000001	hzzhpd-371700.cn	菏泽综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/HZTV-HZTV2	菏泽生活频道	3717000002	hzshpd-371700.cn	菏泽生活频道	tv	name	自动匹配
+tvmao-zh	program_satellite/HNTV1	河南卫视	4100000001	henantvsatellite.cn	河南卫视	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV2	河南都市频道	4100000002	henantvcitychannel.cn	河南都市频道	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV3	河南民生频道	4100000003	henanpeopleslivelihoodchannel.cn	河南民生频道	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV4	河南法治频道	4100000004	henanlawchannel.cn	河南法治频道	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV5	河南电视剧频道	4100000005	hndsjpd.cn	河南电视剧频道	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV6	河南新闻频道	4100000006	henanruralnewschannel.cn	河南新闻频道	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV8	河南公共频道	4100000007	henanpublicchannel.cn	河南公共频道	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV9	河南乡村频道	4100000009	hnxcpd.cn	河南乡村频道	tv	name	自动匹配
+tvmao-zh	program/HNTV-HNTV7	河南欢腾购物频道	4100000800	happyshoppingchannel.cn	河南欢腾购物频道	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE20	梨园	4100000900	ly-410000.cn	梨园	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-WUSHUSHIJIE	武术世界	4100000901	wssj.cn	武术世界	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-WENWUBAOKU	文物宝库	4100000902	culturaltreasurechannel.cn	文物宝库	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-SHUOWENJIEZI	国学	4100000903	gx.cn	国学	tv	name	自动匹配
+tvmao-zh	program/ZHENGZHOUTV-ZHENGZHOUTV1	郑州新闻综合频道	4101000001	zzxwzhpd-410100.cn	郑州新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/ZHENGZHOUTV-ZHENGZHOUTV2	郑州商都频道	4101000002	zzsdpd.cn	郑州商都频道	tv	name	自动匹配
+tvmao-zh	program/ZHENGZHOUTV-ZHENGZHOUTV3	郑州文体旅游频道	4101000003	zzwtlypd.cn	郑州文体旅游频道	tv	name	自动匹配
+tvmao-zh	program/ZHENGZHOUTV-ZHENGZHOUTV6	郑州豫剧频道	4101000004	zzyjpd.cn	郑州豫剧频道	tv	name	自动匹配
+tvmao-zh	program/ZHENGZHOUTV-ZHENGZHOUTV5	郑州妇女儿童频道	4101000005	zzfnetpd.cn	郑州妇女儿童频道	tv	name	自动匹配
+tvmao-zh	program/ZHENGZHOUTV-ZHENGZHOUTV4	郑州都市生活频道	4101000006	zzdsshpd.cn	郑州都市生活频道	tv	name	自动匹配
+tvmao-zh	program/ZHENGZHOUTV-ZETV	郑州教育	4101000007	zzjy-410100.cn	郑州教育	tv	name	自动匹配
+tvmao-zh	program/KFTV-KFTV1	开封新闻综合频道	4102000001	kfxwzhpd.cn	开封新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/KFTV-KFTV3	开封文化旅游频道	4102000002	kfwhlypd.cn	开封文化旅游频道	tv	name	自动匹配
+tvmao-zh	program/LYTV-LYTV3	洛阳科教频道	4103000002	lykjpd.cn	洛阳科教频道	tv	name	自动匹配
+tvmao-zh	program/LYTV-LYTV4	洛阳文旅频道	4103000003	lywlpd.cn	洛阳文旅频道	tv	name	自动匹配
+tvmao-zh	program/PTSTV-PDSTV1	平顶山新闻综合	4104000001	pdsxwzhpd.cn	平顶山新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/PTSTV-PDSTV3	平顶山公共频道	4104000002	pdsggpd.cn	平顶山公共频道	tv	name	自动匹配
+tvmao-zh	program/PTSTV-PDSTV2	平顶山城市频道	4104000003	pdscspd.cn	平顶山城市频道	tv	name	自动匹配
+tvmao-zh	program/AYTV-AYTV1	安阳新闻综合	4105000001	ayxwzhpd.cn	安阳新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/AYTV-AYTV3	安阳文旅频道	4105000002	aywlpd.cn	安阳文旅频道	tv	name	自动匹配
+tvmao-zh	program/HEBITV-HEBITV1	鹤壁新闻综合频道	4106000001	hebinewschannel.cn	鹤壁新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/HNXXTV-HNXXTV1	新乡综合频道	4107000001	xxxwzhpd.cn	新乡新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HNXXTV-HNXXTV2	新乡公共频道	4107000002	xxggpd.cn	新乡公共频道	tv	name	自动匹配
+tvmao-zh	program/HNJZTV-HNJZTV1	焦作新闻综合频道	4108000001	jzxwzhpd-410800.cn	焦作新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/HNJZTV-HNJZTV2	焦作文旅频道	4108000002	jzwlpd.cn	焦作文旅频道	tv	name	自动匹配
+tvmao-zh	program/HNPYTV-HNPYTV1	濮阳新闻综合频道	4109000001	pyxwzhpd.cn	濮阳新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/HNPYTV-HNPYTV2	濮阳公共频道	4109000002	pyggpd.cn	濮阳公共频道	tv	name	自动匹配
+tvmao-zh	program/HNPYTV-HNPYTV3	濮阳科教频道	4109000003	pykjpd.cn	濮阳科教频道	tv	name	自动匹配
+tvmao-zh	program/HNXCTV-HNXCTV1	许昌综合频道	4110000001	xcxwzhpd.cn	许昌新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/LHTV-LHTV1	漯河都市频道	4111000001	thxwzhpd-411100.cn	漯河新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/LHTV-LHJYTV4	漯河教育台	4111000003	thjy.cn	漯河教育	tv	fuzzy	自动匹配 0.750（需复核）
+tvmao-zh	program/SANMENGXIA-SANMENGXIA1	三门峡综合频道	4112000001	smxxwzhpd.cn	三门峡新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SANMENGXIA-SANMENGXIA2	三门峡文旅频道	4112000002	smxwlpd.cn	三门峡文旅频道	tv	name	自动匹配
+tvmao-zh	program/NYTV-NYTV3	南阳科教频道	4113000002	nykjpd.cn	南阳科教频道	tv	name	自动匹配
+tvmao-zh	program/SQTVCA-SQTVCA1	商丘综合频道	4114000001	sqxwzhpd-411400.cn	商丘新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SQTVCA-SQTVCA2	商丘公共频道	4114000002	sqggpd-411400.cn	商丘公共频道	tv	name	自动匹配
+tvmao-zh	program/SQTVCA-SQTVCA3	商丘文体科教频道	4114000003	sqwtkjpd.cn	商丘文体科教频道	tv	name	自动匹配
+tvmao-zh	program/SQTVCA-SQJYTV	商丘教育频道	4114000004	sqjy.cn	商丘教育	tv	name-norm	自动匹配
+tvmao-zh	program/XINYANG-XINYANG1	信阳综合频道	4115000001	xyxwzhpd-411500.cn	信阳新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/XINYANG-XINYANG3	信阳文旅频道	4115000002	xywlpd.cn	信阳文旅频道	tv	name	自动匹配
+tvmao-zh	program/HNZKTV-HNZKTV1	周口新闻综合频道	4116000001	zkxwzhpd.cn	周口新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/HNZKTV-HNZKTV4	周口教育频道	4116000002	zkjypd.cn	周口教育频道	tv	name	自动匹配
+tvmao-zh	program/HNZKTV-HNZKTV2	周口公共频道	4116000003	zkggpd.cn	周口公共频道	tv	name	自动匹配
+tvmao-zh	program/ZMDTV-ZMDTV1	驻马店新闻综合	4117000001	zmdxwzhpd.cn	驻马店新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZMDTV-ZMDTV2	驻马店科教频道	4117000002	zmdkjpd.cn	驻马店科教频道	tv	name	自动匹配
+tvmao-zh	program_satellite/HUBEI1	湖北卫视	4200000001	hubeisatellitetv.cn	湖北卫视	tv	name	自动匹配
+tvmao-zh	program/HUBEI-HUBEI8	湖北经济频道	4200000002	hubeieconomychannel.cn	湖北经济频道	tv	name	自动匹配
+tvmao-zh	program/HUBEI-HUBEI3	湖北影视频道	4200000003	hubeidramachannel.cn	湖北影视频道	tv	name	自动匹配
+tvmao-zh	program/HUBEI-HUBEI4	湖北教育频道	4200000004	hubeieducationchannel.cn	湖北教育频道	tv	name	自动匹配
+tvmao-zh	program/HUBEI-HBLS	湖北垄上频道	4200000005	hubeicountrylifechannel.cn	湖北垄上频道	tv	name	自动匹配
+tvmao-zh	program/HUBEI-HUBEI2	湖北综合频道	4200000006	hbzhpd.cn	湖北综合频道	tv	name	自动匹配
+tvmao-zh	program/HSCM-HSJCYS	精彩影视	4200000900	jcys.cn	精彩影视	tv	name	自动匹配
+tvmao-zh	program/WHTV-WHTV1	武汉新闻综合频道	4201000001	whxwzhpd-420100.cn	武汉新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/WHTV-WHTV2	武汉电视剧频道	4201000002	whdsjpd.cn	武汉电视剧频道	tv	name	自动匹配
+tvmao-zh	program/WHTV-WHTV3	武汉都市文体频道	4201000003	whdswtpd.cn	武汉都市文体频道	tv	name	自动匹配
+tvmao-zh	program/WHTV-WETV	武汉教育电视台	4201000004	whjy.cn	武汉教育	tv	name-norm	自动匹配
+tvmao-zh	program/HBHSTV-HBHSTV1	黄石新闻频道	4202000001	huangshinewschannel.cn	黄石新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HBHSTV-HBHSTV3	黄石都市频道	4202000002	huangshicitychannel.cn	黄石都市频道	tv	name	自动匹配
+tvmao-zh	program/HBSYTV-HBSYTV1	十堰新闻综合频道	4203000001	syxwzhpd-420300.cn	十堰新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/HBSYTV-HBSYTV3	十堰经济旅游频道	4203000002	syjjlypd.cn	十堰经济旅游频道	tv	name	自动匹配
+tvmao-zh	program/HBSYTV-HBSYTV6	十堰教育频道	4203000003	syjy.cn	十堰教育	tv	name-norm	自动匹配
+tvmao-zh	program/YICHANGTV-YICHANGTV1	宜昌综合频道	4205000001	yczhpd-420500.cn	宜昌综合频道	tv	name	自动匹配
+tvmao-zh	program/YICHANGTV-YICHANGTV3	宜昌旅游生活	4205000002	yichangsanxiatravellifechannel.cn	宜昌旅游生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/HBXFTV-HBXFTV1	襄阳新闻综合频道	4206000001	xyzhpd.cn	襄阳综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/HBJMTV-HBJMTV2	荆门教育频道	4208000001	jingmencomprehensivenewschannel.cn	荆门新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/XIAOGAN-XIAOGAN3	孝感新闻频道	4209000001	xgxwzhpd.cn	孝感新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/XIAOGAN-XIAOGAN1	孝感生活频道	4209000002	xgshpd.cn	孝感生活频道	tv	name	自动匹配
+tvmao-zh	program/HBHGTV-HBHGTV1	黄冈新闻综合	4211000001	hgxwzhpd-421100.cn	黄冈新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HBHGTV-HBHGTV2	黄冈生活频道	4211000002	hgshpd.cn	黄冈生活频道	tv	name	自动匹配
+tvmao-zh	program/SUIZHOUTV-SUIZHOUTV1	随州综合频道	4213000001	szzhpd.cn	随州综合频道	tv	name	自动匹配
+tvmao-zh	program/SUIZHOUTV-SUIZHOUTV2	随州农村频道	4213000002	szncpd.cn	随州农村频道	tv	name	自动匹配
+tvmao-zh	program_satellite/HUNANTV1	湖南卫视	4300000001	hunantv.cn	湖南卫视	tv	name	自动匹配
+tvmao-zh	program/HNETV-HNETV1	湖南经视	4300000002	hnjspd.cn	湖南经视频道	tv	name-norm	自动匹配
+tvmao-zh	program/HNETV-HNETV3	金鹰纪实频道	4300000004	hnjyjspd.cn	湖南金鹰纪实频道	tv	name-norm	自动匹配
+tvmao-zh	program/HUNANTV-HUNANTV3	湖南娱乐频道	4300000005	hunanentertainmentchannel.cn	湖南娱乐频道	tv	name	自动匹配
+tvmao-zh	program/HUNANTV-HUNANTV4	湖南电视剧频道	4300000006	hunandramachannel.cn	湖南电视剧频道	tv	name	自动匹配
+tvmao-zh	program/HUNANTV-HUNANTV6	湖南电影频道	4300000008	hndypd.cn	湖南电影频道	tv	name	自动匹配
+tvmao-zh	program_satellite/HUNANTV2	湖南金鹰卡通频道	4300000009	hnjyktpd.cn	湖南金鹰卡通频道	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-KUAILECHUIDIAO	快乐垂钓	4300000900	klcd.cn	快乐垂钓	tv	name	自动匹配
+tvmao-zh	program/CHANGSHAWUMON-CHANGSHAWUMON4	长沙新闻频道	4301000001	csxwzhpd.cn	长沙新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/CHANGSHAWUMON-CHANGSHAWUMON2	长沙政法频道	4301000002	hunanpoliticslawchannel.cn	长沙政法频道	tv	name	自动匹配
+tvmao-zh	program/CHANGSHAWUMON-CHANGSHAWUMON1	长沙文旅频道	4301000003	cswlpd.cn	长沙文旅频道	tv	name	自动匹配
+tvmao-zh	program/HNZZTV-HNZZTV2	株洲公共频道	4302000001	zzxwzhpd-430200.cn	株洲新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/HNXTTV-HNXTTV1	湘潭新闻	4303000001	xtzhpd-430300.cn	湘潭综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/SHYTV-SHAOYANGXW	邵阳新闻频道	4305000001	syxwzhpd-430500.cn	邵阳新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHYTV-SYZFMS	邵阳文旅民生	4305000002	sywlmspd.cn	邵阳文旅民生频道	tv	name-norm	自动匹配
+tvmao-zh	program/HNYYTV-HBYYTV1	岳阳新闻综合频道	4306000001	yyxwzhpd.cn	岳阳新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/HNCDTV-HNCDTV1	常德新闻频道	4307000001	cdxwzhpd.cn	常德新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/ZJJTV-ZJJTV1	张家界新闻频道	4308000001	zjjxwzhpd.cn	张家界新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/YYRTV-YYRTVXW	益阳新闻综合频道	4309000001	yyxwzhpd-430900.cn	益阳新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/HNCZTV-HNCZTV1	郴州新闻综合	4310000001	czxwzhpd-431000.cn	郴州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/HNCZTV-HNCZTV2	郴州文旅频道	4310000002	czwlpd.cn	郴州文旅频道	tv	name	自动匹配
+tvmao-zh	program/LDTV-LDTV1	娄底综合频道	4313000001	ldzhpd.cn	娄底综合频道	tv	name	自动匹配
+tvmao-zh	program_satellite/GDTV1	广东卫视	4400000001	guangdongsatellitetv.cn	广东卫视	tv	name	自动匹配
+tvmao-zh	program/GDTV-GDTV2	珠江频道	4400000002	guangdongpearlriverchannel.cn	广东珠江频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDTV-GDTV4	广东民生频道	4400000003	gdmspd.cn	广东民生频道	tv	name	自动匹配
+tvmao-zh	program/GDTV-GDTV3	广东体育频道	4400000004	guangdongsports.cn	广东体育频道	tv	name	自动匹配
+tvmao-zh	program/GDTV-GDTV7	嘉佳卡通频道	4400000005	gdjjktpd.cn	广东嘉佳卡通频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDTV-GDTV6	广东新闻频道	4400000006	guangdongnewschannel.cn	广东新闻频道	tv	name	自动匹配
+tvmao-zh	program/NANFANG-NANFANG1	广东经济科教	4400000007	guangdongeconomyscienceandeducationchannel.cn	广东经济科教频道	tv	name-norm	自动匹配
+tvmao-zh	program/NANFANG-NANFANG6	大湾区卫视	4400000008	gbasatellitetv.cn	广东大湾区卫视	tv	name-norm	自动匹配
+tvmao-zh	program/NANFANG-NANFANG3	广东4k超高清频道	4400000009	gdcgqpd.cn	广东4K超高清频道	tv	name-norm	自动匹配
+tvmao-zh	program/NANFANG-NANFANG4	广东影视频道	4400000010	guangdongdramamoviechannel.cn	广东影视频道	tv	name	自动匹配
+tvmao-zh	program/NANFANG-NANFANG5	广东少儿频道	4400000011	gdsepd.cn	广东少儿频道	tv	name	自动匹配
+tvmao-zh	program_digital/NFGW	南方购物	4400000800	shoppinginthesouth.cn	南方购物	tv	name	自动匹配
+tvmao-zh	program/GZTV-GZTV1	广州综合频道	4401000001	gzzhpd.cn	广州综合频道	tv	name	自动匹配
+tvmao-zh	program/GZTV-GZTV2	广州新闻频道	4401000002	gzxwpd.cn	广州新闻频道	tv	name	自动匹配
+tvmao-zh	program/GDSGTV-GDSGTV1	韶关新闻综合频道	4402000001	sgxwzhpd.cn	韶关新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/SZTV-SZTV12	深圳国际频道(美洲)	4403000001	szxwzhpd-440300.cn	深圳新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/SZCATV-YHMALL	深圳宜和购物	4403000800	yhgw.cn	宜和购物	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program/ZHTV-ZHTV1	珠海综合频道	4404000001	zhxwzhpd.cn	珠海新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SRTTV-SRTTV1	汕头新闻综合	4405000001	stxwzhpd.cn	汕头新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SRTTV-SRTTV2	汕头经济生活	4405000002	stjjshpd.cn	汕头经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDFS-GDFS1	佛山综合频道	4406000001	fszhpd-440600.cn	佛山综合频道	tv	name	自动匹配
+tvmao-zh	program/GDFS-GDFS3	佛山城市生活频道	4406000002	fscsshpd.cn	佛山城市生活频道	tv	name	自动匹配
+tvmao-zh	program/GDFS-GDFS4	佛山南海频道	4406000003	fsnhpd.cn	佛山南海频道	tv	name	自动匹配
+tvmao-zh	program/GDFS-GDFS5	佛山顺德频道	4406000004	fssdpd.cn	佛山顺德频道	tv	name	自动匹配
+tvmao-zh	program/JMTV-JMTV2	江门综合频道	4407000001	jmzhpd.cn	江门综合频道	tv	name	自动匹配
+tvmao-zh	program/GDZJ-GDZJ1	湛江综合频道	4408000001	zhanjiangcomprehensivenewschannel.cn	湛江新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/MMTV-MMTV2	茂名综合频道	4409000001	mmxwzhpd.cn	茂名新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDZQ-GDZQ1	肇庆综合	4412000001	zqxwzhpd.cn	肇庆新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDHZTV-GDHZTV1	惠州新闻综合	4413000001	huizhoutvnewsintegratedchannel.cn	惠州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDMZTV-GDMZTV1	梅州综合频道	4414000001	mzzhpd.cn	梅州综合频道	tv	name	自动匹配
+tvmao-zh	program/GDMZTV-GDMZTV2	梅州客家生活频道	4414000002	mzkjshpd.cn	梅州客家生活频道	tv	name	自动匹配
+tvmao-zh	program/HYTV-HYRTV-1	河源综合频道	4416000001	hyxwzhpd-441600.cn	河源新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/YANGJTV-YANGJTV	阳江综合频道	4417000001	yjzhpd.cn	阳江综合频道	tv	name	自动匹配
+tvmao-zh	program/GDQYTV-GDQYTV1	清远综合频道	4418000001	qyxwzhpd.cn	清远新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDDG-GDDG1	东莞新闻综合	4419000001	dongguancomprehensivenewschannel.cn	东莞新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/GDZS-GDZS1	中山综合频道	4420000001	zszhpd.cn	中山综合频道	tv	name	自动匹配
+tvmao-zh	program/CZBTV-CZBTV1	潮州新闻综合	4451000001	czxwzhpd-445100.cn	潮州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/CZBTV-CZBTV2	潮州民生频道	4451000002	czmspd.cn	潮州民生频道	tv	name	自动匹配
+tvmao-zh	program/GDJYTV-GDJYTV1	揭阳综合频道	4452000001	jyxwzhpd.cn	揭阳新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/GUANXI1	广西卫视	4500000001	guangxitv.cn	广西卫视	tv	name	自动匹配
+tvmao-zh	program/GUANXI-GUANXI2	广西综艺旅游频道	4500000002	guangxivarietytravelchannel.cn	广西综艺旅游频道	tv	name	自动匹配
+tvmao-zh	program/GUANXI-GUANXI3	广西都市频道	4500000003	guangxicitychannel.cn	广西都市频道	tv	name	自动匹配
+tvmao-zh	program/GUANXI-GUANXI5	广西影视频道	4500000004	guangxifilmandvideochannel.cn	广西影视频道	tv	name	自动匹配
+tvmao-zh	program/GUANXI-GXGJ	广西国际频道	4500000005	guangxiinternationalchannel.cn	广西国际频道	tv	name	自动匹配
+tvmao-zh	program/GUANXI-GUANXI7	广西新闻频道	4500000006	gxxwpd.cn	广西新闻频道	tv	name	自动匹配
+tvmao-zh	program/GUANXI-GUANXI6	广西乐思购频道	4500000800	lesigouchannel.cn	广西乐思购频道	tv	name	自动匹配
+tvmao-zh	program/GXLZTV-GXLZTV1	柳州新闻综合	4502000001	lzxwzhpd.cn	柳州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/GLTV-GLXW	桂林新闻综合频道	4503000001	glxwzhpd.cn	桂林新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/GLTV-GLKJLY	桂林科教旅游频道	4503000002	glkjlypd.cn	桂林科教旅游频道	tv	name	自动匹配
+tvmao-zh	program/BHTV-BHTV1	北海新闻综合频道	4505000001	bhxwzhpd.cn	北海新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/BHTV-BHTV2	北海经济科教频道	4505000002	bhjjkjpd.cn	北海经济科教频道	tv	name	自动匹配
+tvmao-zh	program/FCGTV-FCGTV1	防城港新闻综合	4506000001	fcgxwzhpd.cn	防城港新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/QZTVCA-QZTVCA1	钦州综合频道	4507000001	qzzhpd.cn	钦州综合频道	tv	name	自动匹配
+tvmao-zh	program/GGTV-GGTV1	贵港新闻综合频道	4508000001	ggxwzhpd.cn	贵港新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/GGTV-GGTV2	贵港科教生活频道	4508000002	ggkjshpd.cn	贵港科教生活频道	tv	name	自动匹配
+tvmao-zh	program/GXYLTV-GXYLTV1	玉林新闻综合	4509000001	ylxwzhpd.cn	玉林新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/BSTVA-BSTV1	百色综合频道	4510000001	bszhpd.cn	百色综合频道	tv	name	自动匹配
+tvmao-zh	program/HCHTV-HCHTV1	河池新闻综合频道	4512000001	hcxwzhpd.cn	河池新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/LBCTVA-LBTVCA1	来宾综合频道	4513000001	lbzhpd.cn	来宾综合频道	tv	name	自动匹配
+tvmao-zh	program/GXCZTV-GXCZTV1	崇左新闻综合	4514000001	czzhpd.cn	崇左综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program_satellite/TCTC1	海南卫视	4600000001	hainansatellitetv.cn	海南卫视	tv	name	自动匹配
+tvmao-zh	program/HAINANTV-HAINANTV3	海南社会与法频道	4600000003	hnshyfpd.cn	海南社会与法频道	tv	name	自动匹配
+tvmao-zh	program/HAINANTV-HNYSJ	海南文旅频道	4600000004	hnwlpd.cn	海南文旅频道	tv	name	自动匹配
+tvmao-zh	program/HAINANTV-HAINANTV4	海南少儿频道	4600000005	hainanchildrenschannel.cn	海南少儿频道	tv	name	自动匹配
+tvmao-zh	program/HAINANTV-HAINANTV2	海南新闻频道	4600000006	hainannewschannel.cn	海南新闻频道	tv	name	自动匹配
+tvmao-zh	program/HAIKOUTV-HAIKOUTV1	海口综合频道	4601000001	hkzhpd.cn	海口综合频道	tv	name	自动匹配
+tvmao-zh	program/HNSYTV-HNSYTV1	三亚综合频道	4602000001	syxwzhpd-460200.cn	三亚新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/SANSHATV	三沙卫视	4603000001	sanshatv.cn	三沙综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program_satellite/CCQTV1	重庆卫视	5000000001	chongqingsatellitetv.cn	重庆卫视	tv	name	自动匹配
+tvmao-zh	program/CCQTV-CCQTV3	重庆新闻频道	5000000002	cqxwpd.cn	重庆新闻频道	tv	name	自动匹配
+tvmao-zh	program/CCQTV-CCQTV2	重庆影视剧频道	5000000003	cqysjpd.cn	重庆影视剧频道	tv	name	自动匹配
+tvmao-zh	program/CCQTV-CCQTV4	重庆红叶频道	5000000004	cqhypd.cn	重庆红叶频道	tv	name	自动匹配
+tvmao-zh	program/CCQTV-CCQTV5	重庆社会与法	5000000005	cqshyfpd.cn	重庆社会与法频道	tv	name-norm	自动匹配
+tvmao-zh	program/CCQTV-CCQTV6	重庆文体娱乐	5000000006	cqwtylpd.cn	重庆文体娱乐频道	tv	name-norm	自动匹配
+tvmao-zh	program/CCQTV-CCQTV8	重庆红岩文化	5000000007	cqhywhpd.cn	重庆红岩文化频道	tv	name-norm	自动匹配
+tvmao-zh	program/CCQTV-CCQTV9	重庆新农村频道	5000000008	cqxncpd.cn	重庆新农村频道	tv	name	自动匹配
+tvmao-zh	program/CCQTV-CCQTV10	重庆少儿频道	5000000009	cqsepd.cn	重庆少儿频道	tv	name	自动匹配
+tvmao-zh	program_satellite/SCTV1	四川卫视	5100000001	sichuansatellitetv.cn	四川卫视	tv	name	自动匹配
+tvmao-zh	program/SCTV-SCTV2	四川文旅体育频道	5100000002	scwltypd.cn	四川文旅体育频道	tv	name	自动匹配
+tvmao-zh	program/SCTV-SCTV4	四川新闻频道	5100000003	scxwpd.cn	四川新闻频道	tv	name	自动匹配
+tvmao-zh	program/SCTV-SCTV5	四川影视文艺频道	5100000004	sichuanmoviesentertainment.cn	四川影视文艺频道	tv	name	自动匹配
+tvmao-zh	program/SCTV-SCTV7	四川妇女儿童频道	5100000005	scfnetpd.cn	四川妇女儿童频道	tv	name	自动匹配
+tvmao-zh	program/SCTV-SCTV9	四川乡村	5100000007	sichuanruralchannel.cn	四川乡村频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/KAMBA-TV	康巴卫视	5100000009	kangbatv.cn	四川康巴藏语卫视	tv	name-norm	自动匹配
+tvmao-zh	program/SCTV-SCTV6	四川星空购物频道	5100000800	scxkgwpd.cn	四川星空购物频道	tv	name	自动匹配
+tvmao-zh	program/CHENGDU-CHENGDU1	成都新闻综合频道	5101000001	cdxwzhpd-510100.cn	成都新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/CHENGDU-CHENGDU2	成都经济资讯频道	5101000002	cdjjzxfwpd.cn	成都经济资讯服务频道	tv	contain	自动匹配 0.870（需复核）
+tvmao-zh	program/CHENGDU-CHENGDU3	成都都市生活频道	5101000003	cddsshpd.cn	成都都市生活频道	tv	name	自动匹配
+tvmao-zh	program/CHENGDU-CHENGDU5	成都公共频道	5101000004	cdggpd.cn	成都公共频道	tv	name	自动匹配
+tvmao-zh	program/CHENGDU-CDTV-6	成都少儿频道	5101000005	cdsepd.cn	成都少儿频道	tv	name	自动匹配
+tvmao-zh	program_digital/XYCZ	星元成长	5101000900	xycz.cn	星元成长	tv	name	自动匹配
+tvmao-zh	program_digital/XYGJ	星元国剧	5101000901	xygj.cn	星元国剧	tv	name	自动匹配
+tvmao-zh	program_digital/XYOMJC	星元欧美剧场	5101000902	xyomjc.cn	星元欧美剧场	tv	name	自动匹配
+tvmao-zh	program_digital/XYOMYX	星元欧美院线	5101000903	xyomyx.cn	星元欧美院线	tv	name	自动匹配
+tvmao-zh	program_digital/XYSE	星元少儿	5101000904	xyse.cn	星元少儿	tv	name	自动匹配
+tvmao-zh	program_digital/XYSY	星元首映	5101000905	xysy.cn	星元首映	tv	name	自动匹配
+tvmao-zh	program_digital/XYYZJC	星元亚洲剧场	5101000906	xyyzjc.cn	星元亚洲剧场	tv	name	自动匹配
+tvmao-zh	program_digital/XYYZYX	星元亚洲院线	5101000907	xyyzyx.cn	星元亚洲院线	tv	name	自动匹配
+tvmao-zh	program/SCZGTV-SCZGTV1	自贡综合频道	5103000001	zgzhpd.cn	自贡综合频道	tv	name	自动匹配
+tvmao-zh	program/SCZGTV-SCZGTV2	自贡文化生活频道	5103000002	zgwhshpd.cn	自贡文化生活频道	tv	name	自动匹配
+tvmao-zh	program/SCPZHTV-SCPZHTV1	攀枝花新闻综合	5104000001	panzihihuanewschannel.cn	攀枝花新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/LUZHOUTV-KUZHOUTV1	泸州新闻频道	5105000001	luzhounewschannel.cn	泸州新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SCDYTV-SCDYTV3	德阳都市频道	5106000001	dyxwzhpd-510600.cn	德阳新闻综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/SCMYTV-SCMYTV1	绵阳新闻综合频道	5107000001	myxwzhpd.cn	绵阳新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/SCGYTV-SCGYTV1	广元综合频道	5108000001	gyzhpd.cn	广元综合频道	tv	name	自动匹配
+tvmao-zh	program/SUININGTV-UININGTV1	遂宁综合频道	5109000001	snzhpd.cn	遂宁综合频道	tv	name	自动匹配
+tvmao-zh	program/LESHANTV-LESHANTV1	乐山新闻综合	5111000001	lsxwzhpd-511100.cn	乐山新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/SCNCTV-SCNCTV1	南充综合频道	5113000001	nczhpd.cn	南充综合频道	tv	name	自动匹配
+tvmao-zh	program/MSTV-MSTV1	眉山综合频道	5114000001	mszhpdpd.cn	眉山综合频道）频道	tv	contain	自动匹配 0.853（需复核）
+tvmao-zh	program/SCYBTV-SCYBTV1	宜宾新闻综合频道	5115000001	ybxwzhpd.cn	宜宾新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/YAANTV-YAANTV1	雅安新闻综合频道	5118000001	yaxwzhpd.cn	雅安新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/YAANTV-YAANTV3	雅安文化生活频道	5118000002	yawhshpd.cn	雅安文化生活频道	tv	name	自动匹配
+tvmao-zh	program/ZIYANGTV-SUIYTV	资阳新闻综合频道	5120000001	zyzhpd.cn	资阳综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/LIANGSTV-LIANGSTV1	凉山新闻频道	5134000001	lsxwzhpd-513400.cn	凉山新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/GUIZOUTV1	贵州卫视	5200000001	guizhoutv.cn	贵州卫视	tv	name	自动匹配
+tvmao-zh	program/GUIZOUTV-GUIZOUTV2	贵州公共频道	5200000002	guizhoupublicchannel.cn	贵州公共频道	tv	name	自动匹配
+tvmao-zh	program/GUIZOUTV-GUIZOUTV3	贵州影视文艺频道	5200000003	guizhoumoviesentertainmentchannel.cn	贵州影视文艺频道	tv	name	自动匹配
+tvmao-zh	program/GUIZOUTV-GUIZOUTV4	贵州大众生活频道	5200000004	guizhoupeopleslifechannel.cn	贵州大众生活频道	tv	name	自动匹配
+tvmao-zh	program/GUIZOUTV-GUIZOUTV5	贵州生态乡村频道	5200000005	gzstxcpd.cn	贵州生态·乡村频道	tv	name-norm	自动匹配
+tvmao-zh	program/GUIZOUTV-GUIZOUTV6	贵州科教健康频道	5200000006	guizhousciencehealtheducationchannel.cn	贵州科教健康频道	tv	name	自动匹配
+tvmao-zh	program_digital/JIAYOUGO	家有购物	5200000800	gzjygwpd.cn	贵州家有购物频道	tv	contain	自动匹配 0.853（需复核）
+tvmao-zh	program/CCTVPAYFEE-TIANYUANWEIQI	天元围棋	5200000900	tywq.cn	天元围棋	tv	name	自动匹配
+tvmao-zh	program/GYTV-GYTV1	贵阳新闻综合频道	5201000001	gyxwzhpd.cn	贵阳新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/GZZYTV-GZZYTV1	遵义综合频道	5203000001	zyxwzhpd-520300.cn	遵义新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/ANSHUN-ANSHUN1	安顺新闻频道	5204000001	anshuncomprehensivenewschannel.cn	安顺新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/BJTV-BJTV1	毕节新闻频道	5205000001	bjxwzhpd.cn	毕节新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/TRTV-TRTV1	铜仁新闻综合频道	5206000001	trxwzhpd.cn	铜仁新闻综合频道	tv	name	自动匹配
+tvmao-zh	program_satellite/YNTV1	云南卫视	5300000001	yunnansatellitetv.cn	云南卫视	tv	name	自动匹配
+tvmao-zh	program/YNTV-YNTV2	云南都市频道	5300000002	yunnantvmetropolitanchannel.cn	云南都市频道	tv	name	自动匹配
+tvmao-zh	program/YNTV-YNTV3	云南娱乐频道	5300000003	yunnantventertainmentchannel.cn	云南娱乐频道	tv	name	自动匹配
+tvmao-zh	program/YNTV-YNTV5	云南影视频道	5300000004	ynyspd.cn	云南影视频道	tv	name	自动匹配
+tvmao-zh	program/YNTV-YNTV6	云南康旅频道	5300000006	ynklpd.cn	云南康旅频道	tv	name	自动匹配
+tvmao-zh	program/KMTV-KMTV1	昆明新闻综合	5301000001	kmxwzhpd.cn	昆明新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/KMTV-KMTV2	昆明经济生活	5301000002	kmjjshpd.cn	昆明经济生活频道	tv	name-norm	自动匹配
+tvmao-zh	program/KMTV-KMTV5	昆明影视综艺	5301000003	k5.cn	昆明影视综艺频道	tv	name-norm	自动匹配
+tvmao-zh	program/KMTV-KMTV4	昆明春城民生	5301000004	kmccmspd.cn	昆明春城民生频道	tv	name-norm	自动匹配
+tvmao-zh	program/YNYXTV-YNYXTV1	玉溪新闻频道	5304000001	yxxwzhpd.cn	玉溪新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/LIJIANGTV-LIJIANGTV1	丽江综合频道	5307000001	lijiangcomprehensivenewschannel.cn	丽江新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/XSBNTV-XSBNTV1	西双版纳一套	5328000001	xsbnxwzhpd.cn	西双版纳新闻综合频道	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program_satellite/XIZANGTV2	西藏卫视	5400000001	xzws.cn	西藏卫视	tv	name	自动匹配
+tvmao-zh	program/XIZANGTV-XIZANGTV3	西藏影视文化频道	5400000002	xzyswhpd.cn	西藏影视文化频道	tv	name	自动匹配
+tvmao-zh	program/LASATV-LASATV1	拉萨台	5401000001	lszhpd.cn	拉萨综合频道	tv	contain	自动匹配 0.907（需复核）
+tvmao-zh	program/LASATV-LASATV2	拉萨藏语综合	5401000002	lscyzhpd.cn	拉萨藏语综合频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/SHXITV1	陕西卫视	6100000001	shaanxisatelitaltv.cn	陕西卫视	tv	name	自动匹配
+tvmao-zh	program/SHXITV-SHXITV2	陕西新闻资讯	6100000002	lytv1.cn	陕西新闻资讯频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHXITV-SHXITV3	陕西都市青春	6100000003	sxdsqcpd.cn	陕西都市青春频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHXITV-SHXITV4	陕西银龄	6100000004	sxylpd.cn	陕西银龄频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHXITV-SHXITV6	陕西秦腔	6100000005	sxqqpd.cn	陕西秦腔频道	tv	name-norm	自动匹配
+tvmao-zh	program/SHXITV-SHXITV8	陕西体育休闲	6100000006	sxtyxxpd.cn	陕西体育休闲频道	tv	name-norm	自动匹配
+tvmao-zh	program/XIAN-XIAN1	西安新闻综合频道	6101000001	xiannewscomprehensivechannel.cn	西安新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/XIAN-XIAN2	西安都市频道	6101000002	xiancitychannel.cn	西安都市频道	tv	name	自动匹配
+tvmao-zh	program/SXXYTV-SXXYETV	咸阳教育电视台	6104000001	xyzhpd-610400.cn	咸阳综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/HZTVS-HZXWZH	汉中综合频道	6107000001	hzzhpd-610700.cn	汉中综合频道	tv	name	自动匹配
+tvmao-zh	program/ANKANGTV-ANKANG1	安康综合频道	6109000001	akzhpd.cn	安康综合频道	tv	name	自动匹配
+tvmao-zh	program_satellite/GSTV1	甘肃卫视	6200000001	gansusatellitetv.cn	甘肃卫视	tv	name	自动匹配
+tvmao-zh	program/GSTV-GSTV4	甘肃公共应急频道	6200000002	gsggyjpd.cn	甘肃公共应急频道	tv	name	自动匹配
+tvmao-zh	program/GSTV-GSTV6	甘肃文化影视频道	6200000004	gswhyspd.cn	甘肃文化影视频道	tv	name	自动匹配
+tvmao-zh	program/GSTV-GSTV3	甘肃少儿频道	6200000005	gssepd.cn	甘肃少儿频道	tv	name	自动匹配
+tvmao-zh	program/BAMC-FAMILY-CHANNEL	证券服务	6200000900	zqfw.cn	证券服务	tv	name	自动匹配
+tvmao-zh	program/LANZHOUTV-LANZHOUTV1	兰州新闻综合频道	6201000001	lanzhoucomprehensivenewschannel.cn	兰州新闻综合频道	tv	name	自动匹配
+tvmao-zh	program/LANZHOUTV-LANZHOUTV2	兰州文旅频道	6201000002	lanzhouculturetourismchannel.cn	兰州文旅频道	tv	name	自动匹配
+tvmao-zh	program/JYGTV-JYGZH	嘉峪关综合频道	6202000001	jygzhpd.cn	嘉峪关综合频道	tv	name	自动匹配
+tvmao-zh	program/GSJCTV-GSJCTV1	金昌综合频道	6203000001	jczhpd.cn	金昌综合频道	tv	name	自动匹配
+tvmao-zh	program/BAIYINTV-BAIYINTV1	白银综合频道	6204000001	byzhpd.cn	白银综合频道	tv	name	自动匹配
+tvmao-zh	program/TSTV-TSTV1	天水新闻综合频道	6205000001	tszhpd.cn	天水综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/WWTV-WWGG	武威公共频道	6206000001	wwzhpd.cn	武威综合频道	tv	contain	自动匹配 0.865（需复核）
+tvmao-zh	program/ZYTV-ZYXWZH	张掖综合	6207000001	zyxwzhpd-620700.cn	张掖新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/PLTV-PLZONGHE	平凉综合频道	6208000001	plxwzhpd.cn	平凉新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/JIUQUNTV-JIUQUANTV1	酒泉综合频道	6209000001	jqzhpd.cn	酒泉综合频道	tv	name	自动匹配
+tvmao-zh	program/JIUQUNTV-JIUQUANTV2	酒泉文旅频道	6209000002	jqwlpd.cn	酒泉文旅频道	tv	name	自动匹配
+tvmao-zh	program/QINGYANGTV-QINGYANGZH	庆阳综合频道	6210000001	qyxwzhpd-621000.cn	庆阳新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program/LINXIATV-LINXIATV1	临夏综合频道	6229000001	lxzhpd.cn	临夏综合频道	tv	name	自动匹配
+tvmao-zh	program/LINXIATV-LINXIATV2	临夏文旅频道	6229000002	lxwlpd.cn	临夏文旅频道	tv	name	自动匹配
+tvmao-zh	program_satellite/QHTV1	青海卫视	6300000001	qinghaitv.cn	青海卫视	tv	name	自动匹配
+tvmao-zh	program/QHTV-QHTV4	青海都市	6300000003	qhdspd.cn	青海都市频道	tv	name-norm	自动匹配
+tvmao-zh	program/XINING-XINING-NEWS	西宁新闻频道	6301000001	xnxwzhpd.cn	西宁新闻综合频道	tv	name-norm	自动匹配
+tvmao-zh	program_satellite/NXTV2	宁夏卫视	6400000001	ningxiasatellitechannel.cn	宁夏卫视	tv	name	自动匹配
+tvmao-zh	program/NXTV-NXTV4	宁夏文旅频道	6400000002	nxwlpd.cn	宁夏文旅频道	tv	name	自动匹配
+tvmao-zh	program/NXTV-NXJIAOYU	宁夏教育	6400000004	nxjy.cn	宁夏教育	tv	name	自动匹配
+tvmao-zh	program_satellite/XJTV1	新疆卫视	6500000001	xjws.cn	新疆卫视	tv	name	自动匹配
+tvmao-zh	program/XJTV-XJTV4	新疆汉语综艺	6500000002	xjhyzypd.cn	新疆汉语综艺频道	tv	name-norm	自动匹配
+tvmao-zh	program/XJTV-XJTV6	新疆汉语影视	6500000004	xjhyyspd.cn	新疆汉语影视频道	tv	name-norm	自动匹配
+tvmao-zh	program/XJTV-XJTV8	新疆少儿	6500000006	xjsepd.cn	新疆少儿频道	tv	name-norm	自动匹配
+tvmao-zh	program/XJTV-XETV	新疆教育台	6500000007	xjjy.cn	新疆教育	tv	fuzzy	自动匹配 0.750（需复核）
+tvmao-zh	program/UTV-UTV6	乌鲁木齐妇女儿童	6501000003	wlmqfnetpd.cn	乌鲁木齐妇女儿童频道	tv	name-norm	自动匹配
+tvmao-zh	program/CJTV-CJTV1	昌吉综合频道	6523000001	cjzhpd.cn	昌吉综合频道	tv	name	自动匹配
+tvmao-zh	program_satellite/BINGTUAN	兵团卫视	6590000001	bingtuansatellitetv.cn	兵团卫视	tv	name	自动匹配
+tvmao-zh	program/WZBTV-WZZONGHE	万州综合	5001010001	wzzhpd.cn	万州综合频道	tv	name-norm	人工核对：电视猫「万州电视台」频道页 /program/WZBTV 下的万州综合，页面标题「万州综合节目表」；去「频道」后同名。当日 w5 / w6 页均为 0 档（约 5.8KB 占位页），映射先行，上游补数据后自动出片
+tvmao-zh	program/CQFLTV-FULING1	涪陵综合频道	5001020001	flzhpd.cn	涪陵综合频道	tv	name	人工核对：电视猫「涪陵电视台」频道页 /program/CQFLTV 下的涪陵综合频道，页面标题「涪陵综合频道节目表,涪陵电视台新闻综合频道节目预告」；同名。当日 w5 / w6 页均为 0 档（约 5.8KB 占位页），映射先行，上游补数据后自动出片

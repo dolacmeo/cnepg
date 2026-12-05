@@ -1,0 +1,146 @@
+name: collect
+
+# 采集工具：在 runner 上构建采集器镜像并运行（fetch → merge → quality → bundle → corrections → publish）。
+# 仅手动触发（workflow_dispatch）：海外 runner 连不上多数国内源，日常链路是
+# 「本机抓取（scripts/daily_run.py）→ scripts/publish_bundle_branch.py 推送 a 分支
+# → .github/workflows/archive.yml 自动归档到 Release」。本文件供 runner 能连通全部上游的环境使用。
+# 采集逻辑全部在 collector/cli.py（镜像 cnepg-collector）；本文件只做：检出、构建/缓存镜像、运行、写摘要、留缓存。
+# YAML 注意：${{ }} 一律写在块式标量或块式映射的值里，不放进 {} 流式映射。
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "D（YYYY-MM-DD），留空 = 北京时间当天"
+        required: false
+        type: string
+      prune:
+        description: "发布后把日版 release 滚动到只保留 7 天（月封存不删）"
+        type: boolean
+        default: true
+      skip_fetch:
+        description: "只用缓存产物出片（不联网）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write          # 发布 Release 需要（GITHUB_TOKEN 自带，无需用户另给 token）
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+env:
+  CNEPG_REPO: dolacmeo/cnepg
+  IMAGE: cnepg-collector:local
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240   # 首次全量采集约 1 小时（cnrtv 约 25 分钟、电视猫约 32 分钟）
+    steps:
+      - name: Checkout cnepg
+        uses: actions/checkout@v4
+
+      - name: Checkout cnrtinfos (channel registry anchor)
+        uses: actions/checkout@v4
+        with:
+          repository: dolacmeo/cnrtinfos
+          path: cnrtinfos
+          sparse-checkout: dist
+          sparse-checkout-cone-mode: true
+
+      - name: Compute D (Asia/Shanghai)
+        id: d
+        run: |
+          D="${{ github.event.inputs.date }}"
+          if [ -z "${D}" ]; then D=$(TZ=Asia/Shanghai date +%F); fi
+          echo "D=${D}" >> "${GITHUB_OUTPUT}"
+          echo "D=${D}"
+
+      - name: Restore collector cache (tmp/ + data/raw/, 14 days)
+        # 不可达的源保留上一版产物：cli.py 抓取前备份、失败后回滚；跨次运行靠这份缓存
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            tmp
+            data/raw
+            !tmp/archive-*
+            !tmp/bundle-check-*
+          key: collector-${{ steps.d.outputs.D }}-${{ github.run_id }}
+          restore-keys: |
+            collector-
+
+      - name: Build collector image (cached)
+        uses: docker/build-push-action@v6
+        with:
+          context: collector
+          load: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha,scope=collector
+          cache-to: type=gha,mode=max,scope=collector
+
+      - name: Collect (fetch → merge → quality → bundle → corrections → publish)
+        id: collect
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          D="${{ steps.d.outputs.D }}"
+          FLAGS="--date ${D}"
+          PRUNE="${{ github.event.inputs.prune }}"
+          if [ -z "${PRUNE}" ] || [ "${PRUNE}" = "true" ]; then FLAGS="${FLAGS} --prune"; fi
+          if [ "${{ github.event.inputs.skip_fetch }}" = "true" ]; then FLAGS="${FLAGS} --skip-fetch"; fi
+          set +e
+          docker run --rm \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "${GITHUB_WORKSPACE}:/work" \
+            -v "${GITHUB_WORKSPACE}/cnrtinfos:/cnrtinfos:ro" \
+            -e GITHUB_TOKEN -e CNEPG_REPO -e CNRTINFOS_PATH=/cnrtinfos \
+            "${IMAGE}" ${FLAGS}
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+          # 逐源成败 + 覆盖率：cli.py 写的 Markdown 摘要直接进 job summary；它没写出来时给出最小说明
+          SUMMARY="tmp/collector/summary-${D}.md"
+          if [ -f "${SUMMARY}" ]; then
+            cat "${SUMMARY}" >> "${GITHUB_STEP_SUMMARY}"
+          else
+            {
+              echo "## cnepg collect ${D} — ❌ 未产出摘要（rc=${rc}）"
+              echo
+              echo "日志：logs/collector-${D}.log（见下方 artifact）"
+            } >> "${GITHUB_STEP_SUMMARY}"
+          fi
+          exit ${rc}   # 2 预检 / 3 抓取或合并 / 4 质量门 / 5 bundle / 6 发布 / 7 修正：任一非零即 job 失败
+
+      - name: Upload run logs and summary (14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collect-logs-${{ steps.d.outputs.D }}
+          path: |
+            logs/collector-*.log
+            tmp/collector/*.md
+            tmp/collector/*.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload bundle artifact (14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-${{ steps.d.outputs.D }}
+          path: dist/bundle/${{ steps.d.outputs.D }}
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Save collector cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            tmp
+            data/raw
+            !tmp/archive-*
+            !tmp/bundle-check-*
+          key: collector-${{ steps.d.outputs.D }}-${{ github.run_id }}

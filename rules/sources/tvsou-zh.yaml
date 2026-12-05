@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: tvsou-zh
+name: 搜视网
+channel_tier: commercial
+origin: aggregator
+adapter: tvsou
+url: "https://www.tvsou.com/epg/"
+days: 7
+coverage: 索引 111 个
+priority: 3
+status: pending
+license: 无开放许可；标注参考电视猫
+probe: tvsou-zh.json
+note: 仅验可达与索引
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在本机探测记录，不入库）

@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: rthk-hk
+name: 香港电台 RTHK
+channel_tier: official
+origin: broadcaster
+adapter: rthk
+url: "https://www.rthk.hk/timetable/main_timetable/{date}"
+days: 7
+coverage: "13 频道（电视 5 + 广播 8）"
+priority: 2
+status: pilot
+license: 版权归 RTHK
+probe: rthk-hk.json
+note: JSON 包 HTML；T+6 仍有表
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在本机探测记录，不入库）

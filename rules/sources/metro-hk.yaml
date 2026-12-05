@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: metro-hk
+name: 新城電台
+channel_tier: official
+origin: broadcaster
+adapter: metro
+url: "https://www.metroradio.com.hk/1044/Schedule/Default2024.aspx"
+days: 0
+coverage: "0"
+priority: 4
+status: pending
+license: 版权归新城
+probe: hk_mo
+note: 节目表页为 AJAX 局部刷新，静态 HTML 无时间，需抓 XHR
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在本机探测记录，不入库）

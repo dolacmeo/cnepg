@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: qtfm-radio
+name: 蜻蜓FM 单台页
+channel_tier: commercial
+origin: aggregator
+adapter: qtfm
+url: "https://m.qtfm.cn/channels/<id>/"
+days: 1
+coverage: 按台（枚举受限）
+priority: 4
+status: candidate
+license: 无声明
+probe: qtfm-radio.json
+note: "单台页 m.qtfm.cn/channels/<id>/ 内嵌 playBill（昨日/今日，ISO 时间，可解析）；但 robots.txt 禁止 /categories、/search 与一切带查询串的 URL，sitemap 不含频道，首页与榜单的 SSR 无电台列表——没有合规的频道枚举途径，拿不到 channel id，未接通"
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在本机探测记录，不入库）

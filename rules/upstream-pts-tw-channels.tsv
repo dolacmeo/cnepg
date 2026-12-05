@@ -1,0 +1,10 @@
+# cnepg 上游频道映射：pts-tw（公视官方节目表 schedule.pts.org.tw）。
+# 一页只含公视主频；规则 rules/rules/pts-tw.yaml 以 parse.group.split（ds-schedule-surface__week-grid）后的块序号为 upstream_id，
+# 页面按时段区（data-schedule-section）分 4 个 grid（0=晨间 morning … 3=夜间 night），4 块同属公视主频，全部映射到 pts.cn（规则 first_wins=false）。
+# name 为锚点 dist/cnrtinfos.json 的繁体频道名（region.province=台湾），name_hans 为对应简体；local_id 为 cnrtinfos channel_id。
+# 未映射：pts3.cn 公視3台 / ptstaigi.cn 公視台語台 / ptsxs.cn 小公視 —— 频道切换在客户端渲染，请求参数未定位。
+# feed_id	upstream_id	name	name_hans	local_number	local_id	local_name	media_type	evidence	note
+pts-tw	0	公視	公视	7100000007	pts.cn	公視	tv	key	时段区块 0（morning）；页面频道选择器标题=公視；payload channelId=5
+pts-tw	1	公視	公视	7100000007	pts.cn	公視	tv	key	时段区块 1（afternoon）
+pts-tw	2	公視	公视	7100000007	pts.cn	公視	tv	key	时段区块 2（evening）
+pts-tw	3	公視	公视	7100000007	pts.cn	公視	tv	key	时段区块 3（night）

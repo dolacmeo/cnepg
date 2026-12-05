@@ -1,0 +1,173 @@
+# 数据契约（v1.1）
+
+本文定义采集器产出的分片 JSON 的全部文件、字段与生成规则。消费方是服务端（接入 bundle 内的 `site/`）与归档（Release 资产、`a` 分支文件）；两者都只消费分片 JSON，不解析 XMLTV，也不做二次建库。生成端为 `scripts/build_unified.py`（`site/`）、`scripts/build_search_index.py`（`all.json`）与 `scripts/build_bundle.py`（bundle 内的 `site/` 与清单文件）。
+
+| schema | 文件 |
+|---|---|
+| `cnepg/programmes/v1` | `d/<date>/<id>.json` 单频道单日节目单 |
+| `cnepg/channel/v1` | `ch/<id>.json` 频道详情 |
+| `cnepg/site/v1` | `index.json` 频道清单、`manifest.json` |
+| `cnepg/search/v1` | `all.json` 搜索索引 |
+| `cnepg/bundle/v1` · `cnepg/checksums/v1` · `cnepg/release/v1` | bundle 的 `manifest.json`、`checksums.json`、`release.json` |
+
+## 1. 为什么分片
+
+完整节目单是一个很大的 XML；按「频道 × 日」切片后，单次请求只取需要的那一天，缓存按频道与日期失效，更新时只重传变化的日期。完整多日节目单仍以 XMLTV 形式随 Release 分发（`e*.xml.gz`）。
+
+## 2. 目录结构
+
+```
+site/（或 bundle 内的 site/）
+  manifest.json                 版本、生成时间、覆盖
+  index.json                    频道清单（含 now / next）
+  all.json                      搜索索引
+  d/<YYYY-MM-DD>/<id>.json      单频道单日节目单
+  ch/<id>.json                  频道详情（含可用日期）
+```
+
+命名约束：
+
+- `<id>` 必须是 cnrtinfos 频道名录中存在的 `id`，形如 `cctv1.cn`。
+- `<YYYY-MM-DD>` 为 `Asia/Shanghai` 日期。
+- 文件一律 UTF-8、无 BOM、LF 换行；同一输入两次生成，除 `generatedAt` 外字节一致。
+
+## 3. `manifest.json`
+
+```json
+{
+  "schema": "cnepg/site/v1",
+  "generatedAt": "<ISO 8601，+08:00>",
+  "timezone": "Asia/Shanghai",
+  "days": ["<YYYY-MM-DD>", "..."],
+  "coverage": { "channelsWithProgrammes": 0, "bySource": { "<feed>": 0 } },
+  "merge": { "ruleSources": { "<feed>": { "priority": 0, "publishable": true, "fillOnly": false, "inOutput": 0 } } }
+}
+```
+
+`coverage.channelsWithProgrammes` 是有节目单的频道数，必须与 `index.json` 的频道数和 `ch/` 文件数一致（质量门 A8）。全库频道数（规范频道）与有节目单的频道数分开呈现，见 `coverage.json`。
+
+## 4. `index.json`
+
+只含每个频道的 `now` / `next` 两个节目，不含完整节目单。
+
+```json
+{
+  "schema": "cnepg/site/v1",
+  "generatedAt": "<ISO 8601，+08:00>",
+  "timezone": "Asia/Shanghai",
+  "days": ["<YYYY-MM-DD>", "..."],
+  "window": { "D": "<YYYY-MM-DD>", "days": ["<D-1>", "<D>"] },
+  "coverage": { "registryChannels": 0, "channelsWithProgrammes": 0 },
+  "channels": [
+    {
+      "id": "cctv1.cn", "number": "0000000001", "name": "CCTV-1 综合",
+      "mediaType": "tv", "level": "central", "province": "中央", "gb": "000000",
+      "logo": "/logos/x256/0000000001.webp",
+      "now":  { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "新闻联播" },
+      "next": { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "天气预报" }
+    },
+    { "id": "cctv2.cn", "number": "0000000002", "name": "CCTV-2 财经", "mediaType": "tv",
+      "level": "central", "province": "中央", "gb": "000000", "logo": null, "now": null, "next": null }
+  ]
+}
+```
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `id` | string | 是 | 规范频道 id，永不变 |
+| `number` | string | 是 | 台号 |
+| `name` | string | 是 | 展示名 |
+| `mediaType` | `tv` / `radio` | 是 | 媒体类型 |
+| `level` | `central` / `province` / `city` / `county` / `overseas` | 是 | 层级 |
+| `province` | string | 是 | 省级名称 |
+| `gb` | string | 是 | 6 位行政区划码（中央级为 `000000`） |
+| `logo` | string / null | 是 | 台标路径；无台标为 `null` |
+| `now` / `next` | object / null | 是 | 当前 / 下一档；无节目单为 `null` |
+
+- `window`：bundle 锚定的 D 与两天窗口；`days` 只列窗口内有分片的日期。
+- `coverage.registryChannels`（全库频道数）与 `channelsWithProgrammes`（有节目单的频道数）必须分开呈现。
+- `now` / `next` 由生成端按 `generatedAt` 计算，消费方不重算；`generatedAt` 距当前超过 6 小时，消费方可据此提示数据可能过期。
+
+## 5. `d/<date>/<id>.json`
+
+```json
+{
+  "schema": "cnepg/programmes/v1",
+  "id": "cctv1.cn",
+  "date": "<YYYY-MM-DD>",
+  "timezone": "Asia/Shanghai",
+  "source": "cntv-zh",
+  "programmes": [
+    { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "今日说法" },
+    { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "生活早参考", "padded": "<feed>" }
+  ]
+}
+```
+
+- 时间一律 ISO 8601 带偏移（`+08:00`），禁止本地化时间字符串。
+- `programmes` 按 `s` 升序，允许跨零点（`e` 可落到次日）；跨零点的档归起始日。
+- `title` 保留原始节目名，不做归一化。
+- `source` 是合并后该日的主源 id。
+- 可选字段 `desc` / `category` / `rating`：有则带上，无则省略，不写 `null`。
+- 由次优先源补位的档带 `padded: "<feed>"`（补位来源的 id）；补不上的缺口保留为缺口。
+
+## 6. `ch/<id>.json`
+
+```json
+{
+  "schema": "cnepg/channel/v1",
+  "id": "cctv1.cn",
+  "number": "0000000001",
+  "name": "CCTV-1 综合",
+  "aliases": ["CCTV1", "央视一套", "中央电视台综合频道"],
+  "mediaType": "tv",
+  "level": "central",
+  "status": "active",
+  "province": "中央",
+  "gb": "000000",
+  "logo": "/logos/x256/0000000001.webp",
+  "frequencies": [],
+  "days": [
+    { "date": "<YYYY-MM-DD>", "count": 34, "source": "cntv-zh" },
+    { "date": "<YYYY-MM-DD>", "count": 32, "source": "cntv-zh" }
+  ]
+}
+```
+
+`days` 是「哪天有数据」的索引，`source` 标明每日的主源；消费方据此决定是否请求 `d/` 分片。`frequencies` 仅广播有值，沿用 cnrtinfos 的结构（`band` / `value` / `city`）。
+
+## 7. `all.json`（搜索索引）
+
+```json
+{
+  "schema": "cnepg/search/v1",
+  "count": 0,
+  "items": [
+    ["cctv1.cn", "0000000001", "CCTV-1 综合", "tv|central|000000", "CCTV1 央视一套 中央电视台综合频道", "cctvzh"]
+  ]
+}
+```
+
+数组位置固定：`[id, number, name, facets, aliases, pinyin]`。`facets` 用 `|` 连接 `mediaType|level|gb`；`aliases` 空格连接；`pinyin` 为全拼首字母（pypinyin），无则空串。`count` 等于规范频道总数。用数组而非对象是为了压缩体积。
+
+## 8. 生成规则
+
+```
+各源原始节目单（data/raw/<feed>/<D>.json、tmp/*.json）
+  ├── 时间字符串 → ISO 8601 +08:00
+  ├── 按 (id, date) 合并 → d/
+  ├── 按 id 汇总 days → ch/
+  └── channels + now/next → index.json，全部频道 → all.json
+```
+
+1. **幂等**：同一输入两次生成，除 `generatedAt` 外字节一致。
+2. **不写空文件**：某频道某日无节目，不生成 `d/` 分片。
+3. **原子性**：先写临时目录，全部成功后再整体替换。
+4. **校验和**：bundle 的 `checksums.json`（`cnepg/checksums/v1`）列出 bundle 内全部文件的字节数与 sha256；`index.json` 按归一化后的内容计算。
+
+## 9. 消费方约定
+
+- 时间以带偏移的 ISO 8601 为准，消费方不重新解释时区。
+- 服务端对 `/v1/*` 响应带 `ETag` / `Cache-Control`：列表类接口的 `max-age` 由 `CNEPG_CACHE_TTL_SECS` 决定，`/v1/now-next` 由 `CNEPG_NOW_NEXT_TTL_SECS` 决定，节目单与 XMLTV 由 `CNEPG_PROGRAMMES_TTL_SECS` 决定并附带 `stale-while-revalidate=86400`。
+- 数据缺失时的降级：`logo` 为 `null` 表示无台标；`now` 为 `null` 表示暂无节目单。
+- 契约变更必须升版本号（`cnepg/…/v2`），消费方同时兼容当前与上一版一个发布周期。

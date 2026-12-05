@@ -1,0 +1,35 @@
+feed_id	name	channel_tier	origin	adapter	url	days	coverage	priority	status	license	probe	note
+cntv-zh	央视网节目单接口	official	broadcaster	cntv_tv	https://api.cntv.cn/epg/getEpgInfoByChannelNew	3	87 条映射 / 85 有节目	2	pilot	接口未见开放许可	cntv-zh.json	电视唯一官方源；已接入统一分片（8,902 档/3 天）
+rthk-hk	香港电台 RTHK	official	broadcaster	rthk	https://www.rthk.hk/timetable/main_timetable/{date}	7	13 频道（电视 5 + 广播 8）	2	pilot	版权归 RTHK	rthk-hk.json	JSON 包 HTML；T+6 仍有表
+tvb-hk	TVB 节目表 API	official	broadcaster	tvb	https://programme.tvb.com/api/schedule?input_date={date}&network_code={code}	2	4 频道（B/C/J/P）	2	pilot	版权归 TVB	tvb-hk.json	单日 45 档，中英双语字段
+mytvsuper-hk	myTV SUPER	official	broadcaster	mytvsuper	https://content-api.mytvsuper.com/v1/epg?network_code={code}&from={day}&to={day}	8	100 频道	3	pilot	版权归 TVB/myTV	mytvsuper-hk.json	单请求 1 天，需按天循环
+hoy-hk	HOY TV	official	broadcaster	hoy	https://epg-file.hoy.tv/hoy/OTT{code}{date}.xml	22	3 频道（76/77/78）	2	candidate	版权归 HOY	hoy-hk.json	官方 XML，单文件 22 天 845 档
+cnr-cn	中央广播电视总台（中国广播网时间表）	official	broadcaster	cnr	https://www.cnr.cn/jmb/	7	14 套频率，8 个可解析	1	pilot	版权归总台	cnr-cn.json	官方周表；构建时优先级高于 cnrtv；中国之声逐档与官方一致
+pts-tw	公视 PTS	official	broadcaster	pts	https://schedule.pts.org.tw/	7	1 频道（pts）	2	pilot	版权归公视	pts-tw.json	周表 236 个节目块，article[aria-label]
+cts-tw	华视 CTS	official	broadcaster	cts	https://www.cts.com.tw/schedule	7	华视主频等	2	pilot	版权归华视	cts-tw.json	Nuxt payload 内嵌，含集数/简介/分级
+taiwanplus	TaiwanPlus	official	broadcaster	taiwanplus	POST /api/proxy -> /api/live/live-schedule-today	7	1 频道	3	pending	版权归 TaiwanPlus	taiwanplus.json	调用方式已破解（需 POST /api/proxy 代发），上游服务当前不可用
+tvmao-zh	电视猫	commercial	aggregator	tvmao	https://m.tvmao.com/<slug>-w{N}.html	7	上游 1143 slug / 映射 671 / 实抓 639 频道	3	pilot	无开放许可；robots 禁 /data/ /js/	tvmao-zh.json	已接入统一产物：52,530 档 / 7 天，source=tvmao-zh
+tvsou-zh	搜视网	commercial	aggregator	tvsou	https://www.tvsou.com/epg/	7	索引 111 个	3	pending	无开放许可；标注参考电视猫	tvsou-zh.json	仅验可达与索引
+qtfm-radio	蜻蜓FM 单台页	commercial	aggregator	qtfm	https://m.qtfm.cn/channels/<id>/	1	按台（枚举受限）	4	candidate	无声明	qtfm-radio.json	单台页 m.qtfm.cn/channels/<id>/ 内嵌 playBill（昨日/今日，ISO 时间，可解析）；但 robots.txt 禁止 /categories、/search 与一切带查询串的 URL，sitemap 不含频道，首页与榜单的 SSR 无电台列表——没有合规的频道枚举途径，拿不到 channel id，未接通
+kuke31-xmltv	kuke31/xmlgz（all.xml）	community	aggregator	xmltv	https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz	7	510 频道声明 / 179 有节目	9	pilot	未声明	kuke31-xmltv.json	7 天 13 万档，18MB；覆盖最广的社区源
+ccsh-iptv-xmltv	CCSH/IPTV（e.xml）	community	aggregator	xmltv	https://raw.githubusercontent.com/CCSH/IPTV/main/e.xml.gz	1	498 频道	9	pending	未声明	ccsh-iptv-xmltv.json	只 1 天，疑似滞后
+laozhang-xmltv	51zmt 老张 EPG	community	aggregator	xmltv	http://epg.51zmt.top:8000/e.xml.gz	2	100 频道 / 7033 档	9	reference	无声明	laozhang-xmltv.json	只 2 天，字段仅 title
+rti-tw	中央廣播電臺（RTI）	official	broadcaster	rti	https://www.rti.org.tw/programview?uid=4	1	92 条/页	3	pending	版权归 RTI	-	可解析（日期+时间+标题），但页面无频道字段，无法归属到具体频率；不硬接
+metro-hk	新城電台	official	broadcaster	metro	https://www.metroradio.com.hk/1044/Schedule/Default2024.aspx	0	0	4	pending	版权归新城	hk_mo	节目表页为 AJAX 局部刷新，静态 HTML 无时间，需抓 XHR
+tdm-mo	澳門電台（TDM）	official	broadcaster	-	https://www.tdm.com.mo/	0	0	4	pending	版权归 TDM	hk_mo	站为 SPA 壳，无静态节目表
+iptv-org-config	iptv-org/epg 站点配置	community	broadcaster	-	https://github.com/iptv-org/epg	-	254 站点；中国 6 个	1	candidate	Unlicense	-	不抓产物，只取官方端点
+suzukua-xmltv	suzukua/epg	community	aggregator	xmltv	https://github.com/suzukua/epg	7	119 频道	9	pending	MIT	-	主仓库已无产物文件
+provincial-cn	省级台官网（14 个）	official	broadcaster	-	-	0	14 个均无匿名接口	5	rejected	-	-	需签名 / 不通 / 只给元数据
+cnrtv-cn	电台之家（cnrtv.cn）	community	aggregator	html	https://cnrtv.cn/epg<N>.html	7	三条枚举路径并集 1083 台 / 对齐规范 612 / 出片 607（85,621 档）	8	pilot	无声明（robots.txt 404）	-	media 1-218 + 地区页 a-<id>；7 tab 周表；平均日覆盖 93.8%
+cztv-zj	浙江广电 CZTV	official	broadcaster	cztv	https://p.cztv.com/api/paas/program/{station_id}/{YYYYMMDD}	3	待定（station_id 需取）	3	pending	版权归浙江广电	-	epghub 发现；接口 200 可用，需取真实 station_id
+nowtv-hk	香港 Now TV	official	broadcaster	nowtv	https://nowplayer.now.com/tvguide	7	待定	3	pending	版权归 PCCW	-	epghub 发现；返回 HTML，JSON 接口待定位
+epghub-ref	riverscn/epghub	community	aggregator	reference	https://github.com/riverscn/epghub	-	9 个刮削器	1	reference	MIT?	-	刮削器清单即源清单：cctv/cztv/mytvsuper/nowtv/tvmao/tvsou/discoverychannel_tw
+ximalaya-radio	喜马拉雅 FM	commercial	aggregator	json-path	https://live.ximalaya.com/live-web/v1/getProgramSchedules?radioId={key}&device=ios	3	枚举 511 台 / 映射 206（exact 188 + alias 18）/ 出片 196 频道 10,566 档 / 新增 38	9	pilot	无开放许可	ximalaya-radio.json	昨/今/明三桶，约 14 档/日；radioId 枚举自网页版电台页的列表接口（规则层 parse.days 多日桶）；目录不含央广频率；与站点时间轴同起点标题一致率 36.7%，只作末位补位与成源
+radio-cn	云听（中央广播电视总台）	official	broadcaster	-	https://www.radio.cn/	0	0	3	pending	版权归总台	-	Web 只有落地页，须 App 逆向；与 cnr.cn 价值重叠
+ajmide	阿基米德（上海广播）	official	broadcaster	-	https://www.ajmide.com/	0	0	4	pending	版权归 SMG	-	同上，只有落地页
+radio-dirs	电台目录站（obiradio/yunfm/radiobase/55i8/guangbowang/hndt）	commercial	aggregator	-	-	0	0	9	rejected	无声明	-	只有播放目录，无起止时间，不做 EPG 源
+hndt-cn	河南广播网（河南台）	official	broadcaster	hntv	https://pubmod.hntv.tv/program/getAuth/live/class/program/{type}	1	115 个频道	3	candidate	版权归河南台	-	签名 SHA256("6ca114a836ac7d73"+timestamp)；只有当前节目，日节目接口 programs 为空
+csztv-cn	苏州广播电视总台（官方节目时间表）	official	broadcaster	csztv	https://www.csztv.cn/dspd/jmsjb/index.shtml	7	电视 5 个频道 tab	2	pilot	版权归苏州广电	-	静态 HTML，5 频道×7 天；只有开始时间，结束取下一档；已接入 4 频道 403 档
+gdtv-cn	广东广播电视台（epg.gdtv.cn 官方节目表）	official	broadcaster	-	https://epg.gdtv.cn/f/{key}/{date}.xml	7	清单 14 个频道，11 个映射到规范；各频道可得 1–15 天	2	pilot	版权归广东广播电视台；接口未见开放许可	本机探测记录，不入库	页面 JS 渲染但数据层是静态 XML（epg.js 自取 /f/<c>/<date>.xml），规则直接取 XML；超出频道可得日期返回 502 记 empty
+hebtv-cn	河北广播电视台（hebtv.com 官方节目单，渲染型）	official	broadcaster	-	https://www.hebtv.com/2/2gfwz/jmb/index.shtml	7	省级 7 个频道中 5 个映射到规范；页面只给当天前后 3 天，一个频道日一次渲染	2	pilot	版权归河北广播电视台；接口未见开放许可	本机探测记录，不入库	首个 render: true 源：静态 HTML 无节目表，Playwright 渲染并点击频道 / 日期后取 DOM；需要本机 playwright + chromium
+sxrtv-cn	山西网络广播电视台（sxrtv.com 官方节目单）	official	broadcaster	-	https://apphhplushttps.sxrtv.com/epg/{key}.json	7	省级 6 个频道（SXTV1..SXTV6）全部映射到规范；每频道一次返回约一个月	2	pilot	版权归山西广播电视台；接口未见开放许可	本机探测记录，不入库	页面 JS 渲染（liveList）但数据层是静态 JSONP，规则剥壳后按 json-path 取；CORS *，可被网页客户端直连

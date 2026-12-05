@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: cztv-zj
+name: 浙江广电 CZTV
+channel_tier: official
+origin: broadcaster
+adapter: cztv
+url: "https://p.cztv.com/api/paas/program/{station_id}/{YYYYMMDD}"
+days: 3
+coverage: 待定（station_id 需取）
+priority: 3
+status: pending
+license: 版权归浙江广电
+probe: null
+note: epghub 发现；接口 200 可用，需取真实 station_id
+runtime:
+  cors: true
+  render: false
+  throttleMs: 300
+  corsNote: "探测 HTTP 206，ACAO=*"

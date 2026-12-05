@@ -1,0 +1,43 @@
+# cnepg 规则层。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: kuke31-xmltv
+adapter: null
+note: "xmltv 取数。raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz 整包一次（.gz 按魔数解压，约 18MB、7–8 天 13 万档）；<channel id> 为数字串、display-name 为简体频道名，映射靠 scripts/gen_kuke31_map.py 生成的 rules/upstream-kuke31-xmltv-channels.tsv。缺 stop 的档结束取下一档开始。社区源、许可未声明：只进收集面，不进公开 bundle；合并时只做补位，且仅限与电视猫对拍同起点标题一致率 ≥80% 的频道日（merge.crosscheck，报告由 scripts/crosscheck_kuke31.py 产出）。GitHub raw 在本机不走代理时极慢甚至超时。"
+mapping:
+  method: manual
+  file: rules/upstream-kuke31-xmltv-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"
+  per: feed
+parse:
+  type: xmltv
+time:
+  mode: absolute
+  zone: "+08:00"
+  unit: xmltv
+  start: start
+  end: stop
+  missing_end: next
+  last_minutes: 30
+fields:
+  title: title
+  desc: desc
+  category: null
+merge:
+  priority: 9
+  publishable: false
+  fill_only: true
+  crosscheck:
+    against: tvmao-zh
+    min_agreement: "0.8"
+    unit: channel-day
+    report: data/crosscheck/kuke31-vs-tvmao-<D>.tsv
+runtime:
+  cache_ttl: 43200
+  throttleMs: 300
+  retries: 2
+  retry_backoff: 5
+  timeout: 240
+  breaker: 2

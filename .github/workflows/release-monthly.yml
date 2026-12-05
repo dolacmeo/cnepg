@@ -1,0 +1,58 @@
+name: release-monthly
+
+# monthly 版 Release：UTC 16:20 = 北京次日 00:20；每月 1 日北京时间 00:20 执行，处理上个月。cron 无法表达「月末」，故每日触发，由门控步骤判断北京时间当天是否为 1 日
+# 运行 scripts/build_period_release.py：从周期内每个日版 Release 取 e.xml.gz 与 site-<yyyymmdd>.tar.gz 合并，生成 e-<起>-<止>.xml.gz
+# （validate_xmltv.py --dtd 校验）与 s-<起>-<止>.tar.gz（年：index.json），上传到 w<周一> / m<1 日> / y<0101>。
+# 周期数据不完整（缺日版）时照常生成，manifest 标注缺失日期。手动触发可用 date 指定周期内任一天（yyyymmdd）。
+# YAML 注意：${{ }} 只写在块式映射的值里，不放进 {} 流式映射。
+
+on:
+  schedule:
+    - cron: "20 16 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "周期内任一天 yyyymmdd（留空 = 刚结束的monthly）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-monthly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Gate — only when it is the 1st of the month in Beijing (UTC 16:20 = Beijing 00:20 next day)
+        id: gate
+        run: |
+          if [ "$(TZ=Asia/Shanghai date +%-d)" = "1" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with:
+          python-version: "3.12"
+
+      - name: Install lxml (DTD validation)
+        if: steps.gate.outputs.go == '1'
+        run: pip install --quiet lxml
+
+      - name: Build and publish monthly release
+        if: steps.gate.outputs.go == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATE: ${{ inputs.date }}
+        run: |
+          args=(--kind month)
+          if [ -n "$DATE" ]; then args+=(--date "$DATE"); fi
+          python scripts/build_period_release.py "${args[@]}" --prune

@@ -1,0 +1,49 @@
+# cnepg 规则层。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: rthk-hk
+adapter: null
+note: "html-regex 取数（JSON 包 HTML）。www.rthk.hk/timetable/main_timetable/{YYYYMMDD} 一天一页，返回 JSON result[]，每项 name=频道键（dtt31..35 / radio1..5 / pth / radiocnrhk / radiocmgrgb）、data=该频道当日 HTML。每档一个 showWrap：timeRow 为 HH:MM-HH:MM，标题取 a.showTit[title]；页面按自然日 00:00 起，结束 00:00 归次日（cross-day）。TV 块里的 data-date 是单集首播日期，不是播出日期，不采。官方源，可进公开面。本机直连 TLS 握手被重置时需经系统代理（urllib 识别 HTTPS_PROXY / 系统代理）。"
+mapping:
+  method: manual
+  file: rules/upstream-rthk-hk-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://www.rthk.hk/timetable/main_timetable/{date}"
+  per: day
+  days: 8
+  start_offset: -1
+  date_format: "%Y%m%d"
+parse:
+  type: html-regex
+  group:
+    json: "result[]"
+    key: name
+    html: data
+  row:
+    regex: '<div class="showWrap(?:(?!<div class="showWrap).)*'
+    flags: S
+time:
+  mode: cross-day
+  zone: "+08:00"
+  anchor: request
+  start:
+    regex: 'class="timeRow">\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})'
+    group: 1
+  end:
+    regex: 'class="timeRow">\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})'
+    group: 2
+fields:
+  title:
+    regex: 'class="showTit" title="([^"]*)"'
+    clean: html-unescape strip-ws collapse-ws
+  desc: null
+  category: null
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  cache_ttl: 21600
+  throttleMs: 400
+  retries: 3
+  breaker: 3

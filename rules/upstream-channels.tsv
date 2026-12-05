@@ -1,0 +1,88 @@
+# feed_id	upstream_id	upstream_name	local_number	local_id	local_name	media_type	evidence	note
+cntv-zh	shenzhen	深圳卫视	4403000005	szws.cn	深圳卫视	tv	manual	央视网 site_id=shenzhen 在播；本地补录
+cntv-zh	cctv1	CCTV-1 综合	0000000001	cctv1.cn	CCTV-1 综合	tv	id-equal	upstream CCTV1.cn@SD
+cntv-zh	cctv2	CCTV-2 财经	0000000002	cctv2.cn	CCTV-2 财经	tv	id-equal	upstream CCTV2.cn@SD
+cntv-zh	cctv3	CCTV-3 综艺	0000000003	cctv3.cn	CCTV-3 综艺	tv	id-equal	upstream CCTV3.cn@SD
+cntv-zh	cctv5	CCTV-5 体育	0000000005	cctv5.cn	CCTV-5 体育	tv	id-equal	upstream CCTV5.cn@SD
+cntv-zh	cctv6	CCTV-6 电影	0000000006	cctv6.cn	CCTV-6 电影	tv	id-equal	upstream CCTV6.cn@SD
+cntv-zh	cctv7	CCTV-7 国防军事	0000000007	cctv7.cn	CCTV-7 国防军事	tv	id-equal	upstream CCTV7.cn@SD
+cntv-zh	cctv8	CCTV-8 电视剧	0000000008	cctv8.cn	CCTV-8 电视剧	tv	id-equal	upstream CCTV8.cn@SD
+cntv-zh	cctvjilu	CCTV-9 纪录	0000000009	cctv9.cn	CCTV-9 纪录	tv	id-equal	upstream CCTV9.cn@SD
+cntv-zh	cctv10	CCTV-10 科教	0000000010	cctv10.cn	CCTV-10 科教	tv	id-equal	upstream CCTV10.cn@SD
+cntv-zh	cctv11	CCTV-11 戏曲	0000000011	cctvopera.cn	CCTV-11 戏曲	tv	name	上游同名
+cntv-zh	cctv12	CCTV-12 社会与法	0000000012	cctv12.cn	CCTV-12 社会与法	tv	id-equal	upstream CCTV12.cn@SD
+cntv-zh	cctv13	CCTV-13 新闻	0000000013	cctv13.cn	CCTV-13 新闻	tv	id-equal	upstream CCTV13.cn@SD
+cntv-zh	cctvchild	CCTV-14 少儿	0000000014	cctv14.cn	CCTV-14 少儿	tv	id-equal	upstream CCTV14.cn@SD
+cntv-zh	cctv15	CCTV-15 音乐	0000000015	cctv15.cn	CCTV-15 音乐	tv	id-equal	upstream CCTV15.cn@SD
+cntv-zh	cctv5plus	CCTV-5+ 体育赛事	0000000018	cctv5plus.cn	CCTV-5+ 体育赛事	tv	id-equal	upstream CCTV5Plus.cn@SD
+cntv-zh	cctvyule	CCTV娱乐	0000000020	cctventertainment.cn	CCTV-娱乐	tv	id-equal	upstream CCTVEntertainment.cn@SD
+cntv-zh	cctveurope	CCTV-4 (欧洲)	0000000023	cctv4europe.cn	CCTV-4 中文国际（欧洲）	tv	id-equal	upstream CCTV4Europe.cn@SD
+cntv-zh	cctvamerica	CCTV-4 (美洲)	0000000024	cctv4america.cn	CCTV-4 中文国际（美洲）	tv	id-equal	upstream CCTV4America.cn@SD
+cntv-zh	cetv1	CETV-1	0000000031	cetv1.cn	CETV-1 综合教育	tv	id-equal	upstream CETV1.cn@SD
+cntv-zh	cetv2	CETV-2	0000000032	cetv2.cn	CETV-2 空中课堂	tv	id-equal	upstream CETV2.cn@SD
+cntv-zh	cetv3	CETV-3	0000000033	cetv3.cn	CETV-3 北京地面	tv	id-equal	upstream CETV3.cn@SD
+cntv-zh	dianshigouwu	CCTV中视购物	0000000800	cctvchinatelevisionshoppingchannel.cn	CCTV-中视购物	tv	id-equal	upstream CCTVChinaTelevisionShoppingChannel.cn@SD
+cntv-zh	huanqiuqiguan	环球奇观	0000000900	hqqg.cn	环球奇观	tv	name	上游同名
+cntv-zh	wsjk	卫生健康	0000000902	cctvhealth.cn	卫生健康	tv	id-equal	upstream CCTVHealth.cn@SD
+cntv-zh	cctvfyzq	CCTV风云足球	0000000903	cctvstormfootball.cn	风云足球	tv	id-equal	upstream CCTVStormFootball.cn@SD
+cntv-zh	cctvgaowang	CCTV高尔夫网球	0000000904	cctvgolftennis.cn	高尔夫·网球	tv	id-equal	upstream CCTVGolfTennis.cn@SD
+cntv-zh	jingpin	CCTV央视文化精品	0000000905	cctvcultureofquality.cn	央视文化精品	tv	id-equal	upstream CCTVCultureofQuality.cn@SD
+cntv-zh	fyyy	CCTV风云音乐	0000000906	cctvstormmusic.cn	风云音乐	tv	id-equal	upstream CCTVStormMusic.cn@SD
+cntv-zh	diyijuchang	CCTV第一剧场	0000000907	dyjc.cn	第一剧场	tv	manual	上游「CCTV第一剧场」对应本地「第一剧场」
+cntv-zh	hjjc	CCTV怀旧剧场	0000000908	cctvnostalgiatheater.cn	怀旧剧场	tv	id-equal	upstream CCTVNostalgiaTheater.cn@SD
+cntv-zh	fyjc	CCTV风云剧场	0000000909	cctvstormtheater.cn	风云剧场	tv	id-equal	upstream CCTVStormTheater.cn@SD
+cntv-zh	shijiedili	CCTV世界地理	0000000910	cctvworldgeography.cn	世界地理	tv	id-equal	upstream CCTVWorldGeography.cn@SD
+cntv-zh	zhinan	CCTV电视指南	0000000911	cctvtvguide.cn	电视指南	tv	id-equal	upstream CCTVTVGuide.cn@SD
+cntv-zh	shishang	CCTV女性时尚	0000000913	cctvwomensfashion.cn	女性时尚	tv	id-equal	upstream CCTVWomensFashion.cn@SD
+cntv-zh	taiqiu	CCTV央视台球	0000000914	cctvbilliards.cn	央视台球	tv	id-equal	upstream CCTVBilliards.cn@SD
+cntv-zh	cctvlaogushi	CCTV老故事	0000000921	lgs.cn	老故事	tv	manual	上游「CCTV老故事」对应本地「老故事」
+cntv-zh	zaoqijiaoyu	早期教育	0000000923	cetvearlyeducation.cn	早期教育	tv	id-equal	upstream CETVEarlyEducation.cn@SD
+cntv-zh	cctvqixiang	CCTV气象	0000000924	zgtq.cn	中国天气	tv	manual	央视网 channelName=「CCTV气象」= 中国气象频道（本地「中国天气」）；别名见 candidates/epg-gap-aliases.tsv
+cntv-zh	btv1	北京卫视	1100000001	beijingsatellitetv.cn	北京卫视	tv	id-equal	upstream BeijingSatelliteTV.cn@SD
+cntv-zh	btv2	BRTV文艺	1100000002	brtvartschannel.cn	北京文艺频道	tv	id-equal	upstream BRTVArtsChannel.cn@SD
+cntv-zh	btvjishi	BRTV体育休闲	1100000003	bjtyxxpd.cn	北京体育休闲频道	tv	manual	央视网 channelName=「BRTV体育休闲」= 2022-09-21 由原科教频道地面频谱更名的体育休闲频道；别名见 candidates/epg-gap-aliases.tsv
+cntv-zh	btv4	BRTV影视	1100000004	brtvfilmtelevisionchannel.cn	北京影视频道	tv	id-equal	upstream BRTVFilmTelevisionChannel.cn@SD
+cntv-zh	btv5	BRTV财经	1100000005	brtvfinancialchannel.cn	北京财经频道	tv	id-equal	upstream BRTVFinancialChannel.cn@SD
+cntv-zh	btv7	BRTV生活	1100000006	brtvlifechannel.cn	北京生活频道	tv	id-equal	upstream BRTVLifeChannel.cn@SD
+cntv-zh	btv9	BRTV新闻	1100000007	brtvnewschannel.cn	北京新闻频道	tv	id-equal	upstream BRTVNewsChannel.cn@SD
+cntv-zh	btvchild	BRTV卡酷少儿	1100000008	brtvkakuchildrenschannel.cn	北京卡酷少儿频道	tv	id-equal	upstream BRTVKakuChildrensChannel.cn@SD
+cntv-zh	btv3	BRTV纪实科教	1100000010	bjjskjpd.cn	北京纪实科教频道	tv	manual	央视网 channelName=「BRTV纪实科教」（原科教+冬奥纪实卫星频谱合并）；别名见 candidates/epg-gap-aliases.tsv
+cntv-zh	tianjin	天津卫视	1200000001	tianjintv.cn	天津卫视	tv	id-equal	upstream TianjinTV.cn@SD
+cntv-zh	hebei	河北卫视	1300000001	hbws.cn	河北卫视	tv	name	上游同名
+cntv-zh	shan1xi	山西卫视	1400000001	shanxitv.cn	山西卫视	tv	id-equal	upstream ShanxiTV.cn@SD
+cntv-zh	neimenggu	内蒙古卫视	1500000001	nmgws.cn	内蒙古卫视	tv	name	上游同名
+cntv-zh	liaoning	辽宁卫视	2100000001	liaoningtv.cn	辽宁卫视	tv	id-equal	upstream LiaoningTV.cn@SD
+cntv-zh	jilin	吉林卫视	2200000001	jilinsatellitetv.cn	吉林卫视	tv	name	上游同名
+cntv-zh	yanbian	延边卫视	2200000008	jlybws.cn	吉林延边卫视	tv	name-norm	上游名称归一化后同名
+cntv-zh	heilongjiang	黑龙江卫视	2300000001	hljws.cn	黑龙江卫视	tv	name	上游同名
+cntv-zh	dongfang	东方卫视	3100000002	dragontv.cn	东方卫视	tv	id-equal	upstream DragonTV.cn@SD
+cntv-zh	jiangsu	江苏卫视	3200000001	jiangsusatellitetv.cn	江苏卫视	tv	id-equal	upstream JiangsuSatelliteTV.cn@SD
+cntv-zh	zhejiang	浙江卫视	3300000001	zhejiangsatellitetv.cn	浙江卫视	tv	id-equal	upstream ZhejiangSatelliteTV.cn@SD
+cntv-zh	nbtv1	宁波1套	3302000001	nbtv1.cn	宁波新闻综合频道	tv	id-equal	upstream NBTV1.cn@SD
+cntv-zh	anhui	安徽卫视	3400000001	anhuitv.cn	安徽卫视	tv	id-equal	upstream AnhuiTV.cn@SD
+cntv-zh	dongnan	东南卫视	3500000002	fjdnpd.cn	福建东南频道	tv	name-norm	上游「东南卫视」= 本地「福建东南频道」上星呼号，别名已入库；与电视猫 program_satellite/FJTV2 指向同一频道
+cntv-zh	xiamen	厦门卫视	3502000003	xmws.cn	厦门卫视	tv	name	上游同名
+cntv-zh	jiangxi	江西卫视	3600000001	jxws.cn	江西卫视	tv	name	上游同名
+cntv-zh	shandong	山东卫视	3700000001	shandongsatellitetv.cn	山东卫视	tv	name	上游同名
+cntv-zh	sdetv	山东教育台	3700000010	sdjy.cn	山东教育	tv	manual	上游「山东教育台」= 本地「山东教育」
+cntv-zh	henan	河南卫视	4100000001	henantvsatellite.cn	河南卫视	tv	id-equal	upstream HenanTVSatellite.cn@SD
+cntv-zh	wushushijie	武术世界	4100000901	wssj.cn	武术世界	tv	name	上游同名
+cntv-zh	wenwubaoku	文物宝库	4100000902	culturaltreasurechannel.cn	文物宝库	tv	name	上游同名
+cntv-zh	hubei	湖北卫视	4200000001	hubeisatellitetv.cn	湖北卫视	tv	id-equal	upstream HubeiSatelliteTV.cn@SD
+cntv-zh	hunan	湖南卫视	4300000001	hunantv.cn	湖南卫视	tv	id-equal	upstream HunanTV.cn@SD
+cntv-zh	guangdong	广东卫视	4400000001	guangdongsatellitetv.cn	广东卫视	tv	id-equal	upstream GuangdongSatelliteTV.cn@SD
+cntv-zh	guangxi	广西卫视	4500000001	guangxitv.cn	广西卫视	tv	id-equal	upstream GuangxiTV.cn@SD
+cntv-zh	travel	海南卫视	4600000001	hainansatellitetv.cn	海南卫视	tv	id-equal	upstream HainanSatelliteTV.cn@SD
+cntv-zh	chongqing	重庆卫视	5000000001	chongqingsatellitetv.cn	重庆卫视	tv	name	上游同名
+cntv-zh	cctvqimo	汽摩	5000000900	qm.cn	汽摩	tv	name	上游同名
+cntv-zh	sichuan	四川卫视	5100000001	sichuansatellitetv.cn	四川卫视	tv	name	上游同名
+cntv-zh	cdtv1	成都新闻综合	5101000001	cdxwzhpd-510100.cn	成都新闻综合频道	tv	name-norm	上游名称归一化后同名
+cntv-zh	cdtv2new	成都经济资讯服务	5101000002	cdjjzxfwpd.cn	成都经济资讯服务频道	tv	name-norm	上游名称归一化后同名
+cntv-zh	guizhou	贵州卫视	5200000001	guizhoutv.cn	贵州卫视	tv	id-equal	upstream GuizhouTV.cn@SD
+cntv-zh	tianyuanweiqi	天元围棋	5200000900	tywq.cn	天元围棋	tv	name	上游同名
+cntv-zh	yunnan	云南卫视	5300000001	yunnansatellitetv.cn	云南卫视	tv	name	上游同名
+cntv-zh	xizang	西藏卫视	5400000001	xzws.cn	西藏卫视	tv	name	上游同名
+cntv-zh	gansu	甘肃卫视	6200000001	gansusatellitetv.cn	甘肃卫视	tv	name	上游同名
+cntv-zh	qinghai	青海卫视	6300000001	qinghaitv.cn	青海卫视	tv	id-equal	upstream QinghaiTV.cn@SD
+cntv-zh	ningxia	宁夏卫视	6400000001	ningxiasatellitechannel.cn	宁夏卫视	tv	id-equal	upstream NingxiaSatelliteChannel.cn@SD
+cntv-zh	xinjiang	新疆卫视	6500000001	xjws.cn	新疆卫视	tv	name	上游同名

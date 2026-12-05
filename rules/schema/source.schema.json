@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cnepg:epg:source.schema.json",
+  "title": "cnepg EPG 源登记条目（源登记 v2）",
+  "description": "rules/sources/<feed_id>.yaml 的契约。前 13 个字段即旧 epg/sources.tsv 的 13 列（生成 TSV 时按此顺序输出，null 写作「-」）；runtime 为运行期取数参数。additionalProperties 允许，便于后续扩展（如规则引用）。校验器：scripts/gen_sources_tsv.py。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "feed_id",
+    "name",
+    "channel_tier",
+    "origin",
+    "adapter",
+    "url",
+    "days",
+    "coverage",
+    "priority",
+    "status",
+    "license",
+    "probe",
+    "note",
+    "runtime"
+  ],
+  "properties": {
+    "feed_id": {
+      "type": "string",
+      "description": "源唯一标识，小写字母/数字/连字符；必须与文件名（不含 .yaml）一致",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "description": "源名称（展示用）",
+      "minLength": 1
+    },
+    "channel_tier": {
+      "enum": [
+        "official",
+        "commercial",
+        "community"
+      ],
+      "description": "分层：官方 > 商业 > 社区"
+    },
+    "origin": {
+      "enum": [
+        "broadcaster",
+        "aggregator",
+        null
+      ],
+      "description": "broadcaster=播出机构自办；aggregator=聚合站。null 仅用于旧表记「-」且尚未归类的源（epghub-ref）"
+    },
+    "adapter": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "抓取适配器标识（如 cntv_tv / xmltv / html）；null = 无（配置型或未接入）"
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "上游地址或地址模板（{date}/{code} 占位符）；null = 无"
+    },
+    "days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "上游可得的节目天数；0 = 当前拿不到；null = 不适用"
+    },
+    "coverage": {
+      "type": "string",
+      "description": "覆盖情况（自由文本，含频道/档数）",
+      "minLength": 1
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "合并优先级，数字小者优先；同一频道同一开始时间取高优先源"
+    },
+    "status": {
+      "enum": [
+        "pilot",
+        "candidate",
+        "pending",
+        "reference",
+        "rejected",
+        "excluded"
+      ],
+      "description": "pilot=参与合并；candidate=已验证待启用；pending=就绪未启用/受限；reference=只作参考不抓取；rejected=已否决；excluded=停用"
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "许可/版权备注；null = 未声明"
+    },
+    "probe": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "探测记录说明（探测输出只在本机保留，不入库）；null = 无"
+    },
+    "note": {
+      "type": "string",
+      "description": "人工备注",
+      "minLength": 1
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "运行期取数参数（执行器 / 运行期直连白名单使用）",
+      "required": [
+        "cors",
+        "render",
+        "throttleMs"
+      ],
+      "properties": {
+        "cors": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "能否被纯网页客户端直连（上游返回 Access-Control-Allow-Origin）。依据本机探测记录（不入库）；null = 该源没有探测记录（见 corsNote）"
+        },
+        "render": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否需要浏览器渲染才能取得节目数据"
+        },
+        "throttleMs": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 300,
+          "description": "请求间隔（毫秒）"
+        },
+        "corsNote": {
+          "type": "string",
+          "description": "cors 取值依据（探测日期/结果，或「未探测」说明）"
+        }
+      }
+    }
+  }
+}

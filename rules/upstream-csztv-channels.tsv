@@ -1,0 +1,9 @@
+# cnepg 上游频道映射：csztv-cn（苏州广电官网节目时间表）。
+# 页面 https://www.csztv.cn/dspd/jmsjb/index.shtml 以 <div class="tablist"> 分 5 个频道块（顺序即苏州广电公开排序），块序号即 upstream_id（从 0 起）。
+# 与 scripts/adapters/csztv.py 的 CHANNELS 列表逐一对应；规则见 rules/rules/csztv-cn.yaml。
+# feed_id	upstream_id	upstream_name	local_number	local_id	local_name	media_type	evidence	note
+csztv-cn	0	新闻综合频道		szxwzhpd.cn	苏州新闻综合频道	tv	manual	tab 序号（adapter CHANNELS[0]）
+csztv-cn	1	社会经济频道		szshjjpd.cn	苏州社会经济频道	tv	manual	tab 序号（adapter CHANNELS[1]）
+csztv-cn	2	文化生活频道		szwhshpd.cn	苏州文化生活频道	tv	manual	tab 序号（adapter CHANNELS[2]）
+csztv-cn	3	影视娱乐频道		szdyylxxpd.cn	苏州影视娱乐频道	tv	manual	tab 序号（adapter CHANNELS[3]）
+csztv-cn	4	生活资讯频道		szshzxpd.cn	苏州生活资讯频道	tv	manual	tab 序号（adapter CHANNELS[4]）

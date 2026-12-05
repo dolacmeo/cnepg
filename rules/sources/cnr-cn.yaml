@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: cnr-cn
+name: 中央广播电视总台（中国广播网时间表）
+channel_tier: official
+origin: broadcaster
+adapter: cnr
+url: "https://www.cnr.cn/jmb/"
+days: 7
+coverage: "14 套频率，8 个可解析"
+priority: 1
+status: pilot
+license: 版权归总台
+probe: cnr-cn.json
+note: 官方周表；构建时优先级高于 cnrtv；中国之声逐档与官方一致
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在本机探测记录，不入库）

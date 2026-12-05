@@ -1,0 +1,8 @@
+# cnepg 上游频道映射：cts-tw（華視官方節目表 www.cts.com.tw/schedule，Nuxt payload「週報」里的 channel.id）。
+# 规则见 rules/rules/cts-tw.yaml（adapter: cts，handler 为 scripts/adapters/cts.py）。
+# name 为锚点 dist/cnrtinfos.json 的繁体频道名（region.province=台湾），name_hans 为对应简体；local_id 为 cnrtinfos channel_id。
+# 页面 SSR 只带華視主頻（id A）；新聞資訊台 / 教育體育文化台 需客户端切换频道后另发请求，接口未定位，暂留空（local_id 为空的行不参与映射）。
+# feed_id	upstream_id	name	name_hans	local_number	local_id	local_name	media_type	evidence	note
+cts-tw	A	華視	华视	7100000004	cts.cn	華視	tv	key	payload channel={id:A,name:華視主頻}
+cts-tw	-	華視新聞資訊台	华视新闻资讯台	7100000006		華視新聞資訊台	tv	unresolved	频道选择器有此台；SSR payload 不含，接口未定位
+cts-tw	-	華視教育體育文化台	华视教育体育文化台	7100000005		華視教育體育文化台	tv	unresolved	同上

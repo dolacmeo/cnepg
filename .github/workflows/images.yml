@@ -1,0 +1,324 @@
+name: images
+
+# 镜像发布：cnepg-server（server/Dockerfile，cargo-chef 多阶段）与 cnepg-collector（collector/Dockerfile，python + playwright chromium）
+# → ghcr.io 与 Docker Hub，平台 linux/amd64 + linux/arm64。
+# 触发：push 到 main 且 server/**、collector/** 或本文件有变化；workflow_dispatch 可附加一个自定义标签。
+# GHCR 用仓库自带的 GITHUB_TOKEN（permissions.packages: write）；Docker Hub 用仓库 secrets DOCKERHUB_USERNAME / DOCKERHUB_TOKEN，
+# 未配置时跳过 Docker Hub 推送并在 job summary 注明。
+# 标签：latest（main 最新）、yyyymmdd（构建日，Asia/Shanghai）、7 位 git 短哈希；手动触发可再附加一个自定义标签。
+# arm64 在 GitHub 托管 runner 上由 QEMU 用户态模拟构建（setup-qemu-action）；Rust 依赖层靠 GHA 缓存（type=gha），首次较慢。
+# YAML 注意：${{ }} 只写在块式标量或块式映射的值里，不放进 {} 流式映射。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - "collector/**"
+      - ".github/workflows/images.yml"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "附加的自定义镜像标签（如 v1.0.0），留空则不加"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  packages: write         # 推送 ghcr.io（GITHUB_TOKEN 自带，无需用户另给 token）
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PLATFORMS: linux/amd64,linux/arm64
+
+jobs:
+  server:
+    name: cnepg-server
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      # secrets 上下文不能直接用于 if：先放到 job 级 env，再用 env.DOCKERHUB_USERNAME 判断是否配置
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+    outputs:
+      dockerhub: ${{ steps.prep.outputs.dockerhub }}
+      tags: ${{ steps.tags.outputs.tags }}
+      digest: ${{ steps.push.outputs.digest }}
+      inspect: ${{ steps.inspect.outputs.inspect }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare image names
+        id: prep
+        env:
+          EXTRA_TAG: ${{ inputs.tag }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          images="ghcr.io/${owner}/cnepg-server"
+          dockerhub=false
+          if [ -n "${DOCKERHUB_USERNAME}" ]; then
+            images="${images},docker.io/${DOCKERHUB_USERNAME}/cnepg-server"
+            dockerhub=true
+          fi
+          {
+            echo "owner=${owner}"
+            echo "images=${images}"
+            echo "dockerhub=${dockerhub}"
+            echo "sha=${GITHUB_SHA::7}"
+            echo "extra_tag=${EXTRA_TAG}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Set up QEMU (arm64)
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Login to Docker Hub
+        if: env.DOCKERHUB_USERNAME != ''
+        uses: docker/login-action@v3
+        with:
+          registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Docker metadata (tags + labels)
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ steps.prep.outputs.images }}
+          flavor: |
+            latest=false
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value={{date 'YYYYMMDD' tz='Asia/Shanghai'}}
+            type=raw,value=${{ steps.prep.outputs.sha }}
+            type=raw,value=${{ steps.prep.outputs.extra_tag }},enable=${{ steps.prep.outputs.extra_tag != '' }}
+
+      - name: Build and push (linux/amd64 + linux/arm64)
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: server
+          platforms: ${{ env.PLATFORMS }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=server
+          cache-to: type=gha,mode=max,scope=server
+          provenance: false   # 清单里只保留平台镜像，兼容不接受 attestation 清单的旧版 docker / 镜像代理
+
+      - name: Inspect published manifest
+        id: inspect
+        run: |
+          set -o pipefail
+          out="$(docker buildx imagetools inspect "ghcr.io/${{ steps.prep.outputs.owner }}/cnepg-server:${{ steps.prep.outputs.sha }}" 2>&1 || true)"
+          out="${out#"${out%%[![:space:]]*}"}"
+          echo 'inspect<<EOF' >> "${GITHUB_OUTPUT}"
+          echo "${out}" >> "${GITHUB_OUTPUT}"
+          echo 'EOF' >> "${GITHUB_OUTPUT}"
+          echo "${out}"
+
+      - name: Collect tags for the summary
+        id: tags
+        if: always()
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          echo "tags=$(echo "${TAGS}" | tr '\n' ' ')" >> "${GITHUB_OUTPUT}"
+
+  collector:
+    name: cnepg-collector
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+    outputs:
+      dockerhub: ${{ steps.prep.outputs.dockerhub }}
+      tags: ${{ steps.tags.outputs.tags }}
+      digest: ${{ steps.push.outputs.digest }}
+      inspect: ${{ steps.inspect.outputs.inspect }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare image names
+        id: prep
+        env:
+          EXTRA_TAG: ${{ inputs.tag }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          images="ghcr.io/${owner}/cnepg-collector"
+          dockerhub=false
+          if [ -n "${DOCKERHUB_USERNAME}" ]; then
+            images="${images},docker.io/${DOCKERHUB_USERNAME}/cnepg-collector"
+            dockerhub=true
+          fi
+          {
+            echo "owner=${owner}"
+            echo "images=${images}"
+            echo "dockerhub=${dockerhub}"
+            echo "sha=${GITHUB_SHA::7}"
+            echo "extra_tag=${EXTRA_TAG}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Set up QEMU (arm64)
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Login to Docker Hub
+        if: env.DOCKERHUB_USERNAME != ''
+        uses: docker/login-action@v3
+        with:
+          registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Docker metadata (tags + labels)
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ steps.prep.outputs.images }}
+          flavor: |
+            latest=false
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value={{date 'YYYYMMDD' tz='Asia/Shanghai'}}
+            type=raw,value=${{ steps.prep.outputs.sha }}
+            type=raw,value=${{ steps.prep.outputs.extra_tag }},enable=${{ steps.prep.outputs.extra_tag != '' }}
+
+      - name: Build and push (linux/amd64 + linux/arm64)
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: collector
+          platforms: ${{ env.PLATFORMS }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=collector
+          cache-to: type=gha,mode=max,scope=collector
+          provenance: false
+
+      - name: Inspect published manifest
+        id: inspect
+        run: |
+          set -o pipefail
+          out="$(docker buildx imagetools inspect "ghcr.io/${{ steps.prep.outputs.owner }}/cnepg-collector:${{ steps.prep.outputs.sha }}" 2>&1 || true)"
+          out="${out#"${out%%[![:space:]]*}"}"
+          echo 'inspect<<EOF' >> "${GITHUB_OUTPUT}"
+          echo "${out}" >> "${GITHUB_OUTPUT}"
+          echo 'EOF' >> "${GITHUB_OUTPUT}"
+          echo "${out}"
+
+      - name: Collect tags for the summary
+        id: tags
+        if: always()
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          echo "tags=$(echo "${TAGS}" | tr '\n' ' ')" >> "${GITHUB_OUTPUT}"
+
+  summary:
+    name: 镜像清单
+    if: always()
+    needs: [server, collector]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Write image list to job summary
+        env:
+          SERVER_RESULT: ${{ needs.server.result }}
+          SERVER_TAGS: ${{ needs.server.outputs.tags }}
+          SERVER_HUB: ${{ needs.server.outputs.dockerhub }}
+          SERVER_DIGEST: ${{ needs.server.outputs.digest }}
+          SERVER_INSPECT: ${{ needs.server.outputs.inspect }}
+          COLLECTOR_RESULT: ${{ needs.collector.result }}
+          COLLECTOR_TAGS: ${{ needs.collector.outputs.tags }}
+          COLLECTOR_HUB: ${{ needs.collector.outputs.dockerhub }}
+          COLLECTOR_DIGEST: ${{ needs.collector.outputs.digest }}
+          COLLECTOR_INSPECT: ${{ needs.collector.outputs.inspect }}
+          RUN_REF: ${{ github.ref_name }}
+          RUN_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          mark() {
+            case "${1}" in
+              success) echo "✅ 成功" ;;
+              skipped) echo "⏭️ 跳过" ;;
+              *) echo "❌ ${1:-未运行}" ;;
+            esac
+          }
+          hub() {
+            case "${1}" in
+              true) echo "已推送" ;;
+              false) echo "**未推送**（未配置 secrets）" ;;
+              *) echo "—" ;;
+            esac
+          }
+          row() {   # 名称 结果 标签 Docker Hub 状态
+            echo "| `ghcr.io/${owner}/${1}` | $(mark "${2}") | linux/amd64, linux/arm64 | ${3:-—} | $(hub "${4}") |"
+          }
+          {
+            echo "## 镜像发布 — ${RUN_REF}@${RUN_SHA::7}"
+            echo
+            echo "| 镜像 | 结果 | 平台 | 标签 | Docker Hub |"
+            echo "|---|---|---|---|---|"
+            row cnepg-server "${SERVER_RESULT}" "${SERVER_TAGS}" "${SERVER_HUB}"
+            row cnepg-collector "${COLLECTOR_RESULT}" "${COLLECTOR_TAGS}" "${COLLECTOR_HUB}"
+            echo
+            echo "拉取（GHCR）："
+            echo
+            echo "    docker pull ghcr.io/${owner}/cnepg-server:latest"
+            echo "    docker pull ghcr.io/${owner}/cnepg-collector:latest"
+            echo
+            if [ "${SERVER_HUB}" = "true" ] || [ "${COLLECTOR_HUB}" = "true" ]; then
+              echo "Docker Hub：已推送到 `docker.io/<DOCKERHUB_USERNAME>/{cnepg-server,cnepg-collector}`（标签同上）。"
+            elif [ "${SERVER_HUB}" = "false" ] || [ "${COLLECTOR_HUB}" = "false" ]; then
+              echo "Docker Hub：**未配置仓库 secrets `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN`，本次跳过 Docker Hub 推送**；在仓库 Settings → Secrets and variables → Actions 添加后，下次运行自动推送。"
+            fi
+            if [ -n "${SERVER_INSPECT}" ]; then
+              echo
+              echo "### cnepg-server 清单"
+              echo
+              echo '```text'
+              echo "${SERVER_INSPECT}"
+              echo '```'
+            fi
+            if [ -n "${COLLECTOR_INSPECT}" ]; then
+              echo
+              echo "### cnepg-collector 清单"
+              echo
+              echo '```text'
+              echo "${COLLECTOR_INSPECT}"
+              echo '```'
+            fi
+            echo
+            echo "运行：${RUN_URL}"
+          } >> "${GITHUB_STEP_SUMMARY}"

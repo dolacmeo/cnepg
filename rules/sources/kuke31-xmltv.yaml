@@ -1,0 +1,20 @@
+# cnepg 源登记 v2。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据本机探测记录 data/probe/<date>/cors-probe.json（不入库；null = 未探测，见 runtime.corsNote）。
+feed_id: kuke31-xmltv
+name: kuke31/xmlgz（all.xml）
+channel_tier: community
+origin: aggregator
+adapter: xmltv
+url: "https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"
+days: 7
+coverage: "510 频道声明 / 179 有节目"
+priority: 9
+status: pilot
+license: 未声明
+probe: kuke31-xmltv.json
+note: "7 天 13 万档，18MB；覆盖最广的社区源"
+runtime:
+  cors: true
+  render: false
+  throttleMs: 300
+  corsNote: "探测 HTTP 206，ACAO=*"

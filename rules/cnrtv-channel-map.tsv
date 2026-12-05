@@ -1,0 +1,1084 @@
+cnrtv_eid	cnrtv_name	broadcaster	channel_id	channel_name	evidence	score	province
+1	北京音乐广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bjyygb.cn	北京音乐广播	exact	4	北京
+3	北京交通广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bjjtgb.cn	北京交通广播	exact	4	北京
+4	北京文艺广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bjwygb.cn	北京文艺广播	exact	4	北京
+5	北京体育广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+6	北京外语广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+7	北京怀旧金曲	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+8	北京城市广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bjcsgb.cn	北京城市广播	exact	4	北京
+9	北京青年广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+10	北京新闻广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bjxwgb.cn	北京新闻广播	exact	4	北京
+42	北京故事广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1093	京津冀之声	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bjjjjzs.cn	北京京津冀之声	exact	4	北京
+1094	北京新城广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+11	CRI怀旧金曲频道	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+12	CRI轻松调频EASY FM	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+16	CRI华语环球	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+40	CRI环球资讯广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hqzxgb.cn	环球资讯广播	exact	4	中央
+41	CRI劲曲调频HITFM	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+43	cnr经济之声	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jjzs.cn	经济之声	synonym	3	中央
+44	cnr经典音乐广播	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jdyygb.cn	经典音乐广播	synonym	3	中央
+45	cnr中国之声	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zgzs.cn	中国之声	synonym	3	中央
+46	cnr文艺之声	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wyzs.cn	文艺之声	synonym	3	中央
+47	cnr神州之声	北京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	szzs.cn	神州之声	synonym	3	中央
+13	上海故事广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+15	上海交通广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN	shjtgbpd.cn	上海交通广播频道	synonym	3	上海
+18	上海戏曲广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN	shxjqygbpd.cn	上海戏剧曲艺广播频道	manual	5	上海
+20	上海经典广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN	shjdjqgbpd.cn	上海经典金曲广播频道	manual	5	上海
+22	上海长三角之声	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN	shzsjzsgbpd.cn	上海长三角之声广播频道	exact	4	上海
+23	上海音乐广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN	shlxyygbpd.cn	上海流行音乐广播频道	synonym	2	上海
+25	上海东广新闻台	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+26	上海LoveRadio	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+28	上海新闻广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN	stvnewsandgeneral.cn	上海新闻广播频道	synonym	3	上海
+39	上海五星体育广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1073	上海第一财经	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN	shdycjgb.cn	上海第一财经广播	exact	4	上海
+1105	上海爱乐数字音乐广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1106	上海浦江之声	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+30	上海奉贤阳光959	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+32	上海嘉定广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+931	金山人民广播电台	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1536	上海沸点音乐广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1537	上海崇明绿岛之声	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1538	松江广播FM100.9	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1539	东上海之声广播	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1540	上海闵行广播电台	上海广播电视台SMG - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+2	天津音乐广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tjyygb.cn	天津音乐广播	exact	4	天津
+14	天津相声广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tjxsgb.cn	天津相声广播	exact	4	天津
+17	天津交通广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tjjtgb.cn	天津交通广播	exact	4	天津
+19	天津生活广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tjshgb.cn	天津生活广播	exact	4	天津
+24	天津经济广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tjjjgb.cn	天津经济广播	exact	4	天津
+27	天津文艺广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tjwygb.cn	天津文艺广播	exact	4	天津
+29	天津新闻广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tjxwgb.cn	天津新闻广播	exact	4	天津
+1043	天津TIKI FM1005	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1107	静海综合广播	天津广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+266	广东珠江经济台	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gdzjjjtgb.cn	广东珠江经济台广播	exact	4	广东
+775	广东羊城交通广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+780	广东城市之声	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+782	广东音乐之声广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gdyyzs.cn	广东音乐之声	synonym	3	广东
+787	广东新闻广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gdxwgb.cn	广东新闻广播	exact	4	广东
+796	广东股市广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gdgsgb.cn	广东股市广播	exact	4	广东
+804	广东珠江之声	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gdzjzs.cn	广东珠江之声	exact	4	广东
+805	广东文体广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gdwtgb.cn	广东文体广播	exact	4	广东
+806	广东南方生活广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gdnfshgb.cn	广东南方生活广播	exact	4	广东
+989	广东城市之声	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+234	江门旅游音乐广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jmlyzs.cn	江门旅游之声	synonym	3	广东
+240	江门台山广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+241	深圳生活广播私家车	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+268	梅州新闻综合广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	mzzhgb.cn	梅州综合广播	synonym	3	广东
+269	广州交通广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzjjjtgb.cn	广州经济交通广播	synonym	2	广东
+776	中山环保旅游之声	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zshblyzs.cn	中山环保旅游之声	exact	4	广东
+778	汕头经济广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+779	汕头交通之声	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+781	中山新锐967广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+783	东莞新闻综合广播	广东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dgzhgb.cn	东莞综合广播	synonym	3	广东
+212	湖南交通广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnjtgb-430000.cn	湖南交通广播	exact	4	湖南
+215	湖南旅游广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+217	湖南金鹰之声	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnjyzs.cn	湖南金鹰之声	exact	4	湖南
+219	湖南潇湘之声	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+222	湖南经济广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnjjgb.cn	湖南经济广播	exact	4	湖南
+225	湖南新闻广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnzhgb-430000.cn	湖南综合广播	synonym	2	湖南
+231	湖南芒果音乐台	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+233	湖南文艺广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1215	湘潭年代音乐台	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+210	岳阳新闻综合广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yyzhgb.cn	岳阳综合广播	synonym	3	湖南
+211	益阳新闻广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yyzhgb-430900.cn	益阳综合广播	synonym	2	湖南
+213	常德新闻广播频道	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdzhgb-430700.cn	常德综合广播	synonym	2	湖南
+214	益阳交通广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yyjtgb-430900.cn	益阳交通广播	exact	4	湖南
+216	衡阳交通广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hyjtjjgb.cn	衡阳交通经济广播	synonym	2	湖南
+218	衡阳新闻广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hyzhgb.cn	衡阳综合广播	synonym	2	湖南
+220	长沙音乐广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+221	浏阳交通生活广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+223	长沙城市之音	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+226	长沙交通广播	湖南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	csjtgb.cn	长沙交通广播	exact	4	湖南
+1100	CRI南海之声	CRI中国国际广播电台 - 电台节目预告 - 电台之家CNRTV.CN	nhzs.cn	南海之声	synonym	3	中央
+1101	CRI英语资讯广播	CRI中国国际广播电台 - 电台节目预告 - 电台之家CNRTV.CN	yyzxgb.cn	英语资讯广播	synonym	3	中央
+1102	CRI世界华声广播	CRI中国国际广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+48	cnr音乐之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	yyzs.cn	音乐之声	synonym	3	中央
+49	cnr民族之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	mzzs.cn	民族之声	synonym	3	中央
+50	CNR老年之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	lnzs.cn	老年之声	synonym	3	中央
+51	CNR阅读之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+52	cnr台海之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	thzs.cn	台海之声	synonym	3	中央
+53	cnr大湾区之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	ygadwqzs.cn	粤港澳大湾区之声	synonym	3	中央
+955	cnr香港之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	xgzs.cn	香港之声	synonym	3	中央
+1031	cnr中国乡村之声	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	xczs.cn	乡村之声	synonym	3	中央
+1037	CNR中国交通广播	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	zgjtgb.cn	中国交通广播	synonym	3	中央
+1097	CNR哈语广播	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	hskygb.cn	哈萨克语广播	synonym	3	中央
+1098	CNR藏语广播	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	cygb.cn	藏语广播	synonym	3	中央
+1099	CNR维语广播	中央广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	wweygb.cn	维吾尔语广播	synonym	3	中央
+279	湖北楚天交通广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbctjtgb.cn	湖北楚天交通广播	exact	4	湖北
+311	湖北经典音乐广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbjdyygb.cn	湖北经典音乐广播	exact	4	湖北
+339	湖北体育旅游广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+426	湖北生活广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+430	湖北楚天音乐广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+431	湖北经济广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbjjgb.cn	湖北经济广播	exact	4	湖北
+458	湖北之声新闻综合	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hubeicomprehensivenewschannel.cn	湖北新闻综合广播	synonym	3	湖北
+503	湖北妇女儿童广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+538	湖北农村广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+963	湖北城市之声广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+329	武汉经典音乐广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whyygb-420100.cn	武汉音乐广播	synonym	2	湖北
+331	襄阳汽车广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+332	公安广播电台	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+338	荆州综合广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jzzhgb-421000.cn	荆州综合广播	exact	4	湖北
+383	武汉音乐广播动感936	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+401	宜昌交通广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycjtgb-420500.cn	宜昌交通广播	exact	4	湖北
+418	武汉交通广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whjtgb-420100.cn	武汉交通广播	exact	4	湖北
+437	黄冈交通音乐广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hgjtyygb.cn	黄冈交通音乐广播	exact	4	湖北
+438	荆州交通广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jzjtgb-421000.cn	荆州交通广播	exact	4	湖北
+444	十堰车城之声广播	湖北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+326	河北文艺广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+340	河北音乐广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbyygbpd.cn	河北音乐广播频道	synonym	3	河北
+500	河北交通广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbjtgbpd.cn	河北交通广播频道	synonym	3	河北
+586	河北汽车音乐广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbyygbpd.cn	河北音乐广播频道	synonym	2	河北
+600	河北经济广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+643	河北新闻广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbxwgbpd.cn	河北新闻广播频道	synonym	3	河北
+708	河北综合广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbzhgb-130000.cn	河北综合广播	exact	4	河北
+710	河北旅游文化广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hblywhgbpd.cn	河北旅游文化广播频道	synonym	3	河北
+712	河北生活广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbshgbpd.cn	河北生活广播频道	synonym	3	河北
+1080	河北农民广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbsngbpd.cn	河北三农广播频道	manual	5	河北
+319	唐山音乐广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tsyygb.cn	唐山音乐广播	exact	4	河北
+330	保定经济广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+343	保定城市服务广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+378	年代965经典音乐广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+379	辛集人民广播电台	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+388	秦皇岛音乐广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qhdtyyygb.cn	秦皇岛体育音乐广播	synonym	2	河北
+397	沧州交通音乐广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czjtgb.cn	沧州交通广播	synonym	3	河北
+407	石家庄新闻广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sjzzhgb.cn	石家庄综合广播	synonym	2	河北
+436	保定新闻综合广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bdxwgb.cn	保定新闻广播	synonym	2	河北
+441	保定交通广播	河北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+333	新疆音乐广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjyygb.cn	新疆音乐广播	exact	4	新疆
+387	新疆故事广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+389	新疆交通广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjjtgb.cn	新疆交通广播	exact	4	新疆
+393	新疆文化旅游广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjwhlygb.cn	新疆文化旅游广播	exact	4	新疆
+395	新疆蒙语广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjmyzhgb.cn	新疆蒙语综合广播	manual	5	新疆
+398	新疆哈萨克语广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjhyzhgb-650000.cn	新疆哈语综合广播	manual	5	新疆
+400	新疆维语文艺广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjwweyjtwygb.cn	新疆维吾尔语交通文艺广播	manual	5	新疆
+403	新疆维语综合广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjwyzhgb.cn	新疆维语综合广播	exact	4	新疆
+404	新疆汉语新闻广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjxwgb.cn	新疆新闻广播	synonym	3	新疆
+406	新疆综合绿色广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjhyzhgb.cn	新疆汉语综合广播	synonym	2	新疆
+760	新疆柯语广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xjkyzhgb.cn	新疆柯语综合广播	manual	5	新疆
+1132	新疆民生广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+323	乌鲁木齐新闻广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wlmqxwgb.cn	乌鲁木齐新闻广播	exact	4	新疆
+348	伊犁经济广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+351	伊犁交通音乐广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yljtyygb.cn	伊犁交通音乐广播	exact	4	新疆
+354	伊犁新闻综合广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ylhyzhgb.cn	伊犁汉语综合广播	synonym	3	新疆
+371	伊犁维语新闻综合广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ylwyzhgb.cn	伊犁维语综合广播	synonym	3	新疆
+374	伊犁哈语新闻综合广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ylhyzhgb-654000.cn	伊犁哈语综合广播	synonym	3	新疆
+392	乌鲁木齐交通广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wlmqjtgb.cn	乌鲁木齐交通广播	exact	4	新疆
+408	乌鲁木齐维语综合广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wlmqzhgb.cn	乌鲁木齐综合广播	synonym	3	新疆
+463	米东音乐广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+492	喀什文旅交通广播	新疆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+344	南昌交通音乐广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ncjtyygb.cn	南昌交通音乐广播	exact	4	江西
+584	南昌新闻综合广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nczhgb.cn	南昌综合广播	synonym	3	江西
+320	江西财经广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jxcjgb.cn	江西财经广播	exact	4	江西
+381	上饶新闻综合广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	srxwzhgb.cn	上饶新闻综合广播	exact	4	江西
+419	江西都市广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+447	江西音乐广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jxwyyygb.cn	江西文艺音乐广播	synonym	2	江西
+479	江西交通广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+490	萍乡交通文艺广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+514	抚州新闻综合广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fzxwzhgb.cn	抚州新闻综合广播	exact	4	江西
+532	赣州新闻综合广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzzhgb.cn	赣州综合广播	synonym	3	江西
+546	江西游友之声	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+561	赣州交通广播	南昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzjtyygb.cn	赣州交通音乐广播	synonym	3	江西
+575	赣州音乐广播	赣州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1052	赣州红色广播	赣州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+568	上饶交通音乐广播	赣州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	srjtyygb.cn	上饶交通音乐广播	exact	4	江西
+595	青海经济广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qhjjshgb.cn	青海经济生活广播	synonym	3	青海
+645	青海交通音乐广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qhjtyygb.cn	青海交通音乐广播	exact	4	青海
+659	青海新闻综合广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qhxwzhgb.cn	青海新闻综合广播	exact	4	青海
+1135	青海生活广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1136	西宁新闻综合广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xnxwzhgb.cn	西宁新闻综合广播	exact	4	青海
+1137	西宁交通广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xnjtwygb.cn	西宁交通文艺广播	synonym	3	青海
+1138	西宁都市生活广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1139	西宁旅游广播	青海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+368	甘肃农村广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gsncgb.cn	甘肃农村广播	exact	4	甘肃
+761	甘肃少儿广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+762	甘肃新闻综合广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gsxwzhgb.cn	甘肃新闻综合广播	exact	4	甘肃
+763	甘肃经济广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+764	甘肃交通广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gsjtgb.cn	甘肃交通广播	exact	4	甘肃
+765	甘肃都市调频	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+248	天水音乐文艺广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+249	天水新闻综合广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tszhgb-620500.cn	天水综合广播	synonym	3	甘肃
+766	兰州交通音乐广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lzjtyygb-620100.cn	兰州交通音乐广播	exact	4	甘肃
+767	兰州新闻综合广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lzzhgb-620100.cn	兰州综合广播	synonym	3	甘肃
+768	兰州生活文艺广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lzshwygb.cn	兰州生活文艺广播	exact	4	甘肃
+1341	天水交通广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1345	张掖新闻综合广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zyxwzhgb.cn	张掖新闻综合广播	exact	4	甘肃
+1346	白银人民广播电台	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1347	酒泉综合广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jqzhgb.cn	酒泉综合广播	exact	4	甘肃
+1348	肃州综合广播	甘肃广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+754	海南交通广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnjtgb-460000.cn	海南交通广播	exact	4	海南
+755	海南新闻广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnxwgb.cn	海南新闻广播	exact	4	海南
+756	海南国际旅游岛之声	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+757	海南音乐广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnyygb.cn	海南音乐广播	exact	4	海南
+1077	海南民生广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnmsgb.cn	海南民生广播	exact	4	海南
+456	海口音乐广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hkyygb.cn	海口音乐广播	exact	4	海南
+758	海口新闻综合广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hkzhgb.cn	海口综合广播	synonym	3	海南
+759	海口交通旅游广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hklyjtgb.cn	海口旅游交通广播	synonym	3	海南
+1140	三亚天涯之声广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1141	三亚旅游广播三亚之声	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1324	琼海人民广播电台	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1535	海口生活广播	海南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hkshgb.cn	海口生活广播	exact	4	海南
+297	宁夏交通广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nxjtgb.cn	宁夏交通广播	exact	4	宁夏
+439	宁夏都市广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+587	宁夏经济广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+679	宁夏新闻广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nxxwgb.cn	宁夏新闻广播	exact	4	宁夏
+1142	宁夏音乐广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nxyygb.cn	宁夏音乐广播	exact	4	宁夏
+1143	银川新闻综合广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yczhgb-640100.cn	银川综合广播	synonym	3	宁夏
+1144	银川交通音乐广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycjtyygb-640100.cn	银川交通音乐广播	exact	4	宁夏
+1145	银川都市经济广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycdsjjgb.cn	银川都市经济广播	exact	4	宁夏
+1146	石嘴山综合广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	szszhgb.cn	石嘴山综合广播	exact	4	宁夏
+1533	银川流行音乐台	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1534	银川经典音乐广播	宁夏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+624	西藏都市生活广播	西藏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+704	西藏汉语综合广播	西藏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xzhygb.cn	西藏汉语广播	manual	5	西藏
+752	西藏藏语广播	西藏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xzcygb.cn	西藏藏语广播	exact	4	西藏
+753	西藏康巴语广播	西藏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xzkbygb.cn	西藏康巴语广播	exact	4	西藏
+1089	拉萨人民广播电台	西藏广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+358	贵州旅游广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+526	贵州交通广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzjtgb.cn	贵州交通广播	exact	4	贵州
+542	贵州都市广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+544	贵州经济广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzjjgb.cn	贵州经济广播	exact	4	贵州
+663	贵州音乐广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzyygb.cn	贵州音乐广播	exact	4	贵州
+706	贵州新闻综合广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzzhgb-520000.cn	贵州综合广播	synonym	3	贵州
+751	贵州故事广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+302	黔东南新闻综合广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qdnzhgb.cn	黔东南综合广播	synonym	3	贵州
+305	黔西南交通旅游广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+308	黔西南新闻广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qxnzhgb.cn	黔西南综合广播	synonym	2	贵州
+312	贵阳都市女性广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+313	贵阳交通文艺广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+316	贵阳新闻综合广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gyzhgb-520100.cn	贵阳综合广播	synonym	3	贵州
+825	六盘水交通广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+934	铜仁新闻综合广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	trzhgb.cn	铜仁综合广播	synonym	3	贵州
+935	铜仁交通旅游广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1088	黔东南交通广播	贵州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+290	云南少儿广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+359	云南旅游广播香格里拉之声	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+369	云南国际广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yngjgb.cn	云南国际广播	exact	4	云南
+372	云南交通之声广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ynjtzs.cn	云南交通之声	synonym	3	云南
+396	云南音乐广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ynyygb.cn	云南音乐广播	exact	4	云南
+421	云南经济广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ynjjgb.cn	云南经济广播	exact	4	云南
+592	云南民族广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ynmzgb.cn	云南民族广播	exact	4	云南
+601	云南新闻广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ynxwgb.cn	云南新闻广播	exact	4	云南
+336	保山综合广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bszhgb-530500.cn	保山综合广播	exact	4	云南
+366	昆明汽车音乐广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+428	楚雄音乐广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+459	西双版纳综合广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xsbnzhgb.cn	西双版纳综合广播	exact	4	云南
+461	大理苍洱广播电台	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+462	西双版纳民族语广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+464	丽江新闻综合广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ljxwzhgb.cn	丽江新闻综合广播	exact	4	云南
+465	楚雄新闻广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cxzhgb.cn	楚雄综合广播	synonym	2	云南
+468	普洱交通旅游广播	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+471	普洱新闻综合广播茶城之声	云南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+295	吉林交通广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jljtgb.cn	吉林交通广播	exact	4	吉林
+315	吉林故事广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+355	吉林乡村广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jlxcgb.cn	吉林乡村广播	exact	4	吉林
+375	吉林资讯广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jlzxgb.cn	吉林资讯广播	exact	4	吉林
+409	吉林新闻综合广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jlxwzhgb.cn	吉林新闻综合广播	exact	4	吉林
+412	吉林音乐广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jlyygb.cn	吉林音乐广播	exact	4	吉林
+522	吉林经济广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jljjgb.cn	吉林经济广播	exact	4	吉林
+539	吉林健康娱乐广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jljkylgb.cn	吉林健康娱乐广播	exact	4	吉林
+748	吉林教育广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1071	吉林旅游广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jllygb.cn	吉林旅游广播	exact	4	吉林
+863	长春经济广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ccjjgb.cn	长春经济广播	exact	4	吉林
+865	长春新闻综合广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ccxwzhgb.cn	长春新闻综合广播	exact	4	吉林
+866	长春评书故事广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+867	长春城市生活广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cccsshgb.cn	长春城市生活广播	exact	4	吉林
+868	长春交通之声	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ccjtzs.cn	长春交通之声	exact	4	吉林
+873	通化生活广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+874	通化交通广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	thjtwygb.cn	通化交通文艺广播	synonym	3	吉林
+875	通化新闻广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	thzhgb.cn	通化综合广播	synonym	2	吉林
+879	吉林市交通广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jlsjtgb.cn	吉林市交通广播	exact	4	吉林
+880	吉林市音乐广播	吉林广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jlsyygb.cn	吉林市音乐广播	exact	4	吉林
+282	陕西青少广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxqsgb.cn	陕西青少广播	exact	4	陕西
+283	陕西秦腔广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+337	陕西交通广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxjtgb-610000.cn	陕西交通广播	exact	4	陕西
+341	陕西音乐广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxyygb-610000.cn	陕西音乐广播	exact	4	陕西
+443	陕西新闻广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxxwgb.cn	陕西新闻广播	exact	4	陕西
+501	陕西经济广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxjjgb-610000.cn	陕西经济广播	exact	4	陕西
+519	陕西都市广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+626	陕西戏曲广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+636	陕西故事广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+651	陕西农村广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxncgb-610000.cn	陕西农村广播	exact	4	陕西
+1036	陕西汽车调频896	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+285	西安综艺广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xazygb.cn	西安综艺广播	exact	4	陕西
+296	西安交通旅游广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xajtlygb.cn	西安交通旅游广播	exact	4	陕西
+377	安康交通广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	akjtlyyygb.cn	安康交通旅游音乐广播	synonym	2	陕西
+446	西安音乐广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xayygb.cn	西安音乐广播	exact	4	陕西
+498	西安资讯广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+533	安康新闻广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	akzhgb.cn	安康综合广播	synonym	2	陕西
+707	西安新闻广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xaxwgb.cn	西安新闻广播	exact	4	陕西
+1005	渭南新闻广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wnzhgb.cn	渭南综合广播	synonym	2	陕西
+1006	渭南交通广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1007	渭南音乐广播	陕西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wnylgb.cn	渭南音乐广播	exact	4	陕西
+641	江西科教农村广播	江西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+646	江西民生广播	江西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+709	江西新闻广播	江西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jxzhxwgb.cn	江西综合新闻广播	synonym	2	江西
+835	江西故事广播	江西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jxgsgb.cn	江西故事广播	exact	4	江西
+1002	江西旅游广播	江西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jxlygb.cn	江西旅游广播	exact	4	江西
+572	抚州交通音乐广播	江西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fzjtyygb.cn	抚州交通音乐广播	exact	4	江西
+721	山西健康之声广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxjkzs.cn	山西健康之声	synonym	3	山西
+723	山西经济广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxjjgb.cn	山西经济广播	exact	4	山西
+725	山西新闻综合广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxzhgb.cn	山西综合广播	synonym	3	山西
+730	山西音乐广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxyygb.cn	山西音乐广播	exact	4	山西
+731	山西农村广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxncgb.cn	山西农村广播	exact	4	山西
+732	山西交通广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxjtgb.cn	山西交通广播	exact	4	山西
+1130	山西文艺广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxwygb.cn	山西文艺广播	exact	4	山西
+1131	山西故事广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sxgsgb.cn	山西故事广播	exact	4	山西
+243	太原交通广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tyjtgb.cn	太原交通广播	exact	4	山西
+244	太原私家车广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+720	晋城交通广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jcjtgb.cn	晋城交通广播	exact	4	山西
+722	晋城新闻综合广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jczhgb.cn	晋城综合广播	synonym	3	山西
+724	运城新闻综合广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yczhgb.cn	运城综合广播	synonym	3	山西
+726	运城交通文艺广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+727	太原音乐广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tyyygb.cn	太原音乐广播	exact	4	山西
+728	大同交通广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dtjtgb.cn	大同交通广播	exact	4	山西
+729	大同音乐广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+903	大同新闻综合广播	山西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dtxwzhgb.cn	大同新闻综合广播	exact	4	山西
+288	广西文艺音乐广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gxwygb.cn	广西文艺广播	synonym	2	广西
+382	广西教育广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gxjygb.cn	广西教育广播	exact	4	广西
+399	广西经济广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gxjjgb.cn	广西经济广播	exact	4	广西
+488	广西交通广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gxjtgb.cn	广西交通广播	exact	4	广西
+656	广西北部湾之声	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gxbbwzs.cn	广西北部湾之声	exact	4	广西
+713	广西对外广播电台	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+715	广西新闻综合广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gxzhgb.cn	广西综合广播	synonym	3	广西
+245	柳州综合广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lzzhgb.cn	柳州综合广播	exact	4	广西
+246	柳州交通广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lzjtgb.cn	柳州交通广播	exact	4	广西
+247	柳州乡村生活广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+449	贺州交通音乐广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+453	桂林旅游音乐广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gllyyygb.cn	桂林旅游音乐广播	exact	4	广西
+457	玉林交通音乐广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+486	来宾桂中之声	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+535	玉林城市广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+589	北海广播电台	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+590	桂林新闻综合广播	广西广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	glzhgb.cn	桂林综合广播	synonym	3	广西
+411	内蒙古蒙古语广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+434	内蒙古交通之声	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nmgjtzs.cn	内蒙古交通之声	exact	4	内蒙古
+497	内蒙古绿野之声	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+662	内蒙古音乐之声	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+685	内蒙古评书曲艺广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+688	内蒙古经济生活广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+689	内蒙古新闻广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nmgmyxwzhgb.cn	内蒙古蒙语新闻综合广播	synonym	2	内蒙古
+711	内蒙古汉语新闻综合	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nmghyxwzhgb.cn	内蒙古汉语新闻综合广播	exact	4	内蒙古
+1063	内蒙古草原之声	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+271	呼和浩特云中之声广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+272	呼和浩特蒙古语广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+273	呼和浩特文艺广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+274	呼和浩特城市生活广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+275	呼和浩特新闻综合广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hhhtzhgb.cn	呼和浩特综合广播	synonym	3	内蒙古
+299	包头文艺广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+300	呼伦贝尔汉语新闻综合广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hlbehyzhgb.cn	呼伦贝尔汉语综合广播	synonym	3	内蒙古
+301	鄂尔多斯交通文体广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	eedswtjtgb.cn	鄂尔多斯文体交通广播	synonym	3	内蒙古
+303	鄂尔多斯新闻综合广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	eedsmyzhgb.cn	鄂尔多斯蒙语综合广播	synonym	3	内蒙古
+304	鄂尔多斯蒙语新闻综合广播	内蒙古广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	eedsmyzhgb.cn	鄂尔多斯蒙语综合广播	synonym	3	内蒙古
+298	黑龙江音乐广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hljyygb.cn	黑龙江音乐广播	exact	4	黑龙江
+345	黑龙江新闻广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hljxwgb.cn	黑龙江新闻广播	exact	4	黑龙江
+367	黑龙江爱家广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+385	黑龙江交通广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hljjtgb.cn	黑龙江交通广播	exact	4	黑龙江
+548	黑龙江高校广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hljgxgb.cn	黑龙江高校广播	exact	4	黑龙江
+594	黑龙江私家车广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+623	天涯之声广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+769	黑龙江都市女性广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hljdsnxgb.cn	黑龙江都市女性广播	exact	4	黑龙江
+770	黑龙江朝鲜语广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hljcxygb.cn	黑龙江朝鲜语广播	exact	4	黑龙江
+270	大庆交通广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dqjtgb.cn	大庆交通广播	exact	4	黑龙江
+289	黑河人民广播电台	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+334	牡丹江新闻广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	mdjzhgb.cn	牡丹江综合广播	synonym	2	黑龙江
+335	牡丹江交通广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	mdjjtgb.cn	牡丹江交通广播	exact	4	黑龙江
+394	哈尔滨音乐广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hebyygb.cn	哈尔滨音乐广播	exact	4	黑龙江
+414	哈尔滨交通广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hebjtgb.cn	哈尔滨交通广播	exact	4	黑龙江
+422	哈尔滨新闻广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hebzhgb.cn	哈尔滨综合广播	synonym	2	黑龙江
+423	哈尔滨文艺广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hebwygb.cn	哈尔滨文艺广播	exact	4	黑龙江
+658	哈尔滨经济广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hebjjgb.cn	哈尔滨经济广播	exact	4	黑龙江
+692	牡丹江生活广播	黑龙江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+346	安徽音乐广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahyygb.cn	安徽音乐广播	exact	4	安徽
+495	安徽旅游广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahlygb.cn	安徽旅游广播	exact	4	安徽
+512	安徽农村广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahncgb.cn	安徽农村广播	exact	4	安徽
+527	安徽小说评书广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+536	安徽交通广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahjtgb.cn	安徽交通广播	exact	4	安徽
+605	安徽生活广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahshgb.cn	安徽生活广播	exact	4	安徽
+655	安徽新闻综合广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahzhgb.cn	安徽综合广播	synonym	3	安徽
+670	安徽戏曲广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahxqgb.cn	安徽戏曲广播	exact	4	安徽
+717	安徽经济广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ahjjgb.cn	安徽经济广播	exact	4	安徽
+342	合肥故事广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+353	合肥交通广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+362	芜湖交通经济广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whjtjjgb.cn	芜湖交通经济广播	exact	4	安徽
+410	安庆交通音乐广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+417	合肥新闻综合广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hfzhgb.cn	合肥综合广播	synonym	3	安徽
+455	安庆综合广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	aqzhgb.cn	安庆综合广播	exact	4	安徽
+470	合肥文艺广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hfwygb.cn	合肥文艺广播	exact	4	安徽
+474	淮南音乐故事广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+481	淮北交通广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbjtgb.cn	淮北交通广播	exact	4	安徽
+485	淮南新闻综合广播	安徽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnzhgb.cn	淮南综合广播	synonym	3	安徽
+373	福建都市生活广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fjdsshgb.cn	福建都市生活广播	exact	4	福建
+507	福建新闻综合广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fjxwzhgb.cn	福建新闻综合广播	exact	4	福建
+524	福建音乐广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+602	福建经济广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fjjjgb.cn	福建经济广播	exact	4	福建
+664	福建交通广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fjjtgb.cn	福建交通广播	exact	4	福建
+672	福建东南广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fjdngb.cn	福建东南广播	exact	4	福建
+1129	福建汽车娱乐广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+291	漳州综合广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzzhgb-350600.cn	漳州综合广播	exact	4	福建
+293	漳州交通广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzjtgb-350600.cn	漳州交通广播	exact	4	福建
+294	云霄人民广播电台	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+306	石狮汽车音乐广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+386	福州交通广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fzjtzs.cn	福州交通之声	synonym	3	福建
+391	厦门音乐广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xmyygb.cn	厦门音乐广播	exact	4	福建
+402	海峡之声文化生活广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+405	福州音乐广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+413	福州左海之声	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fzzhzs.cn	福州左海之声	exact	4	福建
+525	福州新闻广播	福建广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fzxwgb.cn	福州新闻广播	exact	4	福建
+324	四川城市之音	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+445	四川经济财富广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+493	四川新闻广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	scxwgb.cn	四川新闻广播	exact	4	四川
+718	四川经济广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+719	四川民族广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	scmzgb.cn	四川民族广播	exact	4	四川
+932	四川交通广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	scjtgb.cn	四川交通广播	exact	4	四川
+933	四川文艺广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+983	四川新闻综合广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sczhgb.cn	四川综合广播	synonym	3	四川
+984	四川天府之声	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+276	宜宾音乐广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+278	宜宾文化旅游广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ybwhlygb.cn	宜宾文化旅游广播	exact	4	四川
+284	巴中交通旅游广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bzjtlygb.cn	巴中交通旅游广播	exact	4	四川
+286	巴中新闻综合广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bzzhgb-511900.cn	巴中综合广播	synonym	3	四川
+327	成都经济广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdjjgb.cn	成都经济广播	exact	4	四川
+424	攀枝花交通音乐广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pzhjtyygb.cn	攀枝花交通音乐广播	exact	4	四川
+427	成都新闻广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdxwgb.cn	成都新闻广播	exact	4	四川
+432	成都交通广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdjtwygb-510100.cn	成都交通·文艺广播	synonym	3	四川
+454	攀枝花新闻综合频率	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pzhzhgb.cn	攀枝花综合广播	synonym	3	四川
+467	眉山综合广播	四川广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	mszhgb.cn	眉山综合广播	exact	4	四川
+994	辽宁新闻综合广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lnzhgb.cn	辽宁综合广播	synonym	3	辽宁
+995	辽宁经济广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lnjjgb.cn	辽宁经济广播	exact	4	辽宁
+996	辽宁文艺广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+997	辽宁交通广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lnjtgb.cn	辽宁交通广播	exact	4	辽宁
+998	辽宁音乐广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lnyygb.cn	辽宁音乐广播	exact	4	辽宁
+999	辽宁乡村广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lnxcgb.cn	辽宁乡村广播	exact	4	辽宁
+1000	大连资讯广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1090	辽宁都市广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lndsgb.cn	辽宁都市广播	exact	4	辽宁
+1128	辽宁生活广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lnshgb.cn	辽宁生活广播	exact	4	辽宁
+277	盘锦经济生活广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pjjjshgb.cn	盘锦经济生活广播	exact	4	辽宁
+322	沈阳都市广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+328	营口交通文艺广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ykjtwygb.cn	营口交通文艺广播	exact	4	辽宁
+347	盘锦交通文艺广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pjjtwygb.cn	盘锦交通文艺广播	exact	4	辽宁
+349	抚顺交通广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fsjjjtgb.cn	抚顺经济交通广播	synonym	2	辽宁
+350	大连少儿广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dlsegb.cn	大连少儿广播	exact	4	辽宁
+352	沈阳交通音乐广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+390	大连体育广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dltygb.cn	大连体育广播	exact	4	辽宁
+429	沈阳生活广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+433	辽阳交通文艺广播	辽宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lyjtwygb.cn	辽阳交通文艺广播	exact	4	辽宁
+175	浙江民生广播	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	zjmszxgb.cn	浙江民生资讯广播	synonym	2	浙江
+177	浙江城市之声	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	zjcszs.cn	浙江城市之声	exact	4	浙江
+180	浙江女主播电台	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+194	浙江交通之声	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	zjjtzs.cn	浙江交通之声	exact	4	浙江
+196	浙江旅游之声	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	zjlyzs.cn	浙江旅游之声	exact	4	浙江
+198	浙江之声广播	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+201	浙江音乐调频动听968	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	zjyytp.cn	浙江音乐调频	manual	5	浙江
+204	浙江经济广播	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	zjjjgb.cn	浙江经济广播	exact	4	浙江
+1103	浙江新闻广播	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	zjxwgb.cn	浙江新闻广播	exact	4	浙江
+155	兰溪电台兰江之声	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+156	嘉兴交通经济频率	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	jxjtjjgb.cn	嘉兴交通经济广播	synonym	3	浙江
+158	柯桥经典汽车广播	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+159	嘉兴新闻综合频率	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN	jxzhgb-330400.cn	嘉兴综合广播	synonym	3	浙江
+160	乐清广播电台	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+161	宁波私家车音乐台	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+162	宁波动感105私家车	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+164	镇海广播电台	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+165	舟山汽车音乐广播	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+166	诸暨广播电台	浙江广播电视集团 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+364	河南音乐广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnyygbpd.cn	河南音乐广播频道	synonym	3	河南
+466	河南教育广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnjygbpd.cn	河南教育广播频道	synonym	3	河南
+596	河南交通广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnjtgbpd.cn	河南交通广播频道	synonym	3	河南
+640	河南娱乐广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+665	河南经济广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnjjgbpd.cn	河南经济广播频道	synonym	3	河南
+666	河南旅游广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnlygbpd.cn	河南旅游广播频道	synonym	3	河南
+673	河南新闻广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnxwgbpd.cn	河南新闻广播频道	synonym	3	河南
+678	河南农村广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnncgbpd.cn	河南农村广播频道	synonym	3	河南
+740	河南MyRadio广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1042	河南信息广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnxxgbpd.cn	河南信息广播频道	synonym	3	河南
+1126	河南古典音乐广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1127	河南经典FM	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1603	快乐卷卷猫电台	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1606	天籁古典音乐台	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1607	爵士FM	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1608	摇滚天空FM	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1609	民谣音乐台	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1610	80后音悦台	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1612	河南戏曲网络广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hnxqgbpd.cn	河南戏曲广播频道	manual	5	河南
+1614	90后潮流音悦台	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+287	南阳交通音乐广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nyjtyygb.cn	南阳交通音乐广播	exact	4	河南
+292	许昌交通广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xcjtgb.cn	许昌交通广播	exact	4	河南
+416	郑州故事广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+435	新乡交通广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xxjtgb.cn	新乡交通广播	exact	4	河南
+440	洛阳交通广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lyjtgb.cn	洛阳交通广播	exact	4	河南
+448	郑州音乐广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzyygb.cn	郑州音乐广播	exact	4	河南
+469	开封交通旅游广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	kfjtlygb.cn	开封交通旅游广播	exact	4	河南
+509	平顶山交通广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pdsjtgb.cn	平顶山交通广播	exact	4	河南
+511	濮阳交通广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pyjtgb.cn	濮阳交通广播	exact	4	河南
+531	商丘私家车广播	河南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+103	江苏金陵之声	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsjlzs.cn	江苏金陵之声	exact	4	江苏
+107	江苏财经广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jscjgb.cn	江苏财经广播	exact	4	江苏
+115	江苏音乐广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsyygb.cn	江苏音乐广播	exact	4	江苏
+128	江苏交通广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsjtgbw.cn	江苏交通广播网	manual	5	江苏
+129	江苏经典流行音乐广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsjdlxyygb.cn	江苏经典流行音乐广播	exact	4	江苏
+130	江苏新闻广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsxwgb.cn	江苏新闻广播	exact	4	江苏
+141	江苏健康广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsjkgb.cn	江苏健康广播	exact	4	江苏
+144	江苏故事广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsgsgb.cn	江苏故事广播	exact	4	江苏
+151	江苏文艺广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jswygb.cn	江苏文艺广播	exact	4	江苏
+153	江苏新闻综合广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	jsxwzhgb.cn	江苏新闻综合广播	exact	4	江苏
+104	苏州交通经济广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	szjtjjgb-320500.cn	苏州交通经济广播	exact	4	江苏
+105	扬州经济音乐广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	yzjjyygb.cn	扬州经济音乐广播	exact	4	江苏
+106	常州交通广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	czjtgb-320400.cn	常州交通广播	exact	4	江苏
+108	苏州新闻广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	szzhgb-320500.cn	苏州综合广播	synonym	2	江苏
+109	苏州音乐广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	szdsyygb.cn	苏州都市音乐广播	synonym	2	江苏
+110	无锡梁溪之声	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+111	常州新闻综合广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	czxwzhgb.cn	常州新闻综合广播	exact	4	江苏
+112	常熟新闻综合广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+113	无锡都市生活广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+114	常熟交通音乐广播	江苏省广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+56	山东乡村广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+63	山东经济广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sdjjgb.cn	山东经济广播	exact	4	山东
+64	山东文艺广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sdwygb.cn	山东文艺广播	exact	4	山东
+65	山东交通广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sdjtgb.cn	山东交通广播	exact	4	山东
+70	山东音乐动感991	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+79	山东体育休闲广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+81	山东经济FM96	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+82	山东生活广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+87	山东新闻广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sdzhgb.cn	山东综合广播	synonym	2	山东
+1066	滨州私家车广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+54	青岛音体广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+57	临沂都市之声广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+58	青岛经济广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qdjjgb.cn	青岛经济广播	exact	4	山东
+59	临沂交通旅游广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lyjtlygb.cn	临沂交通旅游广播	exact	4	山东
+61	济宁交通广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jnjtwygb.cn	济宁交通文艺广播	synonym	3	山东
+62	济南经济广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jnjjgb.cn	济南经济广播	exact	4	山东
+66	济南交通广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jnjtgb.cn	济南交通广播	exact	4	山东
+67	济南新闻广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jnxwzhgb.cn	济南新闻综合广播	synonym	2	山东
+68	济南文艺广播娱乐	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+69	临沂文艺广播	山东广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+34	重庆经济广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+35	重庆私家车广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+36	重庆新闻广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cqzhgb.cn	重庆综合广播	synonym	2	重庆
+37	重庆音乐广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cqyygb.cn	重庆音乐广播	exact	4	重庆
+38	重庆交通广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cqjtgb.cn	重庆交通广播	exact	4	重庆
+946	万州综合广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzzhgb-500101.cn	万州综合广播	exact	4	重庆
+1108	万州交通广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzjtgb-500101.cn	万州交通广播	exact	4	重庆
+1109	重庆嘉陵之声	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1110	重庆万盛旅游交通广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1111	重庆大足之声	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1112	巴渝之声广播	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1113	重庆江津人民广播电台	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1114	重庆永川之声	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1115	南川区人民广播电台	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1116	梁平人民广播电台	重庆广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+515	成都文化休闲广播	成都广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdwhxxgb.cn	成都文化休闲广播	exact	4	四川
+1119	成都故事广播	成都广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+251	滨州交通音乐广播	滨州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bzjtyygb-371600.cn	滨州交通音乐广播	exact	4	山东
+255	滨州新闻综合广播	滨州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bzzhgb-371600.cn	滨州综合广播	synonym	3	山东
+86	菏泽新闻广播	菏泽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hezenewschannel.cn	菏泽新闻广播	exact	4	山东
+254	菏泽牡丹之声	菏泽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+258	菏泽音乐广播	菏泽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+260	菏泽交通广播	菏泽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hzjtgb.cn	菏泽交通广播	exact	4	山东
+71	济南故事广播	济南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jngsgb.cn	济南故事广播	exact	4	山东
+1121	济南音乐广播	济南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jnyygb.cn	济南音乐广播	exact	4	山东
+1122	济南私家车广播	济南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1123	济南都市广播	济南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jndsgb.cn	济南都市广播	exact	4	山东
+1124	济南生活广播	济南广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+74	济宁经济广播	济宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+75	济宁新闻广播	济宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jnzhgb.cn	济宁综合广播	synonym	2	山东
+970	济宁生活广播	济宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jnshgb.cn	济宁生活广播	exact	4	山东
+99	临沂新闻综合广播	临沂广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lyzhgb-371300.cn	临沂综合广播	synonym	3	山东
+1681	临沂音乐广播	临沂广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+78	青岛交通广播	青岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qdjtgb.cn	青岛交通广播	exact	4	山东
+100	青岛文艺广播	青岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+102	青岛新闻广播	青岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qdxwzhgb.cn	青岛新闻综合广播	synonym	2	山东
+1027	青岛故事广播	青岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qdgsgb.cn	青岛故事广播	exact	4	山东
+91	烟台环球资讯广播	烟台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+92	烟台交通广播	烟台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ytjtgb.cn	烟台交通广播	exact	4	山东
+94	烟台音乐广播	烟台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ytyygb.cn	烟台音乐广播	exact	4	山东
+96	烟台新闻广播	烟台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ytzhgb-370600.cn	烟台综合广播	synonym	2	山东
+97	烟台汽车音乐广播	烟台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ytyygb.cn	烟台音乐广播	synonym	2	山东
+98	烟台故事广播	烟台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1480	烟台经典音乐广播	烟台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ytyygb.cn	烟台音乐广播	synonym	2	山东
+72	淄博交通音乐广播	淄博广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zbjtyygb.cn	淄博交通音乐广播	exact	4	山东
+80	淄博新闻广播	淄博广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zbzhgb.cn	淄博综合广播	synonym	2	山东
+93	淄博私家车广播	淄博广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1682	淄博AM900健康生活广播	淄博广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1701	淄博801金色广播	淄博广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1705	淄博AM1143	淄博广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+77	枣庄生活娱乐广播	枣庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+83	枣庄交通广播	枣庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzjtwygb.cn	枣庄交通文艺广播	synonym	3	山东
+95	枣庄新闻综合广播	枣庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzzhgb-370400.cn	枣庄综合广播	synonym	3	山东
+263	枣庄音乐广播	枣庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+131	南京音乐广播	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	njyygb.cn	南京音乐广播	exact	4	江苏
+135	南京交通广播	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	njjtgb.cn	南京交通广播	exact	4	江苏
+136	南京活力广播FM1017	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+137	南京新闻台AM1008	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+138	南京经济台	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	njjjgb.cn	南京经济广播	synonym	3	江苏
+147	南京体育广播	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	njtygb.cn	南京体育广播	exact	4	江苏
+236	南京活力广播	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+237	南京新闻广播	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	njxwzhgb.cn	南京新闻综合广播	synonym	2	江苏
+239	南京城市管理广播	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1041	南京经济广播	南京广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	njjjgb.cn	南京经济广播	exact	4	江苏
+152	常熟琴川音乐广播	常熟广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+119	常州汽车频率	常州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+120	常州经济广播	常州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czjjgb.cn	常州经济广播	exact	4	江苏
+145	常州音乐广播	常州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czyygb-320400.cn	常州音乐广播	exact	4	江苏
+146	常州经济生活频率	常州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czjjgb.cn	常州经济广播	synonym	3	江苏
+148	常州新闻综合频率	常州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czxwzhgb.cn	常州新闻综合广播	synonym	3	江苏
+133	苏州戏曲广播	苏州广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+134	苏州新闻综合广播	苏州广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	szzhgb-320500.cn	苏州综合广播	synonym	3	江苏
+154	苏州生活广播	苏州广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	szshgb.cn	苏州生活广播	exact	4	江苏
+1158	苏州儿童广播	苏州广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	szetgb.cn	苏州儿童广播	exact	4	江苏
+1159	苏州老年之声	苏州广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+117	南通交通广播	南通广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ntjtgb.cn	南通交通广播	exact	4	江苏
+122	南通经济广播	南通广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ntjjgb.cn	南通经济广播	exact	4	江苏
+142	南通新闻综合广播	南通广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ntzhgb.cn	南通综合广播	synonym	3	江苏
+733	南通音乐广播	南通广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+734	南通生活广播	南通广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ntshgb.cn	南通生活广播	exact	4	江苏
+913	南通私家车广播	南通广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+125	扬州新闻广播	扬州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yzxwgb.cn	扬州新闻广播	exact	4	江苏
+132	扬州交通广播	扬州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yzjtgb.cn	扬州交通广播	exact	4	江苏
+116	徐州经济生活广播	徐州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+124	徐州新闻广播	徐州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xzxwzhgb.cn	徐州新闻综合广播	synonym	2	江苏
+126	徐州交通广播	徐州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xzjtgb-320300.cn	徐州交通广播	exact	4	江苏
+139	徐州都市娱乐广播	徐州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+150	徐州文艺广播	徐州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1154	徐州音乐广播	徐州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xzyygb.cn	徐州音乐广播	exact	4	江苏
+1155	徐州电台FM105	徐州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+118	无锡音乐广播	无锡广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wxyygb.cn	无锡音乐广播	exact	4	江苏
+121	无锡交通广播	无锡广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wxjtgb.cn	无锡交通广播	exact	4	江苏
+123	无锡经济广播	无锡广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wxjjgb.cn	无锡经济广播	exact	4	江苏
+140	无锡新闻资讯广播	无锡广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+736	无锡新闻广播	无锡广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wxxwzhgb.cn	无锡新闻综合广播	synonym	2	江苏
+185	杭州西湖之声电台	杭州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+188	杭州老朋友广播	杭州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+191	杭州新闻广播	杭州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hzzhgb.cn	杭州综合广播	synonym	2	浙江
+199	余杭丽人广播	杭州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+209	杭州交通经济广播	杭州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hzjtjjgb.cn	杭州交通经济广播	exact	4	浙江
+1161	杭州MIX城市资讯广播	杭州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1430	杭州华语之声广播	杭州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+200	温州经济广播	温州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzjjgb.cn	温州经济广播	exact	4	浙江
+203	温州音乐之声	温州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzyyzs.cn	温州音乐之声	exact	4	浙江
+205	温州交通广播	温州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzjtgb.cn	温州交通广播	exact	4	浙江
+207	温州新闻综合广播	温州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzzhgb.cn	温州综合广播	synonym	3	浙江
+737	温州对农广播	温州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzdngb.cn	温州对农广播	exact	4	浙江
+184	宁波经济广播	宁波广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nbjjgb.cn	宁波经济广播	exact	4	浙江
+187	宁波闻综合广播	宁波广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+190	宁波老少广播	宁波广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+193	宁波音乐广播	宁波广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nbyygb.cn	宁波音乐广播	exact	4	浙江
+197	宁波交通广播	宁波广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nbjtgb.cn	宁波交通广播	exact	4	浙江
+168	金华音乐广播	金华广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+170	金华新闻广播	金华广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jhzhgb.cn	金华综合广播	synonym	2	浙江
+172	金华交通音乐广播	金华广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jhjtyygb.cn	金华交通音乐广播	exact	4	浙江
+1035	金华阳光调频	金华广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+181	嘉兴音乐生活频率	嘉兴广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+167	舟山交通经济广播	嘉兴广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zsjtyygb.cn	舟山交通音乐广播	synonym	2	浙江
+202	台州音乐广播	台州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tzyygb.cn	台州音乐广播	exact	4	浙江
+206	台州交通广播	台州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tzjtgb-331000.cn	台州交通广播	exact	4	浙江
+208	台州新闻综合广播	台州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tzzhgb.cn	台州综合广播	synonym	3	浙江
+183	湖州经济广播	湖州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hzjjgb.cn	湖州经济广播	exact	4	浙江
+186	湖州音乐广播	湖州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+189	湖州新闻综合广播	湖州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hzzhgb-330500.cn	湖州综合广播	synonym	3	浙江
+169	舟山新闻综合广播	舟山广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	zsxwzhgb.cn	舟山新闻综合广播	exact	4	浙江
+630	郑州交通广播	郑州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzjtgb-410100.cn	郑州交通广播	exact	4	河南
+675	郑州新闻广播	郑州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzxwzhgb.cn	郑州新闻综合广播	synonym	2	河南
+694	郑州经济广播	郑州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zzjjshgb-410100.cn	郑州经济生活广播	synonym	3	河南
+714	郑州文化娱乐广播	郑州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+739	郑州星光网络怀旧经典	郑州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+612	开封新闻广播	开封广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	kfzhgb.cn	开封综合广播	synonym	2	河南
+614	开封综合广播	开封广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	kfzhgb.cn	开封综合广播	exact	4	河南
+616	开封经济广播调频	开封广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1169	开封音乐广播	开封广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	kfyygb.cn	开封音乐广播	exact	4	河南
+657	南阳城市广播	南阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+701	南阳新闻广播	南阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nyzhgb.cn	南阳综合广播	synonym	2	河南
+609	洛阳经济广播	洛阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+611	洛阳新闻广播	洛阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lyzhgb-410300.cn	洛阳综合广播	synonym	2	河南
+1172	洛阳音乐广播	洛阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lyyygb.cn	洛阳音乐广播	exact	4	河南
+534	商丘新闻广播	商丘广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sqzhgb.cn	商丘综合广播	synonym	2	河南
+604	商丘交通广播	商丘广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sqjtgb.cn	商丘交通广播	exact	4	河南
+617	漯河交通音乐广播	漯河广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	thjtgb.cn	漯河交通广播	synonym	3	河南
+619	漯河新闻广播	漯河广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	thzhgb-411100.cn	漯河综合广播	synonym	2	河南
+635	平顶山新闻广播	平顶山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pdszhgb.cn	平顶山综合广播	synonym	2	河南
+496	石家庄音乐台	石家庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sjzyygb.cn	石家庄音乐广播	synonym	3	河北
+520	石家庄经济广播	石家庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+700	石家庄农村广播	石家庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+703	石家庄交通广播	石家庄广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sjzjtgb.cn	石家庄交通广播	exact	4	河北
+475	唐山经济生活广播	唐山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tsjjgb.cn	唐山经济广播	synonym	3	河北
+682	唐山交通文艺广播	唐山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tsjtwygb.cn	唐山交通文艺广播	exact	4	河北
+698	唐山曹妃甸之声	唐山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tscfdzsgb.cn	唐山曹妃甸之声广播	exact	4	河北
+699	唐山新闻综合广播	唐山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tszhgb.cn	唐山综合广播	synonym	3	河北
+742	唐山文化娱乐广播	唐山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1044	唐山文化娱乐广播	唐山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+487	秦皇岛交通广播	秦皇岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qhdjtgb.cn	秦皇岛交通广播	exact	4	河北
+697	秦皇岛私家车广播	秦皇岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1176	秦皇岛新闻综合广播	秦皇岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qhdzhgb.cn	秦皇岛综合广播	synonym	3	河北
+1177	秦皇岛生活广播	秦皇岛广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+460	邯郸交通广播	邯郸广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hdjtgb.cn	邯郸交通广播	exact	4	河北
+634	邯郸新闻综合广播	邯郸广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hdxwzhgb.cn	邯郸新闻综合广播	exact	4	河北
+691	邯郸戏曲长书广播	邯郸广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+693	邯郸经济文艺广播	邯郸广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1178	邯郸都市生活广播	邯郸广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+452	保定交通音乐广播	保定广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+472	廊坊新闻综合广播	保定广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lfzhgb.cn	廊坊综合广播	synonym	3	河北
+661	廊坊音乐广播	廊坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+743	沧州新闻广播	沧州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czzhgb.cn	沧州综合广播	synonym	2	河北
+744	沧州音乐广播	沧州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czyygb.cn	沧州音乐广播	exact	4	河北
+638	朝阳交通娱乐广播	朝阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+642	朝阳经济广播	朝阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+667	朝阳新闻综合广播	朝阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zyzhgb.cn	朝阳综合广播	synonym	3	辽宁
+593	大连彩虹网络电台	大连广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+598	大连都市广播	大连广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dldszsgb.cn	大连都市之声广播	synonym	3	辽宁
+491	沈阳新闻广播	大连广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	syxwzhgb.cn	沈阳新闻综合广播	synonym	2	辽宁
+504	丹东交通广播	大连广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ddjtgb.cn	丹东交通广播	exact	4	辽宁
+517	沈阳经济广播	沈阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+518	丹东新闻广播	沈阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ddzhgb.cn	丹东综合广播	synonym	2	辽宁
+528	辽阳新闻综合广播	沈阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lyzhgb.cn	辽阳综合广播	synonym	3	辽宁
+608	抚顺音乐广播	抚顺广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fsyygb.cn	抚顺音乐广播	exact	4	辽宁
+696	抚顺新闻广播	抚顺广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fszhgb.cn	抚顺综合广播	synonym	2	辽宁
+506	阜阳交通广播	阜阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fyjtgb.cn	阜阳交通广播	exact	4	安徽
+578	阜阳经济广播	阜阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fyjjgb.cn	阜阳经济广播	exact	4	安徽
+553	马鞍山都市生活广播	马鞍山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+556	马鞍山交通音乐广播	马鞍山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	masjtyygb.cn	马鞍山交通音乐广播	exact	4	安徽
+559	马鞍山新闻综合广播	马鞍山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	maszhgb.cn	马鞍山综合广播	synonym	3	安徽
+1056	合肥新城资讯广播	合肥广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+510	芜湖新闻综合广播	合肥广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whzhgb-340200.cn	芜湖综合广播	synonym	3	安徽
+530	淮北新闻综合广播	淮北广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hbzhgb.cn	淮北综合广播	synonym	3	安徽
+745	芜湖音乐故事广播	芜湖广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	whyygsgb.cn	芜湖音乐故事广播	exact	4	安徽
+227	长沙新闻广播	长沙广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	csxwgb.cn	长沙新闻广播	exact	4	湖南
+473	襄阳交通广播	襄阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xyjtyygb.cn	襄阳交通音乐广播	synonym	3	湖北
+681	襄阳新闻广播	襄阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xyzhgb-420600.cn	襄阳综合广播	synonym	2	湖北
+1226	襄阳文化教育广播	襄阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xiangyangcultureeducationchannel.cn	襄阳文化教育广播	exact	4	湖北
+650	黄石交通广播	黄石广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+680	黄石综合广播	黄石广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hszhgb-420200.cn	黄石综合广播	exact	4	湖北
+566	武汉长江经济广播	武汉广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+668	武汉之声综合广播	武汉广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whzhgb-420100.cn	武汉综合广播	synonym	3	湖北
+565	宜昌音乐生活广播	宜昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycyyshgb.cn	宜昌音乐生活广播	exact	4	湖北
+648	宜昌新闻综合广播	宜昌广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycxwzhgb-420500.cn	宜昌新闻综合广播	exact	4	湖北
+567	荆州音乐广播	荆州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1034	荆州之声	荆州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+580	荆门交通音乐广播	荆门广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+582	荆门新闻综合广播	荆门广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jmzhgb.cn	荆门综合广播	synonym	3	湖北
+482	十堰音乐交通广播	十堰广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	syjtyygbpd.cn	十堰交通音乐广播频道	synonym	2	湖北
+577	十堰新闻综合广播	十堰广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	syzhgbpd.cn	十堰综合广播频道	synonym	3	湖北
+1229	十堰旅游生活广播	十堰广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+529	厦门闽南之声	福州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+606	厦门旅游广播	厦门广电广播频道 - 电台节目预告 - 电台之家CNRTV.CN	xmjtlygb.cn	厦门交通旅游广播	synonym	2	福建
+610	厦门经济交通广播	厦门广电广播频道 - 电台节目预告 - 电台之家CNRTV.CN	xmjtlygb.cn	厦门交通旅游广播	review	1	福建
+687	厦门新闻综合广播	厦门广电广播频道 - 电台节目预告 - 电台之家CNRTV.CN	xmzhgb.cn	厦门综合广播	synonym	3	福建
+671	海峡之声广播电台	海峡之声广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+683	海峡之声闽南话广播	海峡之声广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+686	海峡之声新闻广播	海峡之声广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+852	海峡之声综合广播	海峡之声广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+979	太原新闻综合广播	太原广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tyzhgb.cn	太原综合广播	synonym	3	山西
+1259	太原老年之声广播	太原广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tylnzs.cn	太原老年之声	synonym	3	山西
+537	乌鲁木齐音乐广播	乌鲁木齐广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+618	昆明新闻综合广播	昆明广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	kmzhgbpd.cn	昆明综合广播频道	synonym	3	云南
+669	昆明文艺旅游广播	昆明广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+749	昆明城市生活广播	昆明广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+476	红河交通广播	红河广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+478	红河新闻综合广播	红河广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1148	贵阳旅游生活广播	贵阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+705	哈尔滨城市之声	哈尔滨广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1134	哈尔滨古典音乐广播	哈尔滨广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hebgdyygb.cn	哈尔滨古典音乐广播	exact	4	黑龙江
+477	赤峰农村牧区文艺广播	赤峰广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cfncmqgb.cn	赤峰农村牧区广播	synonym	2	内蒙古
+505	赤峰交通广播	赤峰广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cfjtgb.cn	赤峰交通广播	exact	4	内蒙古
+628	赤峰蒙语综合广播	赤峰广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cfzhgb.cn	赤峰综合广播	synonym	3	内蒙古
+631	赤峰汉语综合广播	赤峰广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cfzhgb.cn	赤峰综合广播	synonym	3	内蒙古
+620	巴彦淖尔交通广播	巴彦淖尔广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bynejtgb.cn	巴彦淖尔交通广播	exact	4	内蒙古
+622	巴彦淖尔文艺生活广播	巴彦淖尔广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+625	巴彦淖尔新闻综合广播	巴彦淖尔广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bynezhgb.cn	巴彦淖尔综合广播	synonym	3	内蒙古
+325	包头新闻综合广播	包头广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	btzhgb.cn	包头综合广播	synonym	3	内蒙古
+356	包头交通广播	包头广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	btjtgb.cn	包头交通广播	exact	4	内蒙古
+361	包头蒙语广播	包头广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	btmygb.cn	包头蒙语广播	exact	4	内蒙古
+380	包头城乡音乐广播	包头广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+310	呼和浩特交通广播	包头广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hhhtjtgb.cn	呼和浩特交通广播	exact	4	内蒙古
+318	呼伦贝尔交通文艺广播	呼伦贝尔广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hlbejtwygb.cn	呼伦贝尔交通文艺广播	exact	4	内蒙古
+1740	呼和浩特新闻综合广播	呼和浩特广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hhhtzhgb.cn	呼和浩特综合广播	synonym	3	内蒙古
+489	香港电台第四台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	rthkradio4.cn	第四台	manual	5	香港
+502	香港电台第六台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+523	香港电台第一台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	rthkradio1.cn	第一台	manual	5	香港
+588	香港电台第三台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	rthkradio3.cn	第三台	manual	5	香港
+599	香港电台第五台戏曲台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	rthkradio5.cn	第五台	manual	5	香港
+771	香港电台第二台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	rthkradio2.cn	第二台	manual	5	香港
+1544	AsiaFM亚洲音乐台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1545	AsiaFM亚洲天空台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1546	AsiaFM亚洲经典台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1547	AsiaFM亚洲粤语台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1548	AsiaFM HD音乐台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1549	AsiaFM亚洲热歌台	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1746	香港商业一台雷霆881	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	crhk881.cn	雷霆881商業一台	manual	5	香港
+1747	香港商业二台叱咤903	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	crhk903.cn	叱咤903商業二台	manual	5	香港
+1748	香港商业电台豁达864	香港电台RTHK - 电台节目预告 - 电台之家CNRTV.CN	crhkam864.cn	AM 864	manual	5	香港
+803	广州新闻资讯广播	广州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzxwzxgb.cn	广州新闻资讯广播	exact	4	广东
+821	广州青少年广播	广州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	gzqsngb.cn	广州青少年广播	exact	4	广东
+823	广州汽车音乐广播	广州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1530	广州都市生活广播	广州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+791	深圳音乐广播	深圳广播电影电视集团 - 电台节目预告 - 电台之家CNRTV.CN	szyygb.cn	深圳音乐广播	exact	4	广东
+801	深圳交通广播	深圳广播电影电视集团 - 电台节目预告 - 电台之家CNRTV.CN	szjtgb.cn	深圳交通广播	exact	4	广东
+802	深圳新闻广播	深圳广播电影电视集团 - 电台节目预告 - 电台之家CNRTV.CN	szxwgb.cn	深圳新闻广播	exact	4	广东
+786	佛山综合广播	佛山新闻传媒中心 - 电台节目预告 - 电台之家CNRTV.CN	fszhgb-440600.cn	佛山综合广播	exact	4	广东
+793	佛山三水广播	佛山新闻传媒中心 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+794	佛山高明广播	佛山新闻传媒中心 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+795	佛山音乐广播	佛山新闻传媒中心 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+797	佛山南海广播	佛山新闻传媒中心 - 电台节目预告 - 电台之家CNRTV.CN	fsnhgb.cn	佛山南海广播	exact	4	广东
+798	佛山顺德广播	佛山新闻传媒中心 - 电台节目预告 - 电台之家CNRTV.CN	fssdgb.cn	佛山顺德广播	exact	4	广东
+784	汕头音乐广播	汕头广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	styygb.cn	汕头音乐广播	exact	4	广东
+1541	汕头综合广播	汕头广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	stzhgb.cn	汕头综合广播	exact	4	广东
+90	潍坊新闻广播	潍坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wfxwgb.cn	潍坊新闻广播	exact	4	山东
+827	潍坊音乐广播	潍坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+828	潍坊交通广播	潍坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wfjtgb.cn	潍坊交通广播	exact	4	山东
+829	潍坊982音乐广播	潍坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1057	潍坊音乐之声广播	潍坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1459	潍坊私家车广播	潍坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1469	潍坊城市之声	潍坊广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1038	东营交通音乐广播	东营广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dyjtyygb.cn	东营交通音乐广播	exact	4	山东
+1039	东营综合广播	东营广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dyzhgb.cn	东营综合广播	exact	4	山东
+1040	东营生活广播	东营广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dyshgb.cn	东营生活广播	exact	4	山东
+660	新乡新闻综合广播	新乡广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xxzhgb.cn	新乡综合广播	synonym	3	河南
+832	新乡牧野音乐广播飞扬920	新乡广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+838	滁州文艺故事广播	滁州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+839	滁州旅游交通广播	滁州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czlyjtgb.cn	滁州旅游交通广播	exact	4	安徽
+840	滁州新闻综合广播	滁州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czzhgb-341100.cn	滁州综合广播	synonym	3	安徽
+845	泉州新闻广播	泉州广播电台 - 电台节目预告 - 电台之家CNRTV.CN	qzxwzhgb.cn	泉州新闻综合广播	synonym	2	福建
+846	泉州交通之声广播	泉州广播电台 - 电台节目预告 - 电台之家CNRTV.CN	qzjtgb.cn	泉州交通广播	synonym	3	福建
+847	泉州经济生活广播	泉州广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+848	泉州刺桐之声广播	泉州广播电台 - 电台节目预告 - 电台之家CNRTV.CN	qzctzsgb.cn	泉州刺桐之声广播	exact	4	福建
+849	泉州音乐广播F	泉州广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+854	新余新闻广播	新余广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xyzhgb.cn	新余综合广播	synonym	2	江西
+855	新余交通广播	新余广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xyjjjtgb.cn	新余经济交通广播	synonym	2	江西
+1030	长春时尚音乐调频	长春广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1295	长春摩登900潮流音乐	长春广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+869	安阳音乐广播	安阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+870	安阳新闻综合广播	安阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ayxwzhgb.cn	安阳新闻综合广播	exact	4	河南
+871	安阳私家车广播	安阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+872	安阳交通广播	安阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ayjtgb.cn	安阳交通广播	exact	4	河南
+881	吉林市新闻广播	吉林市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jlszhgb.cn	吉林市综合广播	synonym	2	吉林
+887	吉林市经济广播电台	吉林市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+886	吉林市经济广播都市110	吉林市经济广播电台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+890	盐城新闻广播	盐城广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yczhgb-320900.cn	盐城综合广播	synonym	2	江苏
+891	盐城交通广播	盐城广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycjtgb-320900.cn	盐城交通广播	exact	4	江苏
+892	盐城经典调频广播	盐城广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1442	盐城音乐广播	盐城广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+904	大同经济文艺广播	大同广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dtjjwygb.cn	大同经济文艺广播	exact	4	山西
+906	松原新闻综合广播	松原广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	syxwzhgb-220700.cn	松原新闻综合广播	exact	4	吉林
+907	松原交通文艺广播	松原广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	syjtwygb.cn	松原交通文艺广播	exact	4	吉林
+908	松原生活广播	松原广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+910	镇江综合广播	镇江市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zjzhgb.cn	镇江综合广播	exact	4	江苏
+911	镇江交通广播	镇江市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zjjtgb.cn	镇江交通广播	exact	4	江苏
+912	镇江文艺广播	镇江市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zjwygb.cn	镇江文艺广播	exact	4	江苏
+914	镇江经济广播	镇江市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+919	连云港综合广播	连云港广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lygzhgb.cn	连云港综合广播	exact	4	江苏
+920	连云港音乐广播	连云港广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+921	连云港交通广播	连云港广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lygjtgb.cn	连云港交通广播	exact	4	江苏
+926	张家港新闻广播	张家港广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+927	张家港交通广播	张家港广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+928	张家港音乐广播	张家港广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+937	信阳交通广播	信阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xyjtgb.cn	信阳交通广播	exact	4	河南
+939	信阳新闻广播	信阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xyzhgb-411500.cn	信阳综合广播	synonym	2	河南
+940	信阳音乐广播	信阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+949	九江新闻广播	九江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jjzhgb.cn	九江综合广播	synonym	2	江西
+950	九江交通音乐广播	九江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jjjtyygb.cn	九江交通音乐广播	exact	4	江西
+951	九江赣北之声	九江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1283	九江文化旅游广播	九江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jjwhlygb.cn	九江文化旅游广播	exact	4	江西
+966	德州交通音乐广播	德州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dzjtyygbpd.cn	德州交通音乐广播频道	synonym	3	山东
+968	德州文艺广播	德州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dzwygbpd.cn	德州文艺广播频道	synonym	3	山东
+969	德州综合广播	德州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dzzhgbpd.cn	德州综合广播频道	synonym	3	山东
+971	通辽交通文艺广播	通辽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tljtwygb.cn	通辽交通文艺广播	exact	4	内蒙古
+972	通辽交通广播	通辽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tljtwygb.cn	通辽交通文艺广播	synonym	3	内蒙古
+973	通辽汉语综合广播	通辽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tlhyzhgb.cn	通辽汉语综合广播	exact	4	内蒙古
+974	通辽蒙古语广播	通辽广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+563	义安天井湖之声	铜陵广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+987	铜陵交通生活广播	铜陵广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tljtshgb.cn	铜陵交通生活广播	exact	4	安徽
+988	铜陵新闻综合广播	铜陵广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tlzhgb.cn	铜陵综合广播	synonym	3	安徽
+991	绍兴新闻综合广播	绍兴广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	sxzhgb-330600.cn	绍兴综合广播	synonym	3	浙江
+992	绍兴交通广播	绍兴广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	sxjtgb-330600.cn	绍兴交通广播	exact	4	浙江
+993	绍兴戏曲广播	绍兴广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	sxxqgb.cn	绍兴戏曲广播	exact	4	浙江
+1026	阜新新闻综合广播	阜新广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	fxzhgb.cn	阜新综合广播	synonym	3	辽宁
+176	丽水交通音乐频率	丽水市广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	lsjtyygb.cn	丽水交通音乐广播	synonym	3	浙江
+178	丽水新闻综合广播	丽水市广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN	lszhgb.cn	丽水综合广播	synonym	3	浙江
+1049	丽水广播新农村广播	丽水市广播电视总台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1050	郴州汽车音乐电台	郴州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1051	郴州交通旅游广播	郴州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	czjtgb-431000.cn	郴州交通广播	synonym	2	湖南
+1053	白山新闻综合广播	白山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bszhgb.cn	白山综合广播	synonym	3	吉林
+1054	白山交通广播	白山广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	bsjtgb.cn	白山交通广播	exact	4	吉林
+1059	张家口品味音乐广播	张家口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1182	张家口私家车广播	张家口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1183	张家口新闻综合广播	张家口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zjkzhgb.cn	张家口综合广播	synonym	3	河北
+1184	张家口交通广播	张家口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1666	张家口旅游广播	张家口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zjklygb.cn	张家口旅游广播	exact	4	河北
+1081	泸州新闻广播	泸州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lzzhgb-510500.cn	泸州综合广播	synonym	2	四川
+1082	泸州交通广播	泸州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lzjtyygb.cn	泸州交通音乐广播	synonym	3	四川
+1083	泸州音乐广播	泸州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+813	珠海交通广播	珠海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+815	珠海新闻资讯广播	珠海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1118	珠海音乐广播	珠海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+629	南充综合广播	南充广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nczhgb-511300.cn	南充综合广播	exact	4	四川
+1496	南充交通音乐广播	南充广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ncjtyygb-511300.cn	南充交通音乐广播	exact	4	四川
+1251	南宁新闻综合广播	南宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nnzhgb.cn	南宁综合广播	synonym	3	广西
+1252	南宁交通广播	南宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	nnjtyygb.cn	南宁交通音乐广播	synonym	3	广西
+1253	南宁经典1049	南宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1254	南宁快乐895	南宁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+790	东莞交通广播	东莞市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	dgjtyygb.cn	东莞交通音乐广播	synonym	3	广东
+1117	东莞音乐广播	东莞市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1531	AsiaFM成都亚洲音乐台	AsiaFM亚洲音乐台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1629	石河子综合广播	第八师石河子市融媒体中心 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1375	邢台新闻综合广播	邢台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xtzhgb.cn	邢台综合广播	synonym	3	河北
+1376	邢台经济生活广播	邢台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xtjjshgb.cn	邢台经济生活广播	exact	4	河北
+1377	邢台交通音乐广播	邢台广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	xtjtyygb.cn	邢台交通音乐广播	exact	4	河北
+1191	承德新闻综合广播	承德广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdzhgb.cn	承德综合广播	synonym	3	河北
+1192	承德旅游音乐广播	承德广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdlyshgb.cn	承德旅游生活广播	synonym	2	河北
+1193	承德交通文艺广播	承德广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	cdjtwygb.cn	承德交通文艺广播	exact	4	河北
+1397	濮阳新闻综合广播	濮阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	pyzhgb.cn	濮阳综合广播	synonym	3	河南
+1398	濮阳快乐调频1053	濮阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1399	濮阳经典调频1038	濮阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+607	周口音乐广播	周口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1173	周口交通广播	周口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zkjtgb.cn	周口交通广播	exact	4	河南
+1174	周口新闻综合广播	周口广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zkzhgb.cn	周口综合广播	synonym	3	河南
+1407	驻马店综合广播	驻马店广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zmdzhgb.cn	驻马店综合广播	exact	4	河南
+1408	驻马店经济广播	驻马店广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+127	淮安新闻综合广播	淮安广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hazhgb.cn	淮安综合广播	synonym	3	江苏
+1436	淮安经济生活广播	淮安广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hajjgb.cn	淮安经济广播	synonym	3	江苏
+1437	淮安交通文艺广播	淮安广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	hajtwygb.cn	淮安交通文艺广播	exact	4	江苏
+1438	淮安汽车音乐广播	淮安广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1439	淮安经典音乐广播	淮安广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1440	淮安私家车广播	淮安广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+901	宿迁音乐广播	宿迁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+902	宿迁交通音乐广播	宿迁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sqjtgb-321300.cn	宿迁交通广播	synonym	3	江苏
+952	宿豫区人民广播电台	宿迁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+954	宿迁新闻综合广播	宿迁广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	sqzhgb-321300.cn	宿迁综合广播	synonym	3	江苏
+893	延边朝鲜语文艺生活广播	延边广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ybcxywyshgb.cn	延边朝鲜语文艺生活广播	exact	4	吉林
+894	延边朝鲜语广播	延边广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+895	延边新闻综合广播	延边广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ybhyxwzhgb.cn	延边汉语新闻综合广播	synonym	3	吉林
+896	延边朝鲜语新闻综合广播	延边广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ybcxyxwzhgb.cn	延边朝鲜语新闻综合广播	exact	4	吉林
+897	延边交通文艺广播	延边广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ybjtwygb.cn	延边交通文艺广播	exact	4	吉林
+909	延边旅游广播	延边广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yblygb.cn	延边旅游广播	exact	4	吉林
+1287	宜春新闻综合广播	宜春广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycxwzhgb.cn	宜春新闻综合广播	exact	4	江西
+1684	宜春交通音乐广播	宜春广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	ycjtyygb.cn	宜春交通音乐广播	exact	4	江西
+85	威海交通广播	威海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whjtgb.cn	威海交通广播	exact	4	山东
+88	威海新闻综合广播	威海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whxwzhgb.cn	威海新闻综合广播	exact	4	山东
+89	威海音乐广播	威海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whyygb.cn	威海音乐广播	exact	4	山东
+1679	泰安交通广播	泰安市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tajtgb.cn	泰安交通广播	exact	4	山东
+1680	泰安综合广播	泰安市广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tazhgb.cn	泰安综合广播	exact	4	山东
+924	临汾交通文艺广播	临汾广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lfjtwygb.cn	临汾交通文艺广播	exact	4	山西
+925	临汾新闻综合广播	临汾广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lfzhgb-141000.cn	临汾综合广播	synonym	3	山西
+1271	临汾音乐广播	临汾广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	lfyygb.cn	临汾音乐广播	exact	4	山西
+1261	阳泉综合广播	阳泉广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yqzhgb.cn	阳泉综合广播	exact	4	山西
+1262	阳泉交通广播	阳泉广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	yqjtgb.cn	阳泉交通广播	exact	4	山西
+1264	阳泉音乐广播	阳泉广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1356	乌海综合广播	乌海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whzhgb.cn	乌海综合广播	exact	4	内蒙古
+1357	乌海交通音乐广播	乌海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whjtyygb.cn	乌海交通音乐广播	exact	4	内蒙古
+1735	乌海蒙语综合广播	乌海广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	whmyzhgb.cn	乌海蒙语综合广播	exact	4	内蒙古
+647	梧州交通音乐之声	梧州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	wzjtyyzs.cn	梧州交通音乐之声	exact	4	广西
+1047	曲靖新闻综合广播	曲靖广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qjzhgb.cn	曲靖综合广播	synonym	3	云南
+1048	曲靖交通之声	曲靖广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	qjjtlygb.cn	曲靖交通旅游广播	synonym	2	云南
+1074	宿州交通广播	宿州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	szjtyygb-341300.cn	宿州交通音乐广播	synonym	3	安徽
+1075	宿州文艺广播	宿州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1076	宿州新闻综合广播	宿州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	szzhgb-341300.cn	宿州综合广播	synonym	3	安徽
+1330	巴州交通文艺广播	巴州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1743	巴州汉语综合广播	巴州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1745	巴州蒙古语综合广播	巴州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+810	湛江经济广播	湛江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+811	湛江新闻综合广播	湛江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	zjzhgb-440800.cn	湛江综合广播	synonym	3	广东
+964	湛江交通音乐广播	湛江广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1444	泰州综合广播	泰州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tzxwzhgb.cn	泰州新闻综合广播	exact	4	江苏
+1445	泰州交通音乐广播	泰州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tzjtgb.cn	泰州交通广播	synonym	3	江苏
+1446	泰州文艺广播	泰州广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	tzwygb.cn	泰州文艺广播	exact	4	江苏
+1393	焦作新闻综合广播	焦作广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jzxwzhgb.cn	焦作新闻综合广播	exact	4	河南
+1394	焦作交通旅游广播	焦作广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	jzjtlygb.cn	焦作交通旅游广播	exact	4	河南
+603	绵阳新闻广播	绵阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	myzhgb.cn	绵阳综合广播	synonym	2	四川
+1484	绵阳音乐广播	绵阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN			excluded	0	
+1485	绵阳交通广播	绵阳广播电视台 - 电台节目预告 - 电台之家CNRTV.CN	myjtyygb.cn	绵阳交通音乐广播	synonym	3	四川
+1004	北京好朋友959	地区页补充			excluded	0	
+1187	衡水新闻综合广播	地区页补充	hszhgb.cn	衡水综合广播	synonym	3	河北
+1188	衡水文艺广播湖城之声	地区页补充			excluded	0	
+1189	衡水交通评书广播	地区页补充	hsjtpsgb.cn	衡水交通评书广播	exact	4	河北
+1190	衡水私家车音乐广播	地区页补充			excluded	0	
+1275	金荔枝经典流行音乐广播	地区页补充			excluded	0	
+922	长治综合广播	地区页补充	zzzhgb.cn	长治综合广播	exact	4	山西
+923	长治交通广播	地区页补充	zzjtgb.cn	长治交通广播	exact	4	山西
+1362	新民人民广播电台	地区页补充			excluded	0	
+1363	普兰店新闻综合广播	地区页补充			excluded	0	
+1197	大连庄河人民广播电台	地区页补充			excluded	0	
+1198	凤城人民广播电台	地区页补充			excluded	0	
+1291	四平综合广播	地区页补充	spzhgb.cn	四平综合广播	exact	4	吉林
+1292	四平交通文艺广播	地区页补充	spjtwygb.cn	四平交通文艺广播	exact	4	吉林
+1294	辽源综合文艺广播	地区页补充	lyzhgb-220400.cn	辽源综合广播	synonym	2	吉林
+1239	孝昌人民广播电台	地区页补充			excluded	0	
+1225	武汉女主播电台	地区页补充			excluded	0	
+1355	大兴安岭综合广播	地区页补充	dxalzhgb.cn	大兴安岭综合广播	exact	4	黑龙江
+1064	鸡西交通广播	地区页补充	jxjtgb.cn	鸡西交通广播	exact	4	黑龙江
+1350	齐齐哈尔综合广播	地区页补充	qqhezhgb.cn	齐齐哈尔综合广播	exact	4	黑龙江
+1062	南京炫动106.6	地区页补充			excluded	0	
+1125	南京YO!FM923	地区页补充			excluded	0	
+1421	衢州新闻广播	地区页补充	qzzhgb.cn	衢州综合广播	synonym	2	浙江
+1422	衢州交通音乐广播	地区页补充	qzjtyygb.cn	衢州交通音乐广播	exact	4	浙江
+543	合肥徽商广播	地区页补充			excluded	0	
+541	池州交通旅游广播	地区页补充			excluded	0	
+545	池州新闻综合广播	地区页补充	czzhgb-341700.cn	池州综合广播	synonym	3	安徽
+591	漳浦广播电台	地区页补充			excluded	0	
+1245	永安综合广播	地区页补充			excluded	0	
+1248	三明交通音乐广播	地区页补充			excluded	0	
+1249	三明新闻综合广播	地区页补充	smzhgb.cn	三明综合广播	synonym	3	福建
+1250	尤溪人民广播电台	地区页补充			excluded	0	
+1284	广丰私家车悦电台	地区页补充			excluded	0	
+1285	丰城之声广播	地区页补充			excluded	0	
+1290	高安人民广播电台	地区页补充			excluded	0	
+633	南康交通广播	地区页补充			excluded	0	
+1288	鹰潭综合广播	地区页补充	ytzhgb.cn	鹰潭综合广播	exact	4	江西
+264	临淄交通文艺广播	地区页补充			excluded	0	
+831	临朐新闻综合广播	地区页补充			excluded	0	
+84	邹平新闻综合广播	地区页补充			excluded	0	
+101	邹平故事音乐广播	地区页补充			excluded	0	
+944	青州人民广播电台	地区页补充			excluded	0	
+1456	滕州新闻综合广播	地区页补充			excluded	0	
+1458	蓬莱人民广播电台	地区页补充			excluded	0	
+1460	安丘新闻广播	地区页补充			excluded	0	
+1462	荣成私家车广播	地区页补充			excluded	0	
+1464	无棣人民广播电台	地区页补充			excluded	0	
+1471	高密凤凰交通音乐广播	地区页补充			excluded	0	
+1474	龙口人民广播电台	地区页补充			excluded	0	
+1475	广饶新闻综合广播	地区页补充			excluded	0	
+1478	沾化蓝莓radio	地区页补充			excluded	0	
+1479	庆云人民广播电台	地区页补充			excluded	0	
+1481	蒙阴人民广播电台	地区页补充			excluded	0	
+250	临淄新闻综合广播	地区页补充			excluded	0	
+1409	郑州民歌悠扬广播	地区页补充			excluded	0	
+1410	郑州汽车音乐广播	地区页补充	zzyygb.cn	郑州音乐广播	synonym	2	河南
+1055	长沙亲子智慧广播	地区页补充			excluded	0	
+1087	长沙音乐悦电台	地区页补充			excluded	0	
+1086	邵阳经济广播	地区页补充	syjjgb.cn	邵阳经济广播	exact	4	湖南
+1204	株洲文艺生活广播	地区页补充			excluded	0	
+1716	株洲音乐广播	地区页补充			excluded	0	
+1599	湾区音乐台	地区页补充			excluded	0	
+1605	顺德音乐之声	地区页补充			excluded	0	
+627	百色新闻综合广播	地区页补充	bszhgb-451000.cn	百色综合广播	synonym	3	广西
+644	钦州新闻综合广播	地区页补充	qzzhgb-450700.cn	钦州综合广播	synonym	3	广西
+649	贺州新闻综合广播	地区页补充	hzzhgb-451100.cn	贺州综合广播	synonym	3	广西
+862	成都年代怀旧音乐广播	地区页补充			excluded	0	
+1508	成都怀旧好声音	地区页补充			excluded	0	
+1510	成都年代音乐1022	地区页补充			excluded	0	
+1771	年代音乐994	地区页补充			excluded	0	
+1772	宜宾汽车音乐广播	地区页补充			excluded	0	
+1309	遵义综合广播	地区页补充	zyzhgb-520300.cn	遵义综合广播	exact	4	贵州
+1310	遵义旅游生活广播	地区页补充			excluded	0	
+1311	遵义交通文艺广播	地区页补充			excluded	0	
+1313	安顺交通广播	地区页补充			excluded	0	
+1314	安顺新闻综合广播	地区页补充	aszhgb.cn	安顺综合广播	synonym	3	贵州
+1315	黔南新闻广播	地区页补充	qnzhgb.cn	黔南综合广播	synonym	2	贵州
+1316	黔南交通广播	地区页补充			excluded	0	
+1317	毕节交通音乐广播	地区页补充	bjjtyygb.cn	毕节交通音乐广播	exact	4	贵州
+1319	六盘水新闻综合广播	地区页补充	lpszhgb.cn	六盘水综合广播	synonym	3	贵州
+1298	玉溪新闻综合广播	地区页补充	yxxwzhgb.cn	玉溪新闻综合广播	exact	4	云南
+1299	玉溪交通旅游广播	地区页补充	yxjtlygb.cn	玉溪交通旅游广播	exact	4	云南
+1300	丽江旅游交通广播	地区页补充	ljlyjtgb.cn	丽江旅游交通广播	exact	4	云南
+1301	怒江综合广播	地区页补充	njzhgb-533300.cn	怒江综合广播	exact	4	云南
+1302	大理州综合广播	地区页补充			excluded	0	
+1303	大理州旅游文化广播	地区页补充			excluded	0	
+1280	铜川音乐交通广播	地区页补充			excluded	0	
+1349	定西交通广播	地区页补充	dxjtgb.cn	定西交通广播	exact	4	甘肃
+1742	靖远新闻综合广播	地区页补充			excluded	0	
+1325	兵团十三师广播	地区页补充			excluded	0	
+1133	兵团之声广播	地区页补充			excluded	0	
+1751	三师图木舒克广播	地区页补充			excluded	0	
+1024	清晨音乐电台	地区页补充			excluded	0	
+1600	GOJOY乐享音乐台	地区页补充			excluded	0	
+1601	听梦想FM音乐台	地区页补充			excluded	0	
+1602	萤火虫网络电台	地区页补充			excluded	0	
+1604	动听音乐台	地区页补充			excluded	0	

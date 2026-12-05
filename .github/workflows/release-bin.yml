@@ -1,0 +1,100 @@
+name: release-bin
+
+# 可运行程序包：main 上 server/** 或 rules/** 变化（或手动）时构建 cnepg-server，产物 cnepg-server-<os>-<arch>.zip 上传 artifact
+# （保留 90 天），archive.yml 在每次日版归档时取最近一次成功运行的 artifact 附到 d<yyyymmdd> 与 latest。
+#   ubuntu-latest  x86_64-unknown-linux-musl   静态链接（musl-tools）
+#   windows-latest x86_64-pc-windows-msvc
+#   macos-latest   aarch64-apple-darwin
+# YAML 注意：${{ }} 只写在块式映射的值里，不放进 {} 流式映射。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - "rules/**"
+      - ".github/workflows/release-bin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-bin
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: cnepg-server ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+            name: linux-x86_64
+            bin: cnepg-server
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            name: windows-x86_64
+            bin: cnepg-server.exe
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            name: macos-aarch64
+            bin: cnepg-server
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+          key: ${{ matrix.target }}
+
+      - name: Install musl tools (linux)
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
+
+      - name: Build release binary
+        working-directory: server
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Package cnepg-server-<os>-<arch>.zip
+        shell: bash   # windows runner 默认 PowerShell，不认 mkdir -p 与 heredoc
+        working-directory: server
+        env:
+          NAME: ${{ matrix.name }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          mkdir -p ../dist
+          python - <<'PY'
+          import os, pathlib, zipfile
+          name, target = os.environ["NAME"], os.environ["TARGET"]
+          exe = "cnepg-server.exe" if "windows" in name else "cnepg-server"
+          src = pathlib.Path("target") / target / "release" / exe
+          with zipfile.ZipFile(f"../dist/cnepg-server-{name}.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+              zf.write(src, exe)
+              zf.getinfo(exe).external_attr = (0o755 & 0xFFFF) << 16
+              zf.writestr("RUN.txt", "cnepg-server —— 可部署的 EPG 服务端（只消费归一化 bundle，不含源与规则）。\n"
+                                    "从同一日的日版 Release（d<yyyymmdd>）下载 server-data-<yyyymmdd>.tar.gz，解压得到 <D>/ 目录（内部布局），然后：\n"
+                                    "  CNEPG_BUNDLE_DIRS=./<D> CNEPG_DATA_DIR=./data ./cnepg-server\n"
+                                    "  curl -s http://127.0.0.1:8080/v1/health      # 200 即已 ingest\n"
+                                    "Windows 下可执行文件为 cnepg-server.exe，多个目录用 ; 分隔；环境变量与接口见仓库 server/README.md。\n")
+          print("packaged", name)
+          PY
+          ls -la ../dist
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cnepg-server-${{ matrix.name }}
+          path: dist/cnepg-server-${{ matrix.name }}.zip
+          retention-days: 90
+          if-no-files-found: error

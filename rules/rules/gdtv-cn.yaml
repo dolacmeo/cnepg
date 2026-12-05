@@ -1,0 +1,42 @@
+# cnepg 规则层。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: gdtv-cn
+adapter: null
+note: "html-regex 取数（上游 XML 当文本用正则取）。epg.gdtv.cn 节目表页由 JS（epg.js）渲染：静态 HTML 只有壳（4 个时间串），Playwright 渲染后 #epgtxt1 / #epgtxt2 下为 <li><div class=\"timespan\">HH:MM</div><div class=\"epgspan\">标题</div>（37 个时间串）；但页面自己的数据层是静态 XML——频道清单 /f/1.xml、单频道单日 /f/<c>/<YYYY-MM-DD>.xml（<content time1 time2> 秒级时间戳 + CDATA 标题），因此直接取 XML 不渲染：更快、带结束时间。各频道可得日期不同（清单 cdate 为最新可得日），超出范围返回 502 → runtime.no_data_statuses 记 empty，不重试不计熔断。官方源，publishable。"
+mapping:
+  method: manual
+  file: rules/upstream-gdtv-cn-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://epg.gdtv.cn/f/{key}/{date}.xml"
+  per: channel-day
+  days: 8
+  start_offset: -1
+  date_format: "%Y-%m-%d"
+parse:
+  type: html-regex
+  row:
+    regex: '<content time1="(\d+)" time2="(\d+)"><!\[CDATA\[(.*?)\]\]></content>'
+    flags: S
+time:
+  mode: absolute
+  zone: "+08:00"
+  unit: s
+  start: 1
+  end: 2
+fields:
+  title:
+    group: 3
+    clean: strip-ws collapse-ws
+  desc: null
+  category: null
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  cache_ttl: 21600
+  throttleMs: 600
+  retries: 1
+  breaker: 20
+  no_data_statuses: "502"

@@ -1,0 +1,372 @@
+# cnepg 上游频道映射：kuke31-xmltv（社区 XMLTV kuke31/xmlgz all.xml.gz 的 <channel id>，数字串）。
+# 上游 display-name 为简体频道名（如 CCTV1、湖南卫视、RTHK31）；锚点 dist/cnrtinfos.json 的港澳台频道名为繁体，匹配前先做繁→简归一。
+# 规则见 rules/rules/kuke31-xmltv.yaml。evidence：name-exact=归一后与锚点 name/aliases 精确相同；name-contain=互为包含（已人工复核）；manual=人工指定。
+# 同一规范频道对应多行时规则 first_wins 取首行。本源许可未声明，只进收集面、只做补位，且仅限对拍一致率 ≥80% 的频道日（见规则 merge.crosscheck）。
+# name 为锚点频道名（港澳台为繁体），name_hans 为简体；local_id 为 cnrtinfos channel_id。
+# 未映射（上游有但锚点无对应规范频道，不造映射）：CNC 中/英文、三沙卫视、农林卫视、安多卫视、香港卫视、凤凰中文/资讯、TVBS、东森、纬来、天映系、iHOT/4K/HBO 等专题频道；
+# 已剔除的误匹配：黄金翡翠台≠翡翠台、华数古装剧场≠古装剧场、超级电视剧/4K电视剧≠CCTV-8、藏语卫视≠藏语广播、福建综合≠福建新闻综合广播、大湾区卫视（海外版）≠广东大湾区卫视。
+# feed_id	upstream_id	name	name_hans	local_number	local_id	local_name	media_type	evidence	note
+kuke31-xmltv	395	动作电影	动作电影	0000000917	chcaction.cn	动作电影	tv	name-exact	自动匹配（display-name「动作电影」繁→简归一后比对锚点 name/aliases）；上游档数=173；省=中央；与 CHC 旧名行重复，本行（规范名）优先
+kuke31-xmltv	450	家庭影院	家庭影院	0000000915	chchometheater.cn	家庭影院	tv	name-exact	自动匹配（display-name「家庭影院」繁→简归一后比对锚点 name/aliases）；上游档数=113；省=中央；与 CHC 旧名行重复，本行（规范名）优先
+kuke31-xmltv	1	CCTV-1 综合	CCTV-1 综合	0000000001	cctv1.cn	CCTV-1 综合	tv	name-exact	自动匹配（display-name「CCTV1」繁→简归一后比对锚点 name/aliases）；上游档数=277；省=中央
+kuke31-xmltv	2	CCTV-2 财经	CCTV-2 财经	0000000002	cctv2.cn	CCTV-2 财经	tv	name-exact	自动匹配（display-name「CCTV2」繁→简归一后比对锚点 name/aliases）；上游档数=289；省=中央
+kuke31-xmltv	3	CCTV-3 综艺	CCTV-3 综艺	0000000003	cctv3.cn	CCTV-3 综艺	tv	name-exact	自动匹配（display-name「CCTV3」繁→简归一后比对锚点 name/aliases）；上游档数=171；省=中央
+kuke31-xmltv	4	CCTV-4 中文国际（亚洲）	CCTV-4 中文国际（亚洲）	0000000004	cctv4.cn	CCTV-4 中文国际（亚洲）	tv	name-exact	自动匹配（display-name「CCTV4」繁→简归一后比对锚点 name/aliases）；上游档数=275；省=中央
+kuke31-xmltv	5	CCTV-5 体育	CCTV-5 体育	0000000005	cctv5.cn	CCTV-5 体育	tv	name-exact	自动匹配（display-name「CCTV5」繁→简归一后比对锚点 name/aliases）；上游档数=170；省=中央
+kuke31-xmltv	6	CCTV-5+ 体育赛事	CCTV-5+ 体育赛事	0000000018	cctv5plus.cn	CCTV-5+ 体育赛事	tv	manual	自动匹配（display-name「CCTV5+」繁→简归一后比对锚点 name/aliases）；上游档数=123；省=中央；人工指定
+kuke31-xmltv	7	CCTV-6 电影	CCTV-6 电影	0000000006	cctv6.cn	CCTV-6 电影	tv	name-exact	自动匹配（display-name「CCTV6」繁→简归一后比对锚点 name/aliases）；上游档数=214；省=中央
+kuke31-xmltv	8	CCTV-7 国防军事	CCTV-7 国防军事	0000000007	cctv7.cn	CCTV-7 国防军事	tv	name-exact	自动匹配（display-name「CCTV7」繁→简归一后比对锚点 name/aliases）；上游档数=262；省=中央
+kuke31-xmltv	9	CCTV-8 电视剧	CCTV-8 电视剧	0000000008	cctv8.cn	CCTV-8 电视剧	tv	name-exact	自动匹配（display-name「CCTV8」繁→简归一后比对锚点 name/aliases）；上游档数=258；省=中央
+kuke31-xmltv	10	CCTV-9 纪录	CCTV-9 纪录	0000000009	cctv9.cn	CCTV-9 纪录	tv	name-exact	自动匹配（display-name「CCTV9」繁→简归一后比对锚点 name/aliases）；上游档数=228；省=中央
+kuke31-xmltv	11	CCTV-10 科教	CCTV-10 科教	0000000010	cctv10.cn	CCTV-10 科教	tv	name-exact	自动匹配（display-name「CCTV10」繁→简归一后比对锚点 name/aliases）；上游档数=248；省=中央
+kuke31-xmltv	12	CCTV-11 戏曲	CCTV-11 戏曲	0000000011	cctvopera.cn	CCTV-11 戏曲	tv	name-exact	自动匹配（display-name「CCTV11」繁→简归一后比对锚点 name/aliases）；上游档数=184；省=中央
+kuke31-xmltv	13	CCTV-12 社会与法	CCTV-12 社会与法	0000000012	cctv12.cn	CCTV-12 社会与法	tv	name-exact	自动匹配（display-name「CCTV12」繁→简归一后比对锚点 name/aliases）；上游档数=240；省=中央
+kuke31-xmltv	14	CCTV-13 新闻	CCTV-13 新闻	0000000013	cctv13.cn	CCTV-13 新闻	tv	name-exact	自动匹配（display-name「CCTV13」繁→简归一后比对锚点 name/aliases）；上游档数=254；省=中央
+kuke31-xmltv	15	CCTV-14 少儿	CCTV-14 少儿	0000000014	cctv14.cn	CCTV-14 少儿	tv	name-exact	自动匹配（display-name「CCTV14」繁→简归一后比对锚点 name/aliases）；上游档数=138；省=中央
+kuke31-xmltv	16	CCTV-15 音乐	CCTV-15 音乐	0000000015	cctv15.cn	CCTV-15 音乐	tv	name-exact	自动匹配（display-name「CCTV15」繁→简归一后比对锚点 name/aliases）；上游档数=147；省=中央
+kuke31-xmltv	17	CCTV-16 奥林匹克	CCTV-16 奥林匹克	0000000016	cctv16.cn	CCTV-16 奥林匹克	tv	name-exact	自动匹配（display-name「CCTV16」繁→简归一后比对锚点 name/aliases）；上游档数=173；省=中央
+kuke31-xmltv	18	CCTV-17 农业农村	CCTV-17 农业农村	0000000017	cctv17.cn	CCTV-17 农业农村	tv	name-exact	自动匹配（display-name「CCTV17」繁→简归一后比对锚点 name/aliases）；上游档数=278；省=中央
+kuke31-xmltv	19	CCTV-4K 超高清	CCTV-4K 超高清	0000000019	cctv4k.cn	CCTV-4K 超高清	tv	name-exact	自动匹配（display-name「CCTV4K」繁→简归一后比对锚点 name/aliases）；上游档数=299；省=中央
+kuke31-xmltv	20	CCTV-8K 超高清	CCTV-8K 超高清	0000000034	cctv8k.cn	CCTV-8K 超高清	tv	name-exact	自动匹配（display-name「CCTV8K」繁→简归一后比对锚点 name/aliases）；上游档数=1234；省=中央
+kuke31-xmltv	21	CCTV-4 中文国际（欧洲）	CCTV-4 中文国际（欧洲）	0000000023	cctv4europe.cn	CCTV-4 中文国际（欧洲）	tv	name-exact	自动匹配（display-name「CCTV4欧洲」繁→简归一后比对锚点 name/aliases）；上游档数=285；省=中央
+kuke31-xmltv	22	CCTV-4 中文国际（美洲）	CCTV-4 中文国际（美洲）	0000000024	cctv4america.cn	CCTV-4 中文国际（美洲）	tv	name-exact	自动匹配（display-name「CCTV4美洲」繁→简归一后比对锚点 name/aliases）；上游档数=292；省=中央
+kuke31-xmltv	24	CCTV-娱乐	CCTV-娱乐	0000000020	cctventertainment.cn	CCTV-娱乐	tv	name-exact	自动匹配（display-name「CCTV娱乐」繁→简归一后比对锚点 name/aliases）；上游档数=220；省=中央
+kuke31-xmltv	25	CGTN 英语新闻	CGTN 英语新闻	0000000025	cgtn.cn	CGTN 英语新闻	tv	name-exact	自动匹配（display-name「CGTN」繁→简归一后比对锚点 name/aliases）；上游档数=309；省=中央
+kuke31-xmltv	26	CGTN 俄语	CGTN 俄语	0000000029	cgtnrussian.cn	CGTN 俄语	tv	name-exact	自动匹配（display-name「CGTN俄语」繁→简归一后比对锚点 name/aliases）；上游档数=326；省=中央
+kuke31-xmltv	27	CGTN 法语	CGTN 法语	0000000028	cgtnfrench.cn	CGTN 法语	tv	name-exact	自动匹配（display-name「CGTN法语」繁→简归一后比对锚点 name/aliases）；上游档数=285；省=中央
+kuke31-xmltv	28	CGTN 纪录	CGTN 纪录	0000000026	cgtndocumentary.cn	CGTN 纪录	tv	name-exact	自动匹配（display-name「CGTN纪录」繁→简归一后比对锚点 name/aliases）；上游档数=240；省=中央
+kuke31-xmltv	29	CGTN 西班牙语	CGTN 西班牙语	0000000027	cgtnspanish.cn	CGTN 西班牙语	tv	manual	自动匹配（display-name「CGTN西语」繁→简归一后比对锚点 name/aliases）；上游档数=326；省=中央；人工指定
+kuke31-xmltv	30	CGTN 阿拉伯语	CGTN 阿拉伯语	0000000030	cgtnarabic.cn	CGTN 阿拉伯语	tv	manual	自动匹配（display-name「CGTN阿语」繁→简归一后比对锚点 name/aliases）；上游档数=303；省=中央；人工指定
+kuke31-xmltv	33	CETV-1 综合教育	CETV-1 综合教育	0000000031	cetv1.cn	CETV-1 综合教育	tv	name-exact	自动匹配（display-name「CETV1」繁→简归一后比对锚点 name/aliases）；上游档数=560；省=中央
+kuke31-xmltv	34	CETV-2 空中课堂	CETV-2 空中课堂	0000000032	cetv2.cn	CETV-2 空中课堂	tv	name-exact	自动匹配（display-name「CETV2」繁→简归一后比对锚点 name/aliases）；上游档数=354；省=中央
+kuke31-xmltv	35	CETV-3 北京地面	CETV-3 北京地面	0000000033	cetv3.cn	CETV-3 北京地面	tv	name-exact	自动匹配（display-name「CETV3」繁→简归一后比对锚点 name/aliases）；上游档数=240；省=中央
+kuke31-xmltv	36	CETV-4 职业教育	CETV-4 职业教育	0000000035	cetv4.cn	CETV-4 职业教育	tv	name-exact	自动匹配（display-name「CETV4」繁→简归一后比对锚点 name/aliases）；上游档数=460；省=中央
+kuke31-xmltv	37	早期教育	早期教育	0000000923	cetvearlyeducation.cn	早期教育	tv	name-exact	自动匹配（display-name「早期教育」繁→简归一后比对锚点 name/aliases）；上游档数=397；省=中央
+kuke31-xmltv	38	老故事	老故事	0000000921	lgs.cn	老故事	tv	name-exact	自动匹配（display-name「老故事」繁→简归一后比对锚点 name/aliases）；上游档数=320；省=中央
+kuke31-xmltv	39	湖南卫视	湖南卫视	4300000001	hunantv.cn	湖南卫视	tv	name-exact	自动匹配（display-name「湖南卫视」繁→简归一后比对锚点 name/aliases）；上游档数=252；省=湖南
+kuke31-xmltv	40	浙江卫视	浙江卫视	3300000001	zhejiangsatellitetv.cn	浙江卫视	tv	name-exact	自动匹配（display-name「浙江卫视」繁→简归一后比对锚点 name/aliases）；上游档数=282；省=浙江
+kuke31-xmltv	41	江苏卫视	江苏卫视	3200000001	jiangsusatellitetv.cn	江苏卫视	tv	name-exact	自动匹配（display-name「江苏卫视」繁→简归一后比对锚点 name/aliases）；上游档数=245；省=江苏
+kuke31-xmltv	42	东方卫视	东方卫视	3100000002	dragontv.cn	东方卫视	tv	name-exact	自动匹配（display-name「东方卫视」繁→简归一后比对锚点 name/aliases）；上游档数=266；省=上海
+kuke31-xmltv	43	北京卫视	北京卫视	1100000001	beijingsatellitetv.cn	北京卫视	tv	name-exact	自动匹配（display-name「北京卫视」繁→简归一后比对锚点 name/aliases）；上游档数=260；省=北京
+kuke31-xmltv	44	深圳卫视	深圳卫视	4403000005	szws.cn	深圳卫视	tv	name-exact	自动匹配（display-name「深圳卫视」繁→简归一后比对锚点 name/aliases）；上游档数=340；省=广东
+kuke31-xmltv	45	广东卫视	广东卫视	4400000001	guangdongsatellitetv.cn	广东卫视	tv	name-exact	自动匹配（display-name「广东卫视」繁→简归一后比对锚点 name/aliases）；上游档数=277；省=广东
+kuke31-xmltv	46	四川卫视	四川卫视	5100000001	sichuansatellitetv.cn	四川卫视	tv	name-exact	自动匹配（display-name「四川卫视」繁→简归一后比对锚点 name/aliases）；上游档数=253；省=四川
+kuke31-xmltv	47	山东卫视	山东卫视	3700000001	shandongsatellitetv.cn	山东卫视	tv	name-exact	自动匹配（display-name「山东卫视」繁→简归一后比对锚点 name/aliases）；上游档数=253；省=山东
+kuke31-xmltv	48	安徽卫视	安徽卫视	3400000001	anhuitv.cn	安徽卫视	tv	name-exact	自动匹配（display-name「安徽卫视」繁→简归一后比对锚点 name/aliases）；上游档数=250；省=安徽
+kuke31-xmltv	49	天津卫视	天津卫视	1200000001	tianjintv.cn	天津卫视	tv	name-exact	自动匹配（display-name「天津卫视」繁→简归一后比对锚点 name/aliases）；上游档数=230；省=天津
+kuke31-xmltv	50	湖北卫视	湖北卫视	4200000001	hubeisatellitetv.cn	湖北卫视	tv	name-exact	自动匹配（display-name「湖北卫视」繁→简归一后比对锚点 name/aliases）；上游档数=240；省=湖北
+kuke31-xmltv	51	辽宁卫视	辽宁卫视	2100000001	liaoningtv.cn	辽宁卫视	tv	name-exact	自动匹配（display-name「辽宁卫视」繁→简归一后比对锚点 name/aliases）；上游档数=376；省=辽宁
+kuke31-xmltv	52	重庆卫视	重庆卫视	5000000001	chongqingsatellitetv.cn	重庆卫视	tv	name-exact	自动匹配（display-name「重庆卫视」繁→简归一后比对锚点 name/aliases）；上游档数=272；省=重庆
+kuke31-xmltv	53	黑龙江卫视	黑龙江卫视	2300000001	hljws.cn	黑龙江卫视	tv	name-exact	自动匹配（display-name「黑龙江卫视」繁→简归一后比对锚点 name/aliases）；上游档数=343；省=黑龙江
+kuke31-xmltv	54	福建东南频道	福建东南频道	3500000002	fjdnpd.cn	福建东南频道	tv	name-exact	自动匹配（display-name「东南卫视」繁→简归一后比对锚点 name/aliases）；上游档数=344；省=福建
+kuke31-xmltv	55	云南卫视	云南卫视	5300000001	yunnansatellitetv.cn	云南卫视	tv	name-exact	自动匹配（display-name「云南卫视」繁→简归一后比对锚点 name/aliases）；上游档数=207；省=云南
+kuke31-xmltv	56	内蒙古卫视	内蒙古卫视	1500000001	nmgws.cn	内蒙古卫视	tv	name-exact	自动匹配（display-name「内蒙古卫视」繁→简归一后比对锚点 name/aliases）；上游档数=301；省=内蒙古
+kuke31-xmltv	57	厦门卫视	厦门卫视	3502000003	xmws.cn	厦门卫视	tv	name-exact	自动匹配（display-name「厦门卫视」繁→简归一后比对锚点 name/aliases）；上游档数=228；省=福建
+kuke31-xmltv	58	吉林卫视	吉林卫视	2200000001	jilinsatellitetv.cn	吉林卫视	tv	name-exact	自动匹配（display-name「吉林卫视」繁→简归一后比对锚点 name/aliases）；上游档数=278；省=吉林
+kuke31-xmltv	59	宁夏卫视	宁夏卫视	6400000001	ningxiasatellitechannel.cn	宁夏卫视	tv	name-exact	自动匹配（display-name「宁夏卫视」繁→简归一后比对锚点 name/aliases）；上游档数=292；省=宁夏
+kuke31-xmltv	60	山西卫视	山西卫视	1400000001	shanxitv.cn	山西卫视	tv	name-exact	自动匹配（display-name「山西卫视」繁→简归一后比对锚点 name/aliases）；上游档数=206；省=山西
+kuke31-xmltv	61	广西卫视	广西卫视	4500000001	guangxitv.cn	广西卫视	tv	name-exact	自动匹配（display-name「广西卫视」繁→简归一后比对锚点 name/aliases）；上游档数=238；省=广西
+kuke31-xmltv	62	新疆卫视	新疆卫视	6500000001	xjws.cn	新疆卫视	tv	name-exact	自动匹配（display-name「新疆卫视」繁→简归一后比对锚点 name/aliases）；上游档数=253；省=新疆
+kuke31-xmltv	63	江西卫视	江西卫视	3600000001	jxws.cn	江西卫视	tv	name-exact	自动匹配（display-name「江西卫视」繁→简归一后比对锚点 name/aliases）；上游档数=265；省=江西
+kuke31-xmltv	64	河北卫视	河北卫视	1300000001	hbws.cn	河北卫视	tv	name-exact	自动匹配（display-name「河北卫视」繁→简归一后比对锚点 name/aliases）；上游档数=314；省=河北
+kuke31-xmltv	65	河南卫视	河南卫视	4100000001	henantvsatellite.cn	河南卫视	tv	name-exact	自动匹配（display-name「河南卫视」繁→简归一后比对锚点 name/aliases）；上游档数=336；省=河南
+kuke31-xmltv	66	海南卫视	海南卫视	4600000001	hainansatellitetv.cn	海南卫视	tv	name-exact	自动匹配（display-name「海南卫视」繁→简归一后比对锚点 name/aliases）；上游档数=370；省=海南
+kuke31-xmltv	67	甘肃卫视	甘肃卫视	6200000001	gansusatellitetv.cn	甘肃卫视	tv	name-exact	自动匹配（display-name「甘肃卫视」繁→简归一后比对锚点 name/aliases）；上游档数=391；省=甘肃
+kuke31-xmltv	68	西藏卫视	西藏卫视	5400000001	xzws.cn	西藏卫视	tv	name-exact	自动匹配（display-name「西藏卫视」繁→简归一后比对锚点 name/aliases）；上游档数=343；省=西藏
+kuke31-xmltv	69	贵州卫视	贵州卫视	5200000001	guizhoutv.cn	贵州卫视	tv	name-exact	自动匹配（display-name「贵州卫视」繁→简归一后比对锚点 name/aliases）；上游档数=305；省=贵州
+kuke31-xmltv	70	陕西卫视	陕西卫视	6100000001	shaanxisatelitaltv.cn	陕西卫视	tv	name-exact	自动匹配（display-name「陕西卫视」繁→简归一后比对锚点 name/aliases）；上游档数=221；省=陕西
+kuke31-xmltv	71	青海卫视	青海卫视	6300000001	qinghaitv.cn	青海卫视	tv	name-exact	自动匹配（display-name「青海卫视」繁→简归一后比对锚点 name/aliases）；上游档数=300；省=青海
+kuke31-xmltv	72	兵团卫视	兵团卫视	6590000001	bingtuansatellitetv.cn	兵团卫视	tv	name-exact	自动匹配（display-name「兵团卫视」繁→简归一后比对锚点 name/aliases）；上游档数=250；省=新疆
+kuke31-xmltv	75	广东大湾区卫视	广东大湾区卫视	4400000008	gbasatellitetv.cn	广东大湾区卫视	tv	name-exact	自动匹配（display-name「大湾区卫视」繁→简归一后比对锚点 name/aliases）；上游档数=393；省=广东
+kuke31-xmltv	76	吉林延边卫视	吉林延边卫视	2200000008	jlybws.cn	吉林延边卫视	tv	name-exact	自动匹配（display-name「延边卫视」繁→简归一后比对锚点 name/aliases）；上游档数=225；省=吉林
+kuke31-xmltv	77	四川康巴藏语卫视	四川康巴藏语卫视	5100000009	kangbatv.cn	四川康巴藏语卫视	tv	name-exact	自动匹配（display-name「康巴卫视」繁→简归一后比对锚点 name/aliases）；上游档数=301；省=四川
+kuke31-xmltv	80	四川乡村频道	四川乡村频道	5100000007	sichuanruralchannel.cn	四川乡村频道	tv	name-exact	自动匹配（display-name「四川乡村」繁→简归一后比对锚点 name/aliases）；上游档数=289；省=四川
+kuke31-xmltv	81	四川妇女儿童频道	四川妇女儿童频道	5100000005	scfnetpd.cn	四川妇女儿童频道	tv	name-exact	自动匹配（display-name「四川妇女儿童」繁→简归一后比对锚点 name/aliases）；上游档数=188；省=四川
+kuke31-xmltv	82	四川影视文艺频道	四川影视文艺频道	5100000004	sichuanmoviesentertainment.cn	四川影视文艺频道	tv	name-exact	自动匹配（display-name「四川影视文艺」繁→简归一后比对锚点 name/aliases）；上游档数=199；省=四川
+kuke31-xmltv	84	四川新闻频道	四川新闻频道	5100000003	scxwpd.cn	四川新闻频道	tv	name-exact	自动匹配（display-name「四川新闻」繁→简归一后比对锚点 name/aliases）；上游档数=200；省=四川
+kuke31-xmltv	87	四川峨眉电影频道	四川峨眉电影频道	5100000008	scemdypd.cn	四川峨眉电影频道	tv	name-exact	自动匹配（display-name「峨眉电影」繁→简归一后比对锚点 name/aliases）；上游档数=320；省=四川
+kuke31-xmltv	88	成都公共频道	成都公共频道	5101000004	cdggpd.cn	成都公共频道	tv	name-exact	自动匹配（display-name「成都公共」繁→简归一后比对锚点 name/aliases）；上游档数=231；省=四川
+kuke31-xmltv	89	成都少儿频道	成都少儿频道	5101000005	cdsepd.cn	成都少儿频道	tv	name-exact	自动匹配（display-name「成都少儿」繁→简归一后比对锚点 name/aliases）；上游档数=132；省=四川
+kuke31-xmltv	91	成都新闻综合频道	成都新闻综合频道	5101000001	cdxwzhpd-510100.cn	成都新闻综合频道	tv	name-exact	自动匹配（display-name「成都新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=207；省=四川
+kuke31-xmltv	92	成都经济资讯服务频道	成都经济资讯服务频道	5101000002	cdjjzxfwpd.cn	成都经济资讯服务频道	tv	name-contain	自动匹配（display-name「成都经济资讯」繁→简归一后比对锚点 name/aliases）；上游档数=363；省=四川
+kuke31-xmltv	93	成都都市生活频道	成都都市生活频道	5101000003	cddsshpd.cn	成都都市生活频道	tv	name-exact	自动匹配（display-name「成都都市生活」繁→简归一后比对锚点 name/aliases）；上游档数=200；省=四川
+kuke31-xmltv	94	重温经典	重温经典	0000000920	cwjd.cn	重温经典	tv	name-exact	自动匹配（display-name「重温经典」繁→简归一后比对锚点 name/aliases）；上游档数=203；省=中央
+kuke31-xmltv	97	重庆少儿频道	重庆少儿频道	5000000009	cqsepd.cn	重庆少儿频道	tv	name-exact	自动匹配（display-name「重庆少儿」繁→简归一后比对锚点 name/aliases）；上游档数=129；省=重庆
+kuke31-xmltv	98	重庆影视剧频道	重庆影视剧频道	5000000003	cqysjpd.cn	重庆影视剧频道	tv	name-exact	自动匹配（display-name「重庆影视剧」繁→简归一后比对锚点 name/aliases）；上游档数=245；省=重庆
+kuke31-xmltv	99	重庆文体娱乐频道	重庆文体娱乐频道	5000000006	cqwtylpd.cn	重庆文体娱乐频道	tv	name-exact	自动匹配（display-name「重庆文体娱乐」繁→简归一后比对锚点 name/aliases）；上游档数=205；省=重庆
+kuke31-xmltv	100	重庆新农村频道	重庆新农村频道	5000000008	cqxncpd.cn	重庆新农村频道	tv	name-exact	自动匹配（display-name「重庆新农村」繁→简归一后比对锚点 name/aliases）；上游档数=356；省=重庆
+kuke31-xmltv	101	重庆新闻频道	重庆新闻频道	5000000002	cqxwpd.cn	重庆新闻频道	tv	name-exact	自动匹配（display-name「重庆新闻」繁→简归一后比对锚点 name/aliases）；上游档数=330；省=重庆
+kuke31-xmltv	102	重庆社会与法频道	重庆社会与法频道	5000000005	cqshyfpd.cn	重庆社会与法频道	tv	name-exact	自动匹配（display-name「重庆社会与法」繁→简归一后比对锚点 name/aliases）；上游档数=251；省=重庆
+kuke31-xmltv	103	重庆红叶频道	重庆红叶频道	5000000004	cqhypd.cn	重庆红叶频道	tv	name-exact	自动匹配（display-name「重庆红叶」繁→简归一后比对锚点 name/aliases）；上游档数=303；省=重庆
+kuke31-xmltv	104	重庆红岩文化频道	重庆红岩文化频道	5000000007	cqhywhpd.cn	重庆红岩文化频道	tv	name-exact	自动匹配（display-name「重庆红岩文化」繁→简归一后比对锚点 name/aliases）；上游档数=286；省=重庆
+kuke31-xmltv	106	北京体育休闲频道	北京体育休闲频道	1100000003	bjtyxxpd.cn	北京体育休闲频道	tv	name-exact	自动匹配（display-name「北京体育休闲」繁→简归一后比对锚点 name/aliases）；上游档数=183；省=北京
+kuke31-xmltv	108	北京影视频道	北京影视频道	1100000004	brtvfilmtelevisionchannel.cn	北京影视频道	tv	name-exact	自动匹配（display-name「北京影视」繁→简归一后比对锚点 name/aliases）；上游档数=282；省=北京
+kuke31-xmltv	109	北京文艺频道	北京文艺频道	1100000002	brtvartschannel.cn	北京文艺频道	tv	name-exact	自动匹配（display-name「北京文艺」繁→简归一后比对锚点 name/aliases）；上游档数=300；省=北京
+kuke31-xmltv	110	北京新闻频道	北京新闻频道	1100000007	brtvnewschannel.cn	北京新闻频道	tv	name-exact	自动匹配（display-name「北京新闻」繁→简归一后比对锚点 name/aliases）；上游档数=240；省=北京
+kuke31-xmltv	115	北京生活频道	北京生活频道	1100000006	brtvlifechannel.cn	北京生活频道	tv	name-exact	自动匹配（display-name「北京生活」繁→简归一后比对锚点 name/aliases）；上游档数=396；省=北京
+kuke31-xmltv	116	北京纪实科教频道	北京纪实科教频道	1100000010	bjjskjpd.cn	北京纪实科教频道	tv	name-exact	自动匹配（display-name「北京纪实科教」繁→简归一后比对锚点 name/aliases）；上游档数=278；省=北京
+kuke31-xmltv	118	北京卡酷少儿频道	北京卡酷少儿频道	1100000008	brtvkakuchildrenschannel.cn	北京卡酷少儿频道	tv	name-exact	自动匹配（display-name「卡酷少儿」繁→简归一后比对锚点 name/aliases）；上游档数=492；省=北京
+kuke31-xmltv	119	广东嘉佳卡通频道	广东嘉佳卡通频道	4400000005	gdjjktpd.cn	广东嘉佳卡通频道	tv	name-exact	自动匹配（display-name「嘉佳卡通」繁→简归一后比对锚点 name/aliases）；上游档数=867；省=广东
+kuke31-xmltv	121	广东4K超高清频道	广东4K超高清频道	4400000009	gdcgqpd.cn	广东4K超高清频道	tv	name-exact	自动匹配（display-name「广东4K超高清」繁→简归一后比对锚点 name/aliases）；上游档数=124；省=广东
+kuke31-xmltv	122	广东体育频道	广东体育频道	4400000004	guangdongsports.cn	广东体育频道	tv	name-exact	自动匹配（display-name「广东体育」繁→简归一后比对锚点 name/aliases）；上游档数=212；省=广东
+kuke31-xmltv	123	广东少儿频道	广东少儿频道	4400000011	gdsepd.cn	广东少儿频道	tv	name-exact	自动匹配（display-name「广东少儿」繁→简归一后比对锚点 name/aliases）；上游档数=55；省=广东
+kuke31-xmltv	124	广东影视频道	广东影视频道	4400000010	guangdongdramamoviechannel.cn	广东影视频道	tv	name-exact	自动匹配（display-name「广东影视」繁→简归一后比对锚点 name/aliases）；上游档数=204；省=广东
+kuke31-xmltv	125	广东新闻频道	广东新闻频道	4400000006	guangdongnewschannel.cn	广东新闻频道	tv	name-exact	自动匹配（display-name「广东新闻」繁→简归一后比对锚点 name/aliases）；上游档数=324；省=广东
+kuke31-xmltv	126	广东民生频道	广东民生频道	4400000003	gdmspd.cn	广东民生频道	tv	name-exact	自动匹配（display-name「广东民生」繁→简归一后比对锚点 name/aliases）；上游档数=111；省=广东
+kuke31-xmltv	127	广东珠江频道	广东珠江频道	4400000002	guangdongpearlriverchannel.cn	广东珠江频道	tv	name-exact	自动匹配（display-name「广东珠江」繁→简归一后比对锚点 name/aliases）；上游档数=112；省=广东
+kuke31-xmltv	129	广东经济科教频道	广东经济科教频道	4400000007	guangdongeconomyscienceandeducationchannel.cn	广东经济科教频道	tv	name-exact	自动匹配（display-name「广东经济科教」繁→简归一后比对锚点 name/aliases）；上游档数=308；省=广东
+kuke31-xmltv	131	广州新闻频道	广州新闻频道	4401000002	gzxwpd.cn	广州新闻频道	tv	name-exact	自动匹配（display-name「广州新闻」繁→简归一后比对锚点 name/aliases）；上游档数=320；省=广东
+kuke31-xmltv	132	广州综合频道	广州综合频道	4401000001	gzzhpd.cn	广州综合频道	tv	name-exact	自动匹配（display-name「广州综合」繁→简归一后比对锚点 name/aliases）；上游档数=213；省=广东
+kuke31-xmltv	133	汕头新闻综合频道	汕头新闻综合频道	4405000001	stxwzhpd.cn	汕头新闻综合频道	tv	name-exact	自动匹配（display-name「汕头新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=461；省=广东
+kuke31-xmltv	134	汕头经济生活频道	汕头经济生活频道	4405000002	stjjshpd.cn	汕头经济生活频道	tv	name-exact	自动匹配（display-name「汕头经济生活」繁→简归一后比对锚点 name/aliases）；上游档数=445；省=广东
+kuke31-xmltv	136	深圳少儿频道	深圳少儿频道	4403000004	szsepd.cn	深圳少儿频道	tv	name-exact	自动匹配（display-name「深圳少儿」繁→简归一后比对锚点 name/aliases）；上游档数=588；省=广东
+kuke31-xmltv	137	深圳电视剧频道	深圳电视剧频道	4403000002	szdsjpd.cn	深圳电视剧频道	tv	name-exact	自动匹配（display-name「深圳电视剧」繁→简归一后比对锚点 name/aliases）；上游档数=208；省=广东
+kuke31-xmltv	139	深圳都市频道	深圳都市频道	4403000003	szdspd.cn	深圳都市频道	tv	name-exact	自动匹配（display-name「深圳都市」繁→简归一后比对锚点 name/aliases）；上游档数=169；省=广东
+kuke31-xmltv	140	湖南国际频道	湖南国际频道	4300000010	hunantvinternational.cn	湖南国际频道	tv	name-exact	自动匹配（display-name「湖南国际」繁→简归一后比对锚点 name/aliases）；上游档数=148；省=湖南
+kuke31-xmltv	141	湖南娱乐频道	湖南娱乐频道	4300000005	hunanentertainmentchannel.cn	湖南娱乐频道	tv	name-exact	自动匹配（display-name「湖南娱乐」繁→简归一后比对锚点 name/aliases）；上游档数=84；省=湖南
+kuke31-xmltv	143	湖南电影频道	湖南电影频道	4300000008	hndypd.cn	湖南电影频道	tv	name-exact	自动匹配（display-name「湖南电影」繁→简归一后比对锚点 name/aliases）；上游档数=77；省=湖南
+kuke31-xmltv	144	湖南电视剧频道	湖南电视剧频道	4300000006	hunandramachannel.cn	湖南电视剧频道	tv	name-exact	自动匹配（display-name「湖南电视剧」繁→简归一后比对锚点 name/aliases）；上游档数=98；省=湖南
+kuke31-xmltv	145	湖南经视频道	湖南经视频道	4300000002	hnjspd.cn	湖南经视频道	tv	name-exact	自动匹配（display-name「湖南经视」繁→简归一后比对锚点 name/aliases）；上游档数=233；省=湖南
+kuke31-xmltv	147	湖南金鹰卡通频道	湖南金鹰卡通频道	4300000009	hnjyktpd.cn	湖南金鹰卡通频道	tv	name-exact	自动匹配（display-name「金鹰卡通」繁→简归一后比对锚点 name/aliases）；上游档数=1066；省=湖南
+kuke31-xmltv	148	湖南金鹰纪实频道	湖南金鹰纪实频道	4300000004	hnjyjspd.cn	湖南金鹰纪实频道	tv	name-exact	自动匹配（display-name「金鹰纪实」繁→简归一后比对锚点 name/aliases）；上游档数=301；省=湖南
+kuke31-xmltv	149	上海教育	上海教育	3100000009	shanghaieducationtelevisionstation.cn	上海教育	tv	name-exact	自动匹配（display-name「上海教育」繁→简归一后比对锚点 name/aliases）；上游档数=202；省=上海
+kuke31-xmltv	150	上海新闻综合频道	上海新闻综合频道	3100000001	shxwzhpd-310000.cn	上海新闻综合频道	tv	name-exact	自动匹配（display-name「上海新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=229；省=上海
+kuke31-xmltv	151	上海都市频道	上海都市频道	3100000006	stvcity.cn	上海都市频道	tv	name-exact	自动匹配（display-name「上海都市」繁→简归一后比对锚点 name/aliases）；上游档数=260；省=上海
+kuke31-xmltv	152	上海东方影视频道	上海东方影视频道	3100000003	shdfyspd.cn	上海东方影视频道	tv	name-exact	自动匹配（display-name「东方影视」繁→简归一后比对锚点 name/aliases）；上游档数=169；省=上海
+kuke31-xmltv	153	上海五星体育频道	上海五星体育频道	3100000005	shwxtypd.cn	上海五星体育频道	tv	name-exact	自动匹配（display-name「五星体育」繁→简归一后比对锚点 name/aliases）；上游档数=237；省=上海
+kuke31-xmltv	154	上海哈哈炫动频道	上海哈哈炫动频道	3100000007	shhhxdpd.cn	上海哈哈炫动频道	tv	name-exact	自动匹配（display-name「哈哈炫动」繁→简归一后比对锚点 name/aliases）；上游档数=604；省=上海
+kuke31-xmltv	155	上海第一财经频道	上海第一财经频道	3100000004	shdycjpd.cn	上海第一财经频道	tv	name-exact	自动匹配（display-name「第一财经」繁→简归一后比对锚点 name/aliases）；上游档数=229；省=上海
+kuke31-xmltv	156	之江纪录	之江纪录	3300000900	zjjl.cn	之江纪录	tv	name-exact	自动匹配（display-name「之江纪录」繁→简归一后比对锚点 name/aliases）；上游档数=374；省=浙江
+kuke31-xmltv	158	杭州影视频道	杭州影视频道	3301000004	hzyspd.cn	杭州影视频道	tv	name-exact	自动匹配（display-name「杭州影视」繁→简归一后比对锚点 name/aliases）；上游档数=199；省=浙江
+kuke31-xmltv	159	杭州生活频道	杭州生活频道	3301000003	hzshpd.cn	杭州生活频道	tv	name-exact	自动匹配（display-name「杭州生活」繁→简归一后比对锚点 name/aliases）；上游档数=124；省=浙江
+kuke31-xmltv	160	杭州综合频道	杭州综合频道	3301000001	hzzhpd.cn	杭州综合频道	tv	name-exact	自动匹配（display-name「杭州综合」繁→简归一后比对锚点 name/aliases）；上游档数=224；省=浙江
+kuke31-xmltv	161	杭州西湖明珠频道	杭州西湖明珠频道	3301000002	hzxhmzpd.cn	杭州西湖明珠频道	tv	name-contain	自动匹配（display-name「西湖明珠」繁→简归一后比对锚点 name/aliases）；上游档数=357；省=浙江
+kuke31-xmltv	163	浙江国际频道	浙江国际频道	3300000008	zhejianginternationalchannel.cn	浙江国际频道	tv	name-exact	自动匹配（display-name「浙江国际」繁→简归一后比对锚点 name/aliases）；上游档数=489；省=浙江
+kuke31-xmltv	164	浙江少儿频道	浙江少儿频道	3300000007	zhejiangchildrenschannel.cn	浙江少儿频道	tv	name-exact	自动匹配（display-name「浙江少儿」繁→简归一后比对锚点 name/aliases）；上游档数=536；省=浙江
+kuke31-xmltv	165	浙江教科影视频道	浙江教科影视频道	3300000004	zhejiangfilmentertainmentchannel.cn	浙江教科影视频道	tv	name-exact	自动匹配（display-name「浙江教科影视」繁→简归一后比对锚点 name/aliases）；上游档数=251；省=浙江
+kuke31-xmltv	166	浙江新闻频道	浙江新闻频道	3300000006	zjxwpd.cn	浙江新闻频道	tv	name-exact	自动匹配（display-name「浙江新闻」繁→简归一后比对锚点 name/aliases）；上游档数=253；省=浙江
+kuke31-xmltv	167	浙江民生休闲频道	浙江民生休闲频道	3300000005	zjmsxxpd.cn	浙江民生休闲频道	tv	name-exact	自动匹配（display-name「浙江民生休闲」繁→简归一后比对锚点 name/aliases）；上游档数=214；省=浙江
+kuke31-xmltv	168	浙江经济生活频道	浙江经济生活频道	3300000003	zhejiangeconomicchannel.cn	浙江经济生活频道	tv	name-exact	自动匹配（display-name「浙江经济生活」繁→简归一后比对锚点 name/aliases）；上游档数=474；省=浙江
+kuke31-xmltv	169	绍兴公共频道	绍兴公共频道	3306000002	shaoxingpublicchannel.cn	绍兴公共频道	tv	name-exact	自动匹配（display-name「绍兴公共」繁→简归一后比对锚点 name/aliases）；上游档数=135；省=浙江
+kuke31-xmltv	170	绍兴文化影视频道	绍兴文化影视频道	3306000003	shaoxingculturefilmchannel.cn	绍兴文化影视频道	tv	name-exact	自动匹配（display-name「绍兴文化影视」繁→简归一后比对锚点 name/aliases）；上游档数=119；省=浙江
+kuke31-xmltv	171	绍兴新闻综合频道	绍兴新闻综合频道	3306000001	shaoxingnewsintegratedchannel.cn	绍兴新闻综合频道	tv	name-exact	自动匹配（display-name「绍兴新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=143；省=浙江
+kuke31-xmltv	172	浙江钱江都市频道	浙江钱江都市频道	3300000002	zjqjdspd.cn	浙江钱江都市频道	tv	name-exact	自动匹配（display-name「钱江都市」繁→简归一后比对锚点 name/aliases）；上游档数=162；省=浙江
+kuke31-xmltv	173	江苏优漫卡通频道	江苏优漫卡通频道	3200000007	jsymktpd.cn	江苏优漫卡通频道	tv	name-exact	自动匹配（display-name「优漫卡通」繁→简归一后比对锚点 name/aliases）；上游档数=206；省=江苏
+kuke31-xmltv	174	南京十八·生活频道	南京十八·生活频道	3201000002	njsbshpd.cn	南京十八·生活频道	tv	name-exact	自动匹配（display-name「南京十八生活」繁→简归一后比对锚点 name/aliases）；上游档数=281；省=江苏
+kuke31-xmltv	175	南京教育科技频道	南京教育科技频道	3201000004	nanjingeducationscitechchannel.cn	南京教育科技频道	tv	name-exact	自动匹配（display-name「南京教育科技」繁→简归一后比对锚点 name/aliases）；上游档数=364；省=江苏
+kuke31-xmltv	176	南京文旅纪录频道	南京文旅纪录频道	3201000003	njwljlpd.cn	南京文旅纪录频道	tv	name-exact	自动匹配（display-name「南京文旅纪录」繁→简归一后比对锚点 name/aliases）；上游档数=254；省=江苏
+kuke31-xmltv	177	南京新闻综合频道	南京新闻综合频道	3201000001	njxwzhpd.cn	南京新闻综合频道	tv	name-exact	自动匹配（display-name「南京新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=251；省=江苏
+kuke31-xmltv	178	无锡新闻综合频道	无锡新闻综合频道	3202000001	wxxwzhpd.cn	无锡新闻综合频道	tv	name-exact	自动匹配（display-name「无锡新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=143；省=江苏
+kuke31-xmltv	182	无锡都市资讯频道	无锡都市资讯频道	3202000003	wxdszxpd.cn	无锡都市资讯频道	tv	name-exact	自动匹配（display-name「无锡都市资讯」繁→简归一后比对锚点 name/aliases）；上游档数=101；省=江苏
+kuke31-xmltv	183	江苏体育休闲频道	江苏体育休闲频道	3200000005	jiangsusportsleisurechannel.cn	江苏体育休闲频道	tv	name-exact	自动匹配（display-name「江苏体育休闲」繁→简归一后比对锚点 name/aliases）；上游档数=331；省=江苏
+kuke31-xmltv	184	江苏国际频道	江苏国际频道	3200000008	jiangsuinternationalchannel.cn	江苏国际频道	tv	name-exact	自动匹配（display-name「江苏国际」繁→简归一后比对锚点 name/aliases）；上游档数=184；省=江苏
+kuke31-xmltv	185	江苏城市频道	江苏城市频道	3200000002	jiangsucitychannel.cn	江苏城市频道	tv	name-exact	自动匹配（display-name「江苏城市」繁→简归一后比对锚点 name/aliases）；上游档数=179；省=江苏
+kuke31-xmltv	186	江苏影视频道	江苏影视频道	3200000004	jiangsumoviechannel.cn	江苏影视频道	tv	name-exact	自动匹配（display-name「江苏影视」繁→简归一后比对锚点 name/aliases）；上游档数=211；省=江苏
+kuke31-xmltv	187	江苏教育频道	江苏教育频道	3200000009	jsjypd.cn	江苏教育频道	tv	name-exact	自动匹配（display-name「江苏教育」繁→简归一后比对锚点 name/aliases）；上游档数=206；省=江苏
+kuke31-xmltv	188	江苏新闻频道	江苏新闻频道	3200000006	jiangsupublicnewschannel.cn	江苏新闻频道	tv	name-exact	自动匹配（display-name「江苏新闻」繁→简归一后比对锚点 name/aliases）；上游档数=310；省=江苏
+kuke31-xmltv	189	江苏综艺频道	江苏综艺频道	3200000003	jiangsuvarietychannel.cn	江苏综艺频道	tv	name-exact	自动匹配（display-name「江苏综艺」繁→简归一后比对锚点 name/aliases）；上游档数=164；省=江苏
+kuke31-xmltv	190	苏州文化生活频道	苏州文化生活频道	3205000002	szwhshpd.cn	苏州文化生活频道	tv	name-exact	自动匹配（display-name「苏州文化生活」繁→简归一后比对锚点 name/aliases）；上游档数=91；省=江苏
+kuke31-xmltv	191	苏州新闻综合频道	苏州新闻综合频道	3205000001	szxwzhpd.cn	苏州新闻综合频道	tv	name-exact	自动匹配（display-name「苏州新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=139；省=江苏
+kuke31-xmltv	192	苏州生活资讯频道	苏州生活资讯频道	3205000005	szshzxpd.cn	苏州生活资讯频道	tv	name-exact	自动匹配（display-name「苏州生活资讯」繁→简归一后比对锚点 name/aliases）；上游档数=116；省=江苏
+kuke31-xmltv	193	苏州社会经济频道	苏州社会经济频道	3205000003	szshjjpd.cn	苏州社会经济频道	tv	name-exact	自动匹配（display-name「苏州社会经济」繁→简归一后比对锚点 name/aliases）；上游档数=167；省=江苏
+kuke31-xmltv	194	广西国际频道	广西国际频道	4500000005	guangxiinternationalchannel.cn	广西国际频道	tv	name-exact	自动匹配（display-name「广西国际」繁→简归一后比对锚点 name/aliases）；上游档数=140；省=广西
+kuke31-xmltv	195	广西影视频道	广西影视频道	4500000004	guangxifilmandvideochannel.cn	广西影视频道	tv	name-exact	自动匹配（display-name「广西影视」繁→简归一后比对锚点 name/aliases）；上游档数=163；省=广西
+kuke31-xmltv	196	广西新闻频道	广西新闻频道	4500000006	gxxwpd.cn	广西新闻频道	tv	name-exact	自动匹配（display-name「广西新闻」繁→简归一后比对锚点 name/aliases）；上游档数=234；省=广西
+kuke31-xmltv	197	广西综艺旅游频道	广西综艺旅游频道	4500000002	guangxivarietytravelchannel.cn	广西综艺旅游频道	tv	name-exact	自动匹配（display-name「广西综艺旅游」繁→简归一后比对锚点 name/aliases）；上游档数=94；省=广西
+kuke31-xmltv	198	广西都市频道	广西都市频道	4500000003	guangxicitychannel.cn	广西都市频道	tv	name-exact	自动匹配（display-name「广西都市」繁→简归一后比对锚点 name/aliases）；上游档数=121；省=广西
+kuke31-xmltv	199	山东体育休闲频道	山东体育休闲频道	3700000006	sdtyxxpd.cn	山东体育休闲频道	tv	name-exact	自动匹配（display-name「山东体育休闲」繁→简归一后比对锚点 name/aliases）；上游档数=272；省=山东
+kuke31-xmltv	201	山东少儿频道	山东少儿频道	3700000009	sdsepd.cn	山东少儿频道	tv	name-exact	自动匹配（display-name「山东少儿」繁→简归一后比对锚点 name/aliases）；上游档数=183；省=山东
+kuke31-xmltv	202	山东教育	山东教育	3700000010	sdjy.cn	山东教育	tv	name-exact	自动匹配（display-name「山东教育」繁→简归一后比对锚点 name/aliases）；上游档数=202；省=山东
+kuke31-xmltv	203	山东文旅频道	山东文旅频道	3700000003	sdwlpd.cn	山东文旅频道	tv	name-exact	自动匹配（display-name「山东文旅」繁→简归一后比对锚点 name/aliases）；上游档数=254；省=山东
+kuke31-xmltv	204	山东新闻频道	山东新闻频道	3700000008	sdxwpd.cn	山东新闻频道	tv	name-exact	自动匹配（display-name「山东新闻」繁→简归一后比对锚点 name/aliases）；上游档数=470；省=山东
+kuke31-xmltv	206	山东综艺频道	山东综艺频道	3700000004	sdzypd.cn	山东综艺频道	tv	name-exact	自动匹配（display-name「山东综艺」繁→简归一后比对锚点 name/aliases）；上游档数=210；省=山东
+kuke31-xmltv	207	山东齐鲁频道	山东齐鲁频道	3700000002	sdqlpd.cn	山东齐鲁频道	tv	name-exact	自动匹配（display-name「山东齐鲁」繁→简归一后比对锚点 name/aliases）；上游档数=324；省=山东
+kuke31-xmltv	209	青岛教育频道	青岛教育频道	3702000005	qdjypd.cn	青岛教育频道	tv	name-exact	自动匹配（display-name「青岛教育」繁→简归一后比对锚点 name/aliases）；上游档数=232；省=山东
+kuke31-xmltv	210	青岛新闻综合频道	青岛新闻综合频道	3702000001	qtv1.cn	青岛新闻综合频道	tv	name-exact	自动匹配（display-name「青岛新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=307；省=山东
+kuke31-xmltv	214	安徽公共频道	安徽公共频道	3400000007	ahggpd.cn	安徽公共频道	tv	name-exact	自动匹配（display-name「安徽公共」繁→简归一后比对锚点 name/aliases）；上游档数=156；省=安徽
+kuke31-xmltv	215	安徽农业•科教频道	安徽农业•科教频道	3400000005	anhuiscienceandeducationchannel.cn	安徽农业•科教频道	tv	name-exact	自动匹配（display-name「安徽农业科教」繁→简归一后比对锚点 name/aliases）；上游档数=230；省=安徽
+kuke31-xmltv	216	安徽影视频道	安徽影视频道	3400000003	anhuifilmandvideochannel.cn	安徽影视频道	tv	name-exact	自动匹配（display-name「安徽影视」繁→简归一后比对锚点 name/aliases）；上游档数=161；省=安徽
+kuke31-xmltv	217	安徽经济生活频道	安徽经济生活频道	3400000002	ahjjshpd.cn	安徽经济生活频道	tv	name-exact	自动匹配（display-name「安徽经济生活」繁→简归一后比对锚点 name/aliases）；上游档数=164；省=安徽
+kuke31-xmltv	218	安徽综艺•体育频道	安徽综艺•体育频道	3400000004	anhuivarietychannel.cn	安徽综艺•体育频道	tv	name-exact	自动匹配（display-name「安徽综艺体育」繁→简归一后比对锚点 name/aliases）；上游档数=202；省=安徽
+kuke31-xmltv	219	江西公共·农业频道	江西公共·农业频道	3600000004	jiangxipublicagriculturechannel.cn	江西公共·农业频道	tv	name-exact	自动匹配（display-name「江西公共农业」繁→简归一后比对锚点 name/aliases）；上游档数=238；省=江西
+kuke31-xmltv	220	江西少儿频道	江西少儿频道	3600000005	jxsepd.cn	江西少儿频道	tv	name-exact	自动匹配（display-name「江西少儿」繁→简归一后比对锚点 name/aliases）；上游档数=103；省=江西
+kuke31-xmltv	221	江西新闻频道	江西新闻频道	3600000006	jxxwpd.cn	江西新闻频道	tv	name-exact	自动匹配（display-name「江西新闻」繁→简归一后比对锚点 name/aliases）；上游档数=159；省=江西
+kuke31-xmltv	222	江西经济生活频道	江西经济生活频道	3600000003	jxjjshpd.cn	江西经济生活频道	tv	name-exact	自动匹配（display-name「江西经济生活」繁→简归一后比对锚点 name/aliases）；上游档数=54；省=江西
+kuke31-xmltv	223	江西都市频道	江西都市频道	3600000002	jxdspd.cn	江西都市频道	tv	name-exact	自动匹配（display-name「江西都市」繁→简归一后比对锚点 name/aliases）；上游档数=119；省=江西
+kuke31-xmltv	227	西安新闻综合频道	西安新闻综合频道	6101000001	xiannewscomprehensivechannel.cn	西安新闻综合频道	tv	name-exact	自动匹配（display-name「西安新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=217；省=陕西
+kuke31-xmltv	228	西安都市频道	西安都市频道	6101000002	xiancitychannel.cn	西安都市频道	tv	name-exact	自动匹配（display-name「西安都市」繁→简归一后比对锚点 name/aliases）；上游档数=224；省=陕西
+kuke31-xmltv	229	陕西体育休闲频道	陕西体育休闲频道	6100000006	sxtyxxpd.cn	陕西体育休闲频道	tv	name-exact	自动匹配（display-name「陕西体育休闲」繁→简归一后比对锚点 name/aliases）；上游档数=251；省=陕西
+kuke31-xmltv	230	陕西新闻资讯频道	陕西新闻资讯频道	6100000002	lytv1.cn	陕西新闻资讯频道	tv	name-exact	自动匹配（display-name「陕西新闻资讯」繁→简归一后比对锚点 name/aliases）；上游档数=262；省=陕西
+kuke31-xmltv	231	陕西秦腔频道	陕西秦腔频道	6100000005	sxqqpd.cn	陕西秦腔频道	tv	name-exact	自动匹配（display-name「陕西秦腔」繁→简归一后比对锚点 name/aliases）；上游档数=270；省=陕西
+kuke31-xmltv	232	陕西都市青春频道	陕西都市青春频道	6100000003	sxdsqcpd.cn	陕西都市青春频道	tv	name-exact	自动匹配（display-name「陕西都市青春」繁→简归一后比对锚点 name/aliases）；上游档数=222；省=陕西
+kuke31-xmltv	233	陕西银龄频道	陕西银龄频道	6100000004	sxylpd.cn	陕西银龄频道	tv	name-exact	自动匹配（display-name「陕西银龄」繁→简归一后比对锚点 name/aliases）；上游档数=316；省=陕西
+kuke31-xmltv	234	厦门海峡频道	厦门海峡频道	3502000002	xmhxpd.cn	厦门海峡频道	tv	name-exact	自动匹配（display-name「厦门海峡」繁→简归一后比对锚点 name/aliases）；上游档数=133；省=福建
+kuke31-xmltv	235	厦门综合频道	厦门综合频道	3502000001	xmzhpd.cn	厦门综合频道	tv	name-exact	自动匹配（display-name「厦门综合」繁→简归一后比对锚点 name/aliases）；上游档数=160；省=福建
+kuke31-xmltv	236	福建海峡电视台频道	福建海峡电视台频道	3500000006	fjhxdstpd.cn	福建海峡电视台频道	tv	name-exact	自动匹配（display-name「海峡卫视」繁→简归一后比对锚点 name/aliases）；上游档数=331；省=福建
+kuke31-xmltv	237	福建少儿频道	福建少儿频道	3500000005	fujianchildrenschannel.cn	福建少儿频道	tv	name-exact	自动匹配（display-name「福建少儿」繁→简归一后比对锚点 name/aliases）；上游档数=233；省=福建
+kuke31-xmltv	238	福建教育	福建教育	3500000007	fjjy.cn	福建教育	tv	name-exact	自动匹配（display-name「福建教育」繁→简归一后比对锚点 name/aliases）；上游档数=245；省=福建
+kuke31-xmltv	239	福建文旅·体育频道	福建文旅·体育频道	3500000004	fujianculturesportschannel.cn	福建文旅·体育频道	tv	name-exact	自动匹配（display-name「福建文旅体育」繁→简归一后比对锚点 name/aliases）；上游档数=528；省=福建
+kuke31-xmltv	240	福建新闻频道	福建新闻频道	3500000003	fujiannewschannel.cn	福建新闻频道	tv	name-exact	自动匹配（display-name「福建新闻」繁→简归一后比对锚点 name/aliases）；上游档数=346；省=福建
+kuke31-xmltv	243	辽宁体育休闲频道	辽宁体育休闲频道	2100000008	lntyxxpd.cn	辽宁体育休闲频道	tv	name-exact	自动匹配（display-name「辽宁体育休闲」繁→简归一后比对锚点 name/aliases）；上游档数=236；省=辽宁
+kuke31-xmltv	244	辽宁公共频道	辽宁公共频道	2100000003	lnggpd.cn	辽宁公共频道	tv	name-exact	自动匹配（display-name「辽宁公共」繁→简归一后比对锚点 name/aliases）；上游档数=300；省=辽宁
+kuke31-xmltv	245	辽宁北方频道	辽宁北方频道	2100000009	lnbfpd.cn	辽宁北方频道	tv	name-exact	自动匹配（display-name「辽宁北方」繁→简归一后比对锚点 name/aliases）；上游档数=175；省=辽宁
+kuke31-xmltv	246	辽宁影视剧频道	辽宁影视剧频道	2100000007	lnysjpd.cn	辽宁影视剧频道	tv	name-exact	自动匹配（display-name「辽宁影视剧」繁→简归一后比对锚点 name/aliases）；上游档数=552；省=辽宁
+kuke31-xmltv	247	辽宁教育·青少频道	辽宁教育·青少频道	2100000004	lnjyqspd.cn	辽宁教育·青少频道	tv	name-exact	自动匹配（display-name「辽宁教育青少」繁→简归一后比对锚点 name/aliases）；上游档数=283；省=辽宁
+kuke31-xmltv	248	辽宁生活频道	辽宁生活频道	2100000006	lnshpd.cn	辽宁生活频道	tv	name-exact	自动匹配（display-name「辽宁生活」繁→简归一后比对锚点 name/aliases）；上游档数=195；省=辽宁
+kuke31-xmltv	249	辽宁经济频道	辽宁经济频道	2100000005	lnjjpd.cn	辽宁经济频道	tv	name-exact	自动匹配（display-name「辽宁经济」繁→简归一后比对锚点 name/aliases）；上游档数=222；省=辽宁
+kuke31-xmltv	250	辽宁都市频道	辽宁都市频道	2100000002	lndspd.cn	辽宁都市频道	tv	name-exact	自动匹配（display-name「辽宁都市」繁→简归一后比对锚点 name/aliases）；上游档数=205；省=辽宁
+kuke31-xmltv	251	海南少儿频道	海南少儿频道	4600000005	hainanchildrenschannel.cn	海南少儿频道	tv	name-exact	自动匹配（display-name「海南少儿」繁→简归一后比对锚点 name/aliases）；上游档数=203；省=海南
+kuke31-xmltv	252	海南文旅频道	海南文旅频道	4600000004	hnwlpd.cn	海南文旅频道	tv	name-exact	自动匹配（display-name「海南文旅」繁→简归一后比对锚点 name/aliases）；上游档数=155；省=海南
+kuke31-xmltv	253	海南新闻频道	海南新闻频道	4600000006	hainannewschannel.cn	海南新闻频道	tv	name-exact	自动匹配（display-name「海南新闻」繁→简归一后比对锚点 name/aliases）；上游档数=283；省=海南
+kuke31-xmltv	254	海南社会与法频道	海南社会与法频道	4600000003	hnshyfpd.cn	海南社会与法频道	tv	name-exact	自动匹配（display-name「海南社会与法」繁→简归一后比对锚点 name/aliases）；上游档数=298；省=海南
+kuke31-xmltv	256	武汉教育	武汉教育	4201000004	whjy.cn	武汉教育	tv	name-exact	自动匹配（display-name「武汉教育」繁→简归一后比对锚点 name/aliases）；上游档数=135；省=湖北
+kuke31-xmltv	257	武汉新闻综合频道	武汉新闻综合频道	4201000001	whxwzhpd-420100.cn	武汉新闻综合频道	tv	name-exact	自动匹配（display-name「武汉新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=224；省=湖北
+kuke31-xmltv	258	武汉电视剧频道	武汉电视剧频道	4201000002	whdsjpd.cn	武汉电视剧频道	tv	name-exact	自动匹配（display-name「武汉电视剧」繁→简归一后比对锚点 name/aliases）；上游档数=62；省=湖北
+kuke31-xmltv	259	武汉都市文体频道	武汉都市文体频道	4201000003	whdswtpd.cn	武汉都市文体频道	tv	name-exact	自动匹配（display-name「武汉都市文体」繁→简归一后比对锚点 name/aliases）；上游档数=259；省=湖北
+kuke31-xmltv	260	湖北垄上频道	湖北垄上频道	4200000005	hubeicountrylifechannel.cn	湖北垄上频道	tv	name-exact	自动匹配（display-name「湖北垄上」繁→简归一后比对锚点 name/aliases）；上游档数=221；省=湖北
+kuke31-xmltv	261	湖北影视频道	湖北影视频道	4200000003	hubeidramachannel.cn	湖北影视频道	tv	name-exact	自动匹配（display-name「湖北影视」繁→简归一后比对锚点 name/aliases）；上游档数=185；省=湖北
+kuke31-xmltv	262	湖北教育频道	湖北教育频道	4200000004	hubeieducationchannel.cn	湖北教育频道	tv	name-exact	自动匹配（display-name「湖北教育」繁→简归一后比对锚点 name/aliases）；上游档数=185；省=湖北
+kuke31-xmltv	264	湖北综合频道	湖北综合频道	4200000006	hbzhpd.cn	湖北综合频道	tv	name-exact	自动匹配（display-name「湖北综合」繁→简归一后比对锚点 name/aliases）；上游档数=246；省=湖北
+kuke31-xmltv	265	吉林乡村频道	吉林乡村频道	2200000005	jilinruralchannel.cn	吉林乡村频道	tv	name-exact	自动匹配（display-name「吉林乡村」繁→简归一后比对锚点 name/aliases）；上游档数=380；省=吉林
+kuke31-xmltv	266	吉林影视频道	吉林影视频道	2200000004	jilinmoviechannel.cn	吉林影视频道	tv	name-exact	自动匹配（display-name「吉林影视」繁→简归一后比对锚点 name/aliases）；上游档数=295；省=吉林
+kuke31-xmltv	267	吉林教育	吉林教育	2200000009	jljy.cn	吉林教育	tv	name-exact	自动匹配（display-name「吉林教育」繁→简归一后比对锚点 name/aliases）；上游档数=172；省=吉林
+kuke31-xmltv	268	吉林生活频道	吉林生活频道	2200000003	jilinlifestylechannel.cn	吉林生活频道	tv	name-exact	自动匹配（display-name「吉林生活」繁→简归一后比对锚点 name/aliases）；上游档数=284；省=吉林
+kuke31-xmltv	269	吉林综艺·文化频道	吉林综艺·文化频道	2200000006	jlzywhpd.cn	吉林综艺·文化频道	tv	name-exact	自动匹配（display-name「吉林综艺文化」繁→简归一后比对锚点 name/aliases）；上游档数=286；省=吉林
+kuke31-xmltv	270	吉林都市频道	吉林都市频道	2200000002	jilincitychannel.cn	吉林都市频道	tv	name-exact	自动匹配（display-name「吉林都市」繁→简归一后比对锚点 name/aliases）；上游档数=268；省=吉林
+kuke31-xmltv	271	河南乡村频道	河南乡村频道	4100000009	hnxcpd.cn	河南乡村频道	tv	name-exact	自动匹配（display-name「河南乡村」繁→简归一后比对锚点 name/aliases）；上游档数=288；省=河南
+kuke31-xmltv	272	河南公共频道	河南公共频道	4100000007	henanpublicchannel.cn	河南公共频道	tv	name-exact	自动匹配（display-name「河南公共」繁→简归一后比对锚点 name/aliases）；上游档数=277；省=河南
+kuke31-xmltv	273	河南新闻频道	河南新闻频道	4100000006	henanruralnewschannel.cn	河南新闻频道	tv	name-exact	自动匹配（display-name「河南新闻」繁→简归一后比对锚点 name/aliases）；上游档数=287；省=河南
+kuke31-xmltv	274	河南民生频道	河南民生频道	4100000003	henanpeopleslivelihoodchannel.cn	河南民生频道	tv	name-exact	自动匹配（display-name「河南民生」繁→简归一后比对锚点 name/aliases）；上游档数=187；省=河南
+kuke31-xmltv	275	河南法治频道	河南法治频道	4100000004	henanlawchannel.cn	河南法治频道	tv	name-exact	自动匹配（display-name「河南法治」繁→简归一后比对锚点 name/aliases）；上游档数=251；省=河南
+kuke31-xmltv	276	河南电视剧频道	河南电视剧频道	4100000005	hndsjpd.cn	河南电视剧频道	tv	name-exact	自动匹配（display-name「河南电视剧」繁→简归一后比对锚点 name/aliases）；上游档数=188；省=河南
+kuke31-xmltv	277	河南都市频道	河南都市频道	4100000002	henantvcitychannel.cn	河南都市频道	tv	name-exact	自动匹配（display-name「河南都市」繁→简归一后比对锚点 name/aliases）；上游档数=183；省=河南
+kuke31-xmltv	278	云南娱乐频道	云南娱乐频道	5300000003	yunnantventertainmentchannel.cn	云南娱乐频道	tv	name-exact	自动匹配（display-name「云南娱乐」繁→简归一后比对锚点 name/aliases）；上游档数=169；省=云南
+kuke31-xmltv	279	云南康旅频道	云南康旅频道	5300000006	ynklpd.cn	云南康旅频道	tv	name-exact	自动匹配（display-name「云南康旅」繁→简归一后比对锚点 name/aliases）；上游档数=329；省=云南
+kuke31-xmltv	280	云南影视频道	云南影视频道	5300000004	ynyspd.cn	云南影视频道	tv	name-exact	自动匹配（display-name「云南影视」繁→简归一后比对锚点 name/aliases）；上游档数=168；省=云南
+kuke31-xmltv	281	云南都市频道	云南都市频道	5300000002	yunnantvmetropolitanchannel.cn	云南都市频道	tv	name-exact	自动匹配（display-name「云南都市」繁→简归一后比对锚点 name/aliases）；上游档数=175；省=云南
+kuke31-xmltv	283	天津体育频道	天津体育频道	1200000006	tjtypd.cn	天津体育频道	tv	name-exact	自动匹配（display-name「天津体育」繁→简归一后比对锚点 name/aliases）；上游档数=156；省=天津
+kuke31-xmltv	284	天津影视频道	天津影视频道	1200000004	tjyspd.cn	天津影视频道	tv	name-exact	自动匹配（display-name「天津影视」繁→简归一后比对锚点 name/aliases）；上游档数=245；省=天津
+kuke31-xmltv	285	天津教育频道	天津教育频道	1200000007	tjjypd.cn	天津教育频道	tv	name-exact	自动匹配（display-name「天津教育」繁→简归一后比对锚点 name/aliases）；上游档数=254；省=天津
+kuke31-xmltv	286	天津文艺频道	天津文艺频道	1200000003	tjwypd.cn	天津文艺频道	tv	name-exact	自动匹配（display-name「天津文艺」繁→简归一后比对锚点 name/aliases）；上游档数=284；省=天津
+kuke31-xmltv	287	天津新闻频道	天津新闻频道	1200000002	tjxwpd.cn	天津新闻频道	tv	name-exact	自动匹配（display-name「天津新闻」繁→简归一后比对锚点 name/aliases）；上游档数=242；省=天津
+kuke31-xmltv	288	天津都市频道	天津都市频道	1200000005	tjdspd.cn	天津都市频道	tv	name-exact	自动匹配（display-name「天津都市」繁→简归一后比对锚点 name/aliases）；上游档数=317；省=天津
+kuke31-xmltv	289	河北三农频道	河北三农频道	1300000006	hbsnpd.cn	河北三农频道	tv	name-exact	自动匹配（display-name「河北三农」繁→简归一后比对锚点 name/aliases）；上游档数=456；省=河北
+kuke31-xmltv	290	河北少儿·科教频道	河北少儿·科教频道	1300000005	hbsekjpd.cn	河北少儿·科教频道	tv	name-exact	自动匹配（display-name「河北少儿科教」繁→简归一后比对锚点 name/aliases）；上游档数=77；省=河北
+kuke31-xmltv	291	河北文旅体育频道	河北文旅体育频道	1300000004	hbwltypd.cn	河北文旅体育频道	tv	name-exact	自动匹配（display-name「河北文旅体育」繁→简归一后比对锚点 name/aliases）；上游档数=110；省=河北
+kuke31-xmltv	292	河北经济生活频道	河北经济生活频道	1300000002	hbjjshpd.cn	河北经济生活频道	tv	name-exact	自动匹配（display-name「河北经济生活」繁→简归一后比对锚点 name/aliases）；上游档数=288；省=河北
+kuke31-xmltv	293	河北都市频道	河北都市频道	1300000003	hbdspd.cn	河北都市频道	tv	name-exact	自动匹配（display-name「河北都市」繁→简归一后比对锚点 name/aliases）；上游档数=96；省=河北
+kuke31-xmltv	294	贵州公共频道	贵州公共频道	5200000002	guizhoupublicchannel.cn	贵州公共频道	tv	name-exact	自动匹配（display-name「贵州公共」繁→简归一后比对锚点 name/aliases）；上游档数=244；省=贵州
+kuke31-xmltv	295	贵州大众生活频道	贵州大众生活频道	5200000004	guizhoupeopleslifechannel.cn	贵州大众生活频道	tv	name-exact	自动匹配（display-name「贵州大众生活」繁→简归一后比对锚点 name/aliases）；上游档数=320；省=贵州
+kuke31-xmltv	296	贵州影视文艺频道	贵州影视文艺频道	5200000003	guizhoumoviesentertainmentchannel.cn	贵州影视文艺频道	tv	name-exact	自动匹配（display-name「贵州影视文艺」繁→简归一后比对锚点 name/aliases）；上游档数=431；省=贵州
+kuke31-xmltv	297	贵州生态·乡村频道	贵州生态·乡村频道	5200000005	gzstxcpd.cn	贵州生态·乡村频道	tv	name-exact	自动匹配（display-name「贵州生态乡村」繁→简归一后比对锚点 name/aliases）；上游档数=318；省=贵州
+kuke31-xmltv	298	贵州科教健康频道	贵州科教健康频道	5200000006	guizhousciencehealtheducationchannel.cn	贵州科教健康频道	tv	name-exact	自动匹配（display-name「贵州科教健康」繁→简归一后比对锚点 name/aliases）；上游档数=341；省=贵州
+kuke31-xmltv	299	宁夏公共频道	宁夏公共频道	6400000003	ningxiapublicchannel.cn	宁夏公共频道	tv	name-exact	自动匹配（display-name「宁夏公共」繁→简归一后比对锚点 name/aliases）；上游档数=162；省=宁夏
+kuke31-xmltv	300	宁夏文旅频道	宁夏文旅频道	6400000002	nxwlpd.cn	宁夏文旅频道	tv	name-exact	自动匹配（display-name「宁夏文旅」繁→简归一后比对锚点 name/aliases）；上游档数=203；省=宁夏
+kuke31-xmltv	301	山西影视频道	山西影视频道	1400000004	shanxifilmandvideochannel.cn	山西影视频道	tv	name-exact	自动匹配（display-name「山西影视」繁→简归一后比对锚点 name/aliases）；上游档数=196；省=山西
+kuke31-xmltv	302	山西文体生活频道	山西文体生活频道	1400000007	sxwtshpd.cn	山西文体生活频道	tv	name-exact	自动匹配（display-name「山西文体生活」繁→简归一后比对锚点 name/aliases）；上游档数=154；省=山西
+kuke31-xmltv	303	山西社会与法治频道	山西社会与法治频道	1400000005	sxshyfzpd.cn	山西社会与法治频道	tv	name-exact	自动匹配（display-name「山西社会与法治」繁→简归一后比对锚点 name/aliases）；上游档数=256；省=山西
+kuke31-xmltv	304	山西经济与科技频道	山西经济与科技频道	1400000003	sxjjykjpd.cn	山西经济与科技频道	tv	name-exact	自动匹配（display-name「山西经济与科技」繁→简归一后比对锚点 name/aliases）；上游档数=273；省=山西
+kuke31-xmltv	305	山西黄河电视台频道	山西黄河电视台频道	1400000002	sxhhdstpd.cn	山西黄河电视台频道	tv	name-exact	自动匹配（display-name「黄河电视台」繁→简归一后比对锚点 name/aliases）；上游档数=189；省=山西
+kuke31-xmltv	306	甘肃公共应急频道	甘肃公共应急频道	6200000002	gsggyjpd.cn	甘肃公共应急频道	tv	name-exact	自动匹配（display-name「甘肃公共应急」繁→简归一后比对锚点 name/aliases）；上游档数=278；省=甘肃
+kuke31-xmltv	307	甘肃少儿频道	甘肃少儿频道	6200000005	gssepd.cn	甘肃少儿频道	tv	name-exact	自动匹配（display-name「甘肃少儿」繁→简归一后比对锚点 name/aliases）；上游档数=510；省=甘肃
+kuke31-xmltv	308	甘肃文化影视频道	甘肃文化影视频道	6200000004	gswhyspd.cn	甘肃文化影视频道	tv	name-exact	自动匹配（display-name「甘肃文化影视」繁→简归一后比对锚点 name/aliases）；上游档数=255；省=甘肃
+kuke31-xmltv	309	甘肃科教体育频道	甘肃科教体育频道	6200000003	gskjtypd.cn	甘肃科教体育频道	tv	name-contain	自动匹配（display-name「甘肃科教」繁→简归一后比对锚点 name/aliases）；上游档数=345；省=甘肃
+kuke31-xmltv	312	青海都市频道	青海都市频道	6300000003	qhdspd.cn	青海都市频道	tv	name-exact	自动匹配（display-name「青海都市」繁→简归一后比对锚点 name/aliases）；上游档数=176；省=青海
+kuke31-xmltv	313	黑龙江农业·科教频道	黑龙江农业·科教频道	2300000006	hljnykjpd.cn	黑龙江农业·科教频道	tv	name-exact	自动匹配（display-name「黑龙江农业科教」繁→简归一后比对锚点 name/aliases）；上游档数=274；省=黑龙江
+kuke31-xmltv	314	黑龙江少儿频道	黑龙江少儿频道	2300000007	hljsepd.cn	黑龙江少儿频道	tv	name-exact	自动匹配（display-name「黑龙江少儿」繁→简归一后比对锚点 name/aliases）；上游档数=196；省=黑龙江
+kuke31-xmltv	315	黑龙江影视频道	黑龙江影视频道	2300000002	hljyspd.cn	黑龙江影视频道	tv	name-exact	自动匹配（display-name「黑龙江影视」繁→简归一后比对锚点 name/aliases）；上游档数=325；省=黑龙江
+kuke31-xmltv	316	黑龙江文体频道	黑龙江文体频道	2300000003	hljwtpd.cn	黑龙江文体频道	tv	name-exact	自动匹配（display-name「黑龙江文体」繁→简归一后比对锚点 name/aliases）；上游档数=153；省=黑龙江
+kuke31-xmltv	317	黑龙江新闻·法治频道	黑龙江新闻·法治频道	2300000005	hljxwfzpd.cn	黑龙江新闻·法治频道	tv	name-exact	自动匹配（display-name「黑龙江新闻法治」繁→简归一后比对锚点 name/aliases）；上游档数=290；省=黑龙江
+kuke31-xmltv	318	黑龙江都市频道	黑龙江都市频道	2300000004	hljdspd.cn	黑龙江都市频道	tv	name-exact	自动匹配（display-name「黑龙江都市」繁→简归一后比对锚点 name/aliases）；上游档数=250；省=黑龙江
+kuke31-xmltv	319	内蒙古农牧频道	内蒙古农牧频道	1500000004	nmgnmpd.cn	内蒙古农牧频道	tv	name-exact	自动匹配（display-name「内蒙古农牧」繁→简归一后比对锚点 name/aliases）；上游档数=189；省=内蒙古
+kuke31-xmltv	320	内蒙古少儿频道	内蒙古少儿频道	1500000005	neimonggoltvchildrenchannel.cn	内蒙古少儿频道	tv	name-exact	自动匹配（display-name「内蒙古少儿」繁→简归一后比对锚点 name/aliases）；上游档数=110；省=内蒙古
+kuke31-xmltv	321	内蒙古文体娱乐频道	内蒙古文体娱乐频道	1500000002	neimonggoltvcultureentertainmentchannel.cn	内蒙古文体娱乐频道	tv	name-exact	自动匹配（display-name「内蒙古文体娱乐」繁→简归一后比对锚点 name/aliases）；上游档数=198；省=内蒙古
+kuke31-xmltv	322	内蒙古新闻综合频道	内蒙古新闻综合频道	1500000008	nmgxwzhpd.cn	内蒙古新闻综合频道	tv	name-exact	自动匹配（display-name「内蒙古新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=138；省=内蒙古
+kuke31-xmltv	323	内蒙古经济生活频道	内蒙古经济生活频道	1500000003	neimonggoltveconomiclifechannel.cn	内蒙古经济生活频道	tv	name-exact	自动匹配（display-name「内蒙古经济生活」繁→简归一后比对锚点 name/aliases）；上游档数=174；省=内蒙古
+kuke31-xmltv	326	西藏影视文化频道	西藏影视文化频道	5400000002	xzyswhpd.cn	西藏影视文化频道	tv	name-exact	自动匹配（display-name「西藏影视文化」繁→简归一后比对锚点 name/aliases）；上游档数=417；省=西藏
+kuke31-xmltv	327	新疆汉语体育健康频道	新疆汉语体育健康频道	6500000005	xjhytyjkpd.cn	新疆汉语体育健康频道	tv	name-contain	自动匹配（display-name「体育健康」繁→简归一后比对锚点 name/aliases）；上游档数=131；省=新疆
+kuke31-xmltv	328	新疆哈萨克语新闻综合频道	新疆哈萨克语新闻综合频道	6500000009	xjhskyxwzhpd.cn	新疆哈萨克语新闻综合频道	tv	name-contain	自动匹配（display-name「哈萨克语新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=154；省=新疆
+kuke31-xmltv	329	新疆少儿频道	新疆少儿频道	6500000006	xjsepd.cn	新疆少儿频道	tv	name-exact	自动匹配（display-name「新疆少儿」繁→简归一后比对锚点 name/aliases）；上游档数=107；省=新疆
+kuke31-xmltv	330	新疆汉语综艺频道	新疆汉语综艺频道	6500000002	xjhyzypd.cn	新疆汉语综艺频道	tv	name-contain	自动匹配（display-name「汉语综艺」繁→简归一后比对锚点 name/aliases）；上游档数=110；省=新疆
+kuke31-xmltv	331	新疆维吾尔语影视频道	新疆维吾尔语影视频道	6500000003	xjwweyyspd.cn	新疆维吾尔语影视频道	tv	name-contain	自动匹配（display-name「维吾尔语影视」繁→简归一后比对锚点 name/aliases）；上游档数=128；省=新疆
+kuke31-xmltv	332	新疆维吾尔语新闻综合频道	新疆维吾尔语新闻综合频道	6500000008	xjwweyxwzhpd.cn	新疆维吾尔语新闻综合频道	tv	name-contain	自动匹配（display-name「维吾尔语新闻综合」繁→简归一后比对锚点 name/aliases）；上游档数=154；省=新疆
+kuke31-xmltv	333	世界地理	世界地理	0000000910	cctvworldgeography.cn	世界地理	tv	name-exact	自动匹配（display-name「世界地理」繁→简归一后比对锚点 name/aliases）；上游档数=261；省=中央
+kuke31-xmltv	334	兵器科技	兵器科技	0000000912	cctvweapontechnology.cn	兵器科技	tv	name-exact	自动匹配（display-name「兵器科技」繁→简归一后比对锚点 name/aliases）；上游档数=225；省=中央
+kuke31-xmltv	335	央视台球	央视台球	0000000914	cctvbilliards.cn	央视台球	tv	name-exact	自动匹配（display-name「央视台球」繁→简归一后比对锚点 name/aliases）；上游档数=176；省=中央
+kuke31-xmltv	336	央视文化精品	央视文化精品	0000000905	cctvcultureofquality.cn	央视文化精品	tv	name-exact	自动匹配（display-name「央视文化精品」繁→简归一后比对锚点 name/aliases）；上游档数=191；省=中央
+kuke31-xmltv	337	女性时尚	女性时尚	0000000913	cctvwomensfashion.cn	女性时尚	tv	name-exact	自动匹配（display-name「女性时尚」繁→简归一后比对锚点 name/aliases）；上游档数=175；省=中央
+kuke31-xmltv	338	怀旧剧场	怀旧剧场	0000000908	cctvnostalgiatheater.cn	怀旧剧场	tv	name-exact	自动匹配（display-name「怀旧剧场」繁→简归一后比对锚点 name/aliases）；上游档数=140；省=中央
+kuke31-xmltv	339	第一剧场	第一剧场	0000000907	dyjc.cn	第一剧场	tv	name-exact	自动匹配（display-name「第一剧场」繁→简归一后比对锚点 name/aliases）；上游档数=156；省=中央
+kuke31-xmltv	340	风云剧场	风云剧场	0000000909	cctvstormtheater.cn	风云剧场	tv	name-exact	自动匹配（display-name「风云剧场」繁→简归一后比对锚点 name/aliases）；上游档数=145；省=中央
+kuke31-xmltv	341	风云足球	风云足球	0000000903	cctvstormfootball.cn	风云足球	tv	name-exact	自动匹配（display-name「风云足球」繁→简归一后比对锚点 name/aliases）；上游档数=259；省=中央
+kuke31-xmltv	342	风云音乐	风云音乐	0000000906	cctvstormmusic.cn	风云音乐	tv	name-exact	自动匹配（display-name「风云音乐」繁→简归一后比对锚点 name/aliases）；上游档数=154；省=中央
+kuke31-xmltv	343	高尔夫·网球	高尔夫·网球	0000000904	cctvgolftennis.cn	高尔夫·网球	tv	name-exact	自动匹配（display-name「高尔夫网球」繁→简归一后比对锚点 name/aliases）；上游档数=119；省=中央
+kuke31-xmltv	344	动作电影	动作电影	0000000917	chcaction.cn	动作电影	tv	name-contain	自动匹配（display-name「CHC动作电影」繁→简归一后比对锚点 name/aliases）；上游档数=106；省=中央
+kuke31-xmltv	345	家庭影院	家庭影院	0000000915	chchometheater.cn	家庭影院	tv	name-contain	自动匹配（display-name「CHC家庭影院」繁→简归一后比对锚点 name/aliases）；上游档数=99；省=中央
+kuke31-xmltv	346	影迷电影	影迷电影	0000000916	chcfansmoviechannel.cn	影迷电影	tv	name-contain	自动匹配（display-name「CHC影迷电影」繁→简归一后比对锚点 name/aliases）；上游档数=90；省=中央
+kuke31-xmltv	347	东方财经	东方财经	3100000900	dfcj.cn	东方财经	tv	name-exact	自动匹配（display-name「东方财经」繁→简归一后比对锚点 name/aliases）；上游档数=426；省=上海
+kuke31-xmltv	348	中华特产	中华特产	0000000927	chinesespecialitychannel.cn	中华特产	tv	name-exact	自动匹配（display-name「中华特产」繁→简归一后比对锚点 name/aliases）；上游档数=483；省=中央
+kuke31-xmltv	349	中国交通	中国交通	0000000901	zgjt.cn	中国交通	tv	name-exact	自动匹配（display-name「中国交通」繁→简归一后比对锚点 name/aliases）；上游档数=356；省=中央
+kuke31-xmltv	350	中国天气	中国天气	0000000924	zgtq.cn	中国天气	tv	name-exact	自动匹配（display-name「中国天气」繁→简归一后比对锚点 name/aliases）；上游档数=483；省=中央
+kuke31-xmltv	351	中学生	中学生	1100000900	zxs.cn	中学生	tv	name-exact	自动匹配（display-name「中学生」繁→简归一后比对锚点 name/aliases）；上游档数=366；省=北京
+kuke31-xmltv	352	乐游	乐游	3100000902	ly.cn	乐游	tv	name-exact	自动匹配（display-name「乐游」繁→简归一后比对锚点 name/aliases）；上游档数=436；省=上海
+kuke31-xmltv	353	书画	书画	0000000925	sh.cn	书画	tv	name-exact	自动匹配（display-name「书画」繁→简归一后比对锚点 name/aliases）；上游档数=415；省=中央
+kuke31-xmltv	354	动漫秀场	动漫秀场	3100000901	animationshowchannel.cn	动漫秀场	tv	name-exact	自动匹配（display-name「动漫秀场」繁→简归一后比对锚点 name/aliases）；上游档数=979；省=上海
+kuke31-xmltv	355	劲爆体育	劲爆体育	3100000904	jbty.cn	劲爆体育	tv	name-exact	自动匹配（display-name「劲爆体育」繁→简归一后比对锚点 name/aliases）；上游档数=146；省=上海
+kuke31-xmltv	356	卫生健康	卫生健康	0000000902	cctvhealth.cn	卫生健康	tv	name-exact	自动匹配（display-name「卫生健康」繁→简归一后比对锚点 name/aliases）；上游档数=326；省=中央
+kuke31-xmltv	357	发现之旅	发现之旅	0000000922	cndfilmdiscoverychannel.cn	发现之旅	tv	name-exact	自动匹配（display-name「发现之旅」繁→简归一后比对锚点 name/aliases）；上游档数=388；省=中央
+kuke31-xmltv	358	四海钓鱼	四海钓鱼	1100000902	sihaifishingchannel.cn	四海钓鱼	tv	name-exact	自动匹配（display-name「四海钓鱼」繁→简归一后比对锚点 name/aliases）；上游档数=285；省=北京
+kuke31-xmltv	359	国学	国学	4100000903	gx.cn	国学	tv	name-exact	自动匹配（display-name「国学」繁→简归一后比对锚点 name/aliases）；上游档数=410；省=河南
+kuke31-xmltv	360	多彩文体4K	多彩文体4K	3100000906	dcwt.cn	多彩文体4K	tv	name-contain	自动匹配（display-name「多彩文体」繁→简归一后比对锚点 name/aliases）；上游档数=275；省=上海
+kuke31-xmltv	361	天元围棋	天元围棋	5200000900	tywq.cn	天元围棋	tv	name-exact	自动匹配（display-name「天元围棋」繁→简归一后比对锚点 name/aliases）；上游档数=219；省=贵州
+kuke31-xmltv	362	岭南戏曲	岭南戏曲	4400000900	guangdonglingnanopera.cn	岭南戏曲	tv	name-exact	自动匹配（display-name「岭南戏曲」繁→简归一后比对锚点 name/aliases）；上游档数=177；省=广东
+kuke31-xmltv	363	快乐垂钓	快乐垂钓	4300000900	klcd.cn	快乐垂钓	tv	name-exact	自动匹配（display-name「快乐垂钓」繁→简归一后比对锚点 name/aliases）；上游档数=130；省=湖南
+kuke31-xmltv	364	文物宝库	文物宝库	4100000902	culturaltreasurechannel.cn	文物宝库	tv	name-exact	自动匹配（display-name「文物宝库」繁→简归一后比对锚点 name/aliases）；上游档数=287；省=河南
+kuke31-xmltv	365	新视觉	新视觉	3100000909	xsj.cn	新视觉	tv	name-exact	自动匹配（display-name「新视觉」繁→简归一后比对锚点 name/aliases）；上游档数=217；省=上海
+kuke31-xmltv	366	梨园	梨园	4100000900	ly-410000.cn	梨园	tv	name-exact	自动匹配（display-name「梨园频道」繁→简归一后比对锚点 name/aliases）；上游档数=105；省=河南
+kuke31-xmltv	367	武术世界	武术世界	4100000901	wssj.cn	武术世界	tv	name-exact	自动匹配（display-name「武术世界」繁→简归一后比对锚点 name/aliases）；上游档数=164；省=河南
+kuke31-xmltv	368	求索动物	求索动物	3301000904	qsdw.cn	求索动物	tv	name-exact	自动匹配（display-name「求索动物」繁→简归一后比对锚点 name/aliases）；上游档数=232；省=浙江
+kuke31-xmltv	370	求索科学	求索科学	3301000905	qskx.cn	求索科学	tv	name-exact	自动匹配（display-name「求索科学」繁→简归一后比对锚点 name/aliases）；上游档数=239；省=浙江
+kuke31-xmltv	371	求索纪录4K	求索纪录4K	3301000900	qsjl.cn	求索纪录4K	tv	name-contain	自动匹配（display-name「求索纪录」繁→简归一后比对锚点 name/aliases）；上游档数=273；省=浙江
+kuke31-xmltv	372	汽摩	汽摩	5000000900	qm.cn	汽摩	tv	name-exact	自动匹配（display-name「汽摩」繁→简归一后比对锚点 name/aliases）；上游档数=857；省=重庆
+kuke31-xmltv	373	法治天地	法治天地	3100000903	channellaw.cn	法治天地	tv	name-exact	自动匹配（display-name「法治天地」繁→简归一后比对锚点 name/aliases）；上游档数=383；省=上海
+kuke31-xmltv	374	游戏风云	游戏风云	3100000910	yxfy.cn	游戏风云	tv	name-exact	自动匹配（display-name「游戏风云」繁→简归一后比对锚点 name/aliases）；上游档数=285；省=上海
+kuke31-xmltv	375	环球奇观	环球奇观	0000000900	hqqg.cn	环球奇观	tv	name-exact	自动匹配（display-name「环球奇观」繁→简归一后比对锚点 name/aliases）；上游档数=504；省=中央
+kuke31-xmltv	376	环球旅游	环球旅游	1100000903	hqly.cn	环球旅游	tv	name-exact	自动匹配（display-name「环球旅游」繁→简归一后比对锚点 name/aliases）；上游档数=511；省=北京
+kuke31-xmltv	378	生活时尚	生活时尚	3100000912	shss.cn	生活时尚	tv	name-exact	自动匹配（display-name「生活时尚」繁→简归一后比对锚点 name/aliases）；上游档数=423；省=上海
+kuke31-xmltv	379	电视指南	电视指南	0000000911	cctvtvguide.cn	电视指南	tv	name-exact	自动匹配（display-name「电视指南」繁→简归一后比对锚点 name/aliases）；上游档数=804；省=中央
+kuke31-xmltv	381	睛彩广场舞	睛彩广场舞	0000000929	jcgcw.cn	睛彩广场舞	tv	name-exact	自动匹配（display-name「睛彩广场舞」繁→简归一后比对锚点 name/aliases）；上游档数=254；省=中央
+kuke31-xmltv	382	睛彩竞技	睛彩竞技	0000000928	jcjj.cn	睛彩竞技	tv	name-exact	自动匹配（display-name「睛彩竞技」繁→简归一后比对锚点 name/aliases）；上游档数=236；省=中央
+kuke31-xmltv	383	睛彩篮球	睛彩篮球	0000000931	jclq.cn	睛彩篮球	tv	name-exact	自动匹配（display-name「睛彩篮球」繁→简归一后比对锚点 name/aliases）；上游档数=200；省=中央
+kuke31-xmltv	384	睛彩青少	睛彩青少	0000000930	jcqs.cn	睛彩青少	tv	name-exact	自动匹配（display-name「睛彩青少」繁→简归一后比对锚点 name/aliases）；上游档数=243；省=中央
+kuke31-xmltv	385	精彩影视	精彩影视	4200000900	jcys.cn	精彩影视	tv	name-exact	自动匹配（display-name「精彩影视」繁→简归一后比对锚点 name/aliases）；上游档数=165；省=湖北
+kuke31-xmltv	387	都市剧场	都市剧场	3100000905	citytheaterchannel.cn	都市剧场	tv	name-exact	自动匹配（display-name「都市剧场」繁→简归一后比对锚点 name/aliases）；上游档数=342；省=上海
+kuke31-xmltv	388	金色学堂	金色学堂	3100000907	jsxt.cn	金色学堂	tv	name-exact	自动匹配（display-name「金色学堂」繁→简归一后比对锚点 name/aliases）；上游档数=739；省=上海
+kuke31-xmltv	396	古装剧场	古装剧场	3100000921	gzjc.cn	古装剧场	tv	name-exact	自动匹配（display-name「古装剧场」繁→简归一后比对锚点 name/aliases）；上游档数=259；省=上海
+kuke31-xmltv	428	财富天下	财富天下	3200000900	cftx.cn	财富天下	tv	name-exact	自动匹配（display-name「财富天下」繁→简归一后比对锚点 name/aliases）；上游档数=277；省=江苏
+kuke31-xmltv	442	亚洲电影	亚洲电影	3100000923	yzdy.cn	亚洲电影	tv	name-exact	自动匹配（display-name「亚洲电影」繁→简归一后比对锚点 name/aliases）；上游档数=117；省=上海
+kuke31-xmltv	444	动作影院	动作影院	3100000913	dzyy.cn	动作影院	tv	name-exact	自动匹配（display-name「动作影院」繁→简归一后比对锚点 name/aliases）；上游档数=105；省=上海
+kuke31-xmltv	453	欧美电影	欧美电影	3100000922	omdy.cn	欧美电影	tv	name-exact	自动匹配（display-name「欧美电影」繁→简归一后比对锚点 name/aliases）；上游档数=100；省=上海
+kuke31-xmltv	454	武侠剧场	武侠剧场	3100000920	wxjc.cn	武侠剧场	tv	name-exact	自动匹配（display-name「武侠剧场」繁→简归一后比对锚点 name/aliases）；上游档数=250；省=上海
+kuke31-xmltv	459	足球	足球	1501000900	zq.cn	足球	tv	name-exact	自动匹配（display-name「足球」繁→简归一后比对锚点 name/aliases）；上游档数=201；省=内蒙古
+kuke31-xmltv	466	HOY 77	HOY 77	8100000002	hoy77.cn	HOY 77	tv	name-exact	自动匹配（display-name「HOY77」繁→简归一后比对锚点 name/aliases）；上游档数=282；省=香港
+kuke31-xmltv	467	HOY 76	HOY 76	8100000001	hoy76.cn	HOY 76	tv	name-exact	自动匹配（display-name「HOY76」繁→简归一后比对锚点 name/aliases）；上游档数=166；省=香港
+kuke31-xmltv	468	HOY 78	HOY 78	8100000003	hoy78.cn	HOY 78	tv	name-exact	自动匹配（display-name「HOY78」繁→简归一后比对锚点 name/aliases）；上游档数=334；省=香港
+kuke31-xmltv	470	港台電視31	港台电视31	8100000008	rthk31.cn	港台電視31	tv	manual	自动匹配（display-name「RTHK31」繁→简归一后比对锚点 name/aliases）；上游档数=283；省=香港；人工指定
+kuke31-xmltv	471	港台電視32	港台电视32	8100000009	rthk32.cn	港台電視32	tv	manual	自动匹配（display-name「RTHK32」繁→简归一后比对锚点 name/aliases）；上游档数=385；省=香港；人工指定
+kuke31-xmltv	472	港台電視33	港台电视33	8100000010	rthk33.cn	港台電視33	tv	manual	自动匹配（display-name「RTHK33」繁→简归一后比对锚点 name/aliases）；上游档数=215；省=香港；人工指定
+kuke31-xmltv	473	港台電視34	港台电视34	8100000011	rthk34.cn	港台電視34	tv	manual	自动匹配（display-name「RTHK34」繁→简归一后比对锚点 name/aliases）；上游档数=473；省=香港；人工指定
+kuke31-xmltv	474	港台電視35	港台电视35	8100000012	rthk35.cn	港台電視35	tv	manual	自动匹配（display-name「RTHK35」繁→简归一后比对锚点 name/aliases）；上游档数=306；省=香港；人工指定
+kuke31-xmltv	475	TVB Plus	TVB Plus	8100000004	tvbplus.cn	TVB Plus	tv	name-exact	自动匹配（display-name「TVB Plus」繁→简归一后比对锚点 name/aliases）；上游档数=274；省=香港
+kuke31-xmltv	479	中視	中视	7100000001	ctv.cn	中視	tv	name-exact	自动匹配（display-name「中视」繁→简归一后比对锚点 name/aliases）；上游档数=179；省=台湾
+kuke31-xmltv	480	中視新聞台	中视新闻台	7100000002	ctvnews.cn	中視新聞台	tv	name-exact	自动匹配（display-name「中视新闻台」繁→简归一后比对锚点 name/aliases）；上游档数=168；省=台湾
+kuke31-xmltv	485	鳳凰衛視香港台	凤凰卫视香港台	8100000015	phoenixhongkong.cn	鳳凰衛視香港台	tv	name-contain	自动匹配（display-name「凤凰香港」繁→简归一后比对锚点 name/aliases）；上游档数=335；省=香港
+kuke31-xmltv	487	華視	华视	7100000004	cts.cn	華視	tv	name-exact	自动匹配（display-name「华视」繁→简归一后比对锚点 name/aliases）；上游档数=180；省=台湾
+kuke31-xmltv	489	台視	台视	7100000012	ttv.cn	台視	tv	name-exact	自动匹配（display-name「台视」繁→简归一后比对锚点 name/aliases）；上游档数=201；省=台湾
+kuke31-xmltv	495	無綫新聞台	无綫新闻台	8100000006	tvbnews.cn	無綫新聞台	tv	manual	自动匹配（display-name「无线新闻」繁→简归一后比对锚点 name/aliases）；上游档数=384；省=香港；人工指定
+kuke31-xmltv	496	明珠台	明珠台	8100000005	pearl.cn	明珠台	tv	name-exact	自动匹配（display-name「明珠台」繁→简归一后比对锚点 name/aliases）；上游档数=259；省=香港
+kuke31-xmltv	497	民視無線台	民视无线台	7100000019	ftv.cn	民視無線台	tv	manual	自动匹配（display-name「民视」繁→简归一后比对锚点 name/aliases）；上游档数=225；省=台湾；人工指定
+kuke31-xmltv	498	民視新聞台	民视新闻台	7100000018	ftvnews.cn	民視新聞台	tv	name-exact	自动匹配（display-name「民视新闻台」繁→简归一后比对锚点 name/aliases）；上游档数=161；省=台湾
+kuke31-xmltv	499	澳視澳門	澳视澳门	8200000001	tdmoumun.cn	澳視澳門	tv	name-exact	自动匹配（display-name「澳视澳门」繁→简归一后比对锚点 name/aliases）；上游档数=321；省=澳门
+kuke31-xmltv	507	翡翠台	翡翠台	8100000007	jade.cn	翡翠台	tv	name-exact	自动匹配（display-name「翡翠台」繁→简归一后比对锚点 name/aliases）；上游档数=309；省=香港
+kuke31-xmltv	509	北京财经频道	北京财经频道	1100000005	brtvfinancialchannel.cn	北京财经频道	tv	name-exact	自动匹配（display-name「北京财经」繁→简归一后比对锚点 name/aliases）；上游档数=304；省=北京
