@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261205/render-probe.json（COV-05）。
+feed_id: gdtv-cn
+name: 广东广播电视台（epg.gdtv.cn 官方节目表）
+channel_tier: official
+origin: broadcaster
+adapter: null
+url: "https://epg.gdtv.cn/f/{key}/{date}.xml"
+days: 7
+coverage: "清单 14 个频道，11 个映射到规范；各频道可得 1–15 天"
+priority: 2
+status: pilot
+license: "版权归广东广播电视台；接口未见开放许可"
+probe: "20261205/render-probe.json"
+note: "页面 JS 渲染但数据层是静态 XML（epg.js 自取 /f/<c>/<date>.xml），规则直接取 XML；超出频道可得日期返回 502 记 empty"
+runtime:
+  cors: false
+  render: false
+  throttleMs: 600
+  corsNote: "2026-12-05 探测 HTTP 200，无 Access-Control-Allow-Origin 头"

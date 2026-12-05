@@ -1,0 +1,80 @@
+{
+  "schema": "cnepg/probe/cors/v1",
+  "probedAt": "2026-12-04",
+  "method": "Invoke-WebRequest GET, Range bytes=0-2047, 15s timeout; read Access-Control-Allow-Origin",
+  "purpose": "判断哪些源可被纯网页客户端在运行期直连（G1 的 runtime.cors 白名单依据）",
+  "results": [
+    {
+      "feed_id": "cntv-zh",
+      "url": "https://api.cntv.cn/epg/getEpgInfoByChannelNew?channel=cctv1&days=1",
+      "status": 200,
+      "cors": "*",
+      "runtime": true
+    },
+    {
+      "feed_id": "cztv-zj",
+      "url": "https://p.cztv.com/api/paas/program/1/20261204",
+      "status": 206,
+      "cors": "*",
+      "runtime": true
+    },
+    {
+      "feed_id": "tvb-hk",
+      "url": "https://programme.tvb.com/api/schedule?input_date=2026-12-04&network_code=L",
+      "status": 200,
+      "cors": "*",
+      "runtime": true
+    },
+    {
+      "feed_id": "kuke31-xmltv",
+      "url": "https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz",
+      "status": 206,
+      "cors": "*",
+      "runtime": true
+    },
+    {
+      "feed_id": "ximalaya-radio",
+      "url": "https://live.ximalaya.com/live-web/v1/getProgramSchedules?radioId=1&device=ios",
+      "status": 200,
+      "cors": null,
+      "runtime": false
+    },
+    {
+      "feed_id": "pts-tw",
+      "url": "https://schedule.pts.org.tw/",
+      "status": 200,
+      "cors": null,
+      "runtime": false
+    },
+    {
+      "feed_id": "cnrtv-cn",
+      "url": "https://cnrtv.cn/epg1.html",
+      "status": 200,
+      "cors": null,
+      "runtime": false
+    },
+    {
+      "feed_id": "csztv-cn",
+      "url": "https://www.csztv.cn/dspd/jmsjb/index.shtml",
+      "status": 200,
+      "cors": null,
+      "runtime": false
+    },
+    {
+      "feed_id": "mytvsuper-hk",
+      "url": "https://content-api.mytvsuper.com/v1/epg?network_code=L&from=2026-12-04&to=2026-12-04",
+      "status": 200,
+      "cors": null,
+      "runtime": false
+    },
+    {
+      "feed_id": "hoy-hk",
+      "url": "https://epg-file.hoy.tv/hoy/OTT77620261204.xml",
+      "status": 403,
+      "cors": null,
+      "runtime": false,
+      "note": "403，需按频道码正确拼 URL"
+    }
+  ],
+  "conclusion": "10 个探测源中 4 个返回 ACAO=*，可在浏览器直连；覆盖最广的 cnrtv(607 出片) 与 tvmao(639 实抓) 均不可直连。故 G1 必须两层取数：构建期全量 + 运行期仅 cors=true 源。"
+}

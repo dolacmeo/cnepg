@@ -1,0 +1,31 @@
+{
+  "feed_id": "cts-tw",
+  "name": "华视 CTS",
+  "channel_tier": "official",
+  "origin": "broadcaster",
+  "days": 7,
+  "status": "candidate",
+  "license": "版权归华视",
+  "note": "Nuxt payload 内嵌，字段最全（集数/简介/分级）",
+  "probe": {
+    "http": 200,
+    "bytes": 199160,
+    "seconds": 1.35,
+    "programmes": 683,
+    "titles": 683,
+    "channels": [
+      "華視",
+      "華視2400夜間新聞",
+      "華視主頻",
+      "華視全球資訊網",
+      "華視午間新聞",
+      "華視台語新聞雜誌",
+      "華視在地新聞",
+      "華視夜間新聞"
+    ],
+    "date": "",
+    "note": "payload 为 devalue 序列化，需解析 __NUXT__ 数组"
+  },
+  "ok": true,
+  "elapsed": 1.35
+}

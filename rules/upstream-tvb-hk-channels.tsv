@@ -1,0 +1,8 @@
+# cnepg 上游频道映射：tvb-hk（TVB 节目表 API 的 network_code）。
+# 端点 https://programme.tvb.com/api/schedule?input_date=YYYYMMDD&network_code=<code>；规则见 rules/rules/tvb-hk.yaml。
+# name 为锚点 dist/cnrtinfos.json 的繁体频道名（region.province=香港），name_hans 为对应简体；local_id 为 cnrtinfos channel_id。
+# feed_id	upstream_id	name	name_hans	local_number	local_id	local_name	media_type	evidence	note
+tvb-hk	J	翡翠台	翡翠台	8100000007	jade.cn	翡翠台	tv	key	network_code=J（Jade）；iptv-org channels.xml 同码
+tvb-hk	B	TVB Plus	TVB Plus	8100000004	tvbplus.cn	TVB Plus	tv	key	network_code=B；mytvsuper 频道号 82
+tvb-hk	C	無綫新聞台	无线新闻台	8100000006	tvbnews.cn	無綫新聞台	tv	key	network_code=C
+tvb-hk	P	明珠台	明珠台	8100000005	pearl.cn	明珠台	tv	key	network_code=P（Pearl）

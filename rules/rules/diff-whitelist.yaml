@@ -1,0 +1,12 @@
+# G2-06 对拍白名单（规则路径 vs adapter 路径）。只收录「可解释且不丢有效数据」的差异，每条必须有 reason；
+# 未列入的差异计入未解释数，>0 则不得切换到规则路径。格式（feed_id → 条目 id → 条目）：
+#   channel  规范 channel_id 或上游键（href / eid / site_id / slug）；* 表示任意
+#   kind     count（仅条数不同）/ missing（规则路径少）/ extra（规则路径多）/ s / e / title / raw-missing（规则路径缺原始输入）/ *
+#   reason   可解释的原因
+version: 1
+entries:
+  cnrtv-cn:
+    empty-titles:
+      channel: "955"
+      kind: "*"
+      reason: "eid 955 的 21 行节目名为空（<td></td>），adapter 原样输出空标题，规则层按「标题非空」丢弃；下游 check_quality 的标题非空断言同样会拒绝这些档，属规则层更严，不是丢数据。"

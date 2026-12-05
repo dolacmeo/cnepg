@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: cnrtv-cn
+name: 电台之家（cnrtv.cn）
+channel_tier: community
+origin: aggregator
+adapter: html
+url: "https://cnrtv.cn/epg<N>.html"
+days: 7
+coverage: 三条枚举路径并集 1083 台 / 对齐规范 612 / 出片 607（85,621 档）
+priority: 8
+status: pilot
+license: 无声明（robots.txt 404）
+probe: null
+note: media 1-218 + 地区页 a-<id>；7 tab 周表；平均日覆盖 93.8%
+runtime:
+  cors: false
+  render: false
+  throttleMs: 400
+  corsNote: "2026-12-04 探测 HTTP 200，无 ACAO 头"

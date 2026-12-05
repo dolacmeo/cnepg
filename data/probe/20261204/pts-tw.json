@@ -1,0 +1,27 @@
+{
+  "feed_id": "pts-tw",
+  "name": "公视 PTS",
+  "channel_tier": "official",
+  "origin": "broadcaster",
+  "days": 7,
+  "status": "candidate",
+  "license": "版权归公视",
+  "note": "官方周表页，服务端渲染 article[aria-label] 可直接解析",
+  "probe": {
+    "http": 200,
+    "bytes": 643741,
+    "seconds": 1.53,
+    "programmes": 236,
+    "channels": [
+      "pts"
+    ],
+    "sample": [
+      "06:00 看公視說英語",
+      "06:30 水果冰淇淋",
+      "07:00 公視早安新聞",
+      "08:00 行走TIT"
+    ]
+  },
+  "ok": true,
+  "elapsed": 1.53
+}

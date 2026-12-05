@@ -1,0 +1,57 @@
+{
+ "music": {
+  "audiodb-novw": {
+   "status": 404,
+   "ms": 3296,
+   "error": "http"
+  },
+  "deezer2": {
+   "status": 200,
+   "ms": 1287,
+   "len": 1618,
+   "head": "{\"data\":[{\"id\":892,\"name\":\"Coldplay\",\"link\":\"https:\\/\\/www.deezer.com\\/artist\\/892\",\"picture\":\"https:\\/\\/api.deezer.com\\/artist\\/892\\/image\",\"picture_small\":\"https:\\/\\/cdn-images.dzcdn.net\\/images\\/ar"
+  },
+  "douban-suggest": {
+   "status": 200,
+   "ms": 203,
+   "len": 2,
+   "head": "[]"
+  },
+  "qqmusic": {
+   "status": 200,
+   "ms": 466,
+   "len": 2092,
+   "head": "{\"code\":0,\"data\":{\"keyword\":\"周杰伦\",\"priority\":0,\"qc\":[],\"semantic\":{\"curnum\":0,\"curpage\":1,\"list\":[],\"totalnum\":0},\"song\":{\"curnum\":2,\"curpage\":1,\"list\":[{\"albumid\":60671,\"albummid\":\"0024bjiL2aocxT\",\"a"
+  },
+  "kugou": {
+   "status": 200,
+   "ms": 191,
+   "len": 3921,
+   "head": "{\"status\":1,\"errcode\":0,\"data\":{\"timestamp\":1796368509,\"tab\":\"全部\",\"forcecorrection\":0,\"correctiontype\":0,\"total\":480,\"istag\":0,\"allowerr\":0,\"info\":[{\"hash\":\"b3a52a7a958bf0aed0ebfba2e9a818b7\",\"sqfilesi"
+  }
+ },
+ "video": {
+  "tvmaze": {
+   "status": 200,
+   "ms": 1624,
+   "len": 15905,
+   "head": "[{\"score\":0.8959544,\"show\":{\"id\":17861,\"url\":\"https://www.tvmaze.com/shows/17861/dark\",\"name\":\"Dark\",\"type\":\"Scripted\",\"language\":\"German\",\"genres\":[\"Drama\",\"Science-Fiction\",\"Supernatural\"],\"status\":"
+  },
+  "jikan": {
+   "status": null,
+   "ms": 12660,
+   "error": "URLError"
+  },
+  "douban-movie-suggest": {
+   "status": 200,
+   "ms": 208,
+   "len": 1151,
+   "head": "[{\"title\":\"流浪地球2\",\"img\":\"https://img9.doubanio.com\\/view\\/photo\\/s_ratio_poster\\/public\\/p2916835424.jpg\",\"sub_title\":\"流浪地球2\",\"year\":\"2023\",\"episode\":\"\",\"url\":\"https:\\/\\/movie.douban.com\\/subject\\/352"
+  },
+  "anilist": {
+   "status": 400,
+   "ms": 1125,
+   "error": "http"
+  }
+ }
+}

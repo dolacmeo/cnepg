@@ -1,0 +1,32 @@
+# 依赖
+
+# 运行期生成目录（采集器/兜底输出）
+public/
+
+# 构建产物
+dist/
+.output/
+
+# 数据产物（构建时下载，不入库）
+site/
+dist/
+
+# 采集与临时
+tmp/
+__pycache__/
+*.pyc
+
+# 本地与工具
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.wrangler/
+
+# 规则执行器原始产物（生成物）
+data/raw/
+# 每日冲突日志（生成物，随 bundle 归档）
+data/conflicts/
+# 对拍报告（生成物；scripts/crosscheck_kuke31.py）
+data/crosscheck/

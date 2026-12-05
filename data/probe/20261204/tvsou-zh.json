@@ -1,0 +1,22 @@
+{
+  "feed_id": "tvsou-zh",
+  "name": "搜视网",
+  "channel_tier": "commercial",
+  "origin": "aggregator",
+  "days": 7,
+  "status": "pending",
+  "license": "无开放许可；页面标注参考电视猫",
+  "note": null,
+  "probe": {
+    "http": 200,
+    "bytes": 39459,
+    "seconds": 5.08,
+    "title": "热门节目表,热门在线直播节目预告 - 搜视网",
+    "hits": {
+      "epgLink": 48,
+      "titleTag": 1
+    }
+  },
+  "ok": true,
+  "elapsed": 5.08
+}

@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: epghub-ref
+name: riverscn/epghub
+channel_tier: community
+origin: aggregator
+adapter: reference
+url: "https://github.com/riverscn/epghub"
+days: null
+coverage: "9 个刮削器"
+priority: 1
+status: reference
+license: MIT?
+probe: null
+note: 刮削器清单即源清单：cctv/cztv/mytvsuper/nowtv/tvmao/tvsou/discoverychannel_tw
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在 data/probe/20261204/cors-probe.json）

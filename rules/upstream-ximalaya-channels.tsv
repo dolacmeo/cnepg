@@ -1,0 +1,302 @@
+# cnepg 上游频道映射：ximalaya-radio（喜马拉雅直播电台 live.ximalaya.com/live-web/v1/getProgramSchedules?radioId=<id>）。规则见 rules/rules/ximalaya-radio.yaml。
+# 由 scripts/gen_ximalaya_map.py 生成（勿手改）。radioId 枚举自 mobile.ximalaya.com/radio-first-page-app/search（网页版电台页的列表接口，地区 × 分类），
+# 只取节目单元数据，不含任何播放地址。evidence：exact=与规范名逐字相同；alias=与别名相同，或去频率/机构前缀 + name-norm 后相同；review=仅模糊命中，local_id 留空、不采信（候选见 note）。
+# local_id 为空的行不参与映射；同一规范频道多行时规则 first_wins 取首行。许可：无开放许可（商业聚合，只进收集面）。
+# feed_id	upstream_id	name	local_number	local_id	local_name	media_type	evidence	note
+ximalaya-radio	1789	北京新闻广播	1100001001	bjxwgb.cn	北京新闻广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=新闻台；枚举地区=全部地区/北京；playCount=1153059
+ximalaya-radio	534	江苏新闻广播	3200001002	jsxwgb.cn	江苏新闻广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=新闻台；枚举地区=全部地区/江苏；playCount=596828
+ximalaya-radio	94	北京文艺广播	1100001004	bjwygb.cn	北京文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=文艺台；枚举地区=全部地区/北京；playCount=300393
+ximalaya-radio	390	哈尔滨文艺广播	2301001003	hebwygb.cn	哈尔滨文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=文艺台；枚举地区=全部地区/本地台/黑龙江；playCount=297747
+ximalaya-radio	93	北京交通广播	1100001005	bjjtgb.cn	北京交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/北京；playCount=278933
+ximalaya-radio	245	广东新闻广播	4400001001	gdxwgb.cn	广东新闻广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/广东；playCount=215110
+ximalaya-radio	256	广州新闻资讯广播	4401001001	gzxwzxgb.cn	广州新闻资讯广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/广东；playCount=188953
+ximalaya-radio	632	杭州交通经济广播	3301001003	hzjtjjgb.cn	杭州交通经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/浙江；playCount=174115
+ximalaya-radio	800	济南经济广播	3701001002	jnjjgb.cn	济南经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=经济台；枚举地区=全部地区/山东；playCount=124893
+ximalaya-radio	248	广东交通之声	4400001005	gdjtzs.cn	广东交通之声	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/广东；playCount=119979
+ximalaya-radio	70	南京交通广播	3201001004	njjtgb.cn	南京交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江苏；playCount=109695
+ximalaya-radio	95	北京音乐广播	1100001003	bjyygb.cn	北京音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/北京；playCount=107545
+ximalaya-radio	2253	大连交通广播	2102001004	dljtgb.cn	大连交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/辽宁；playCount=91217
+ximalaya-radio	987	新疆交通广播	6500001005	xjjtgb.cn	新疆交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/新疆；playCount=81039
+ximalaya-radio	71	南京音乐广播	3201001005	njyygb.cn	南京音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/江苏；playCount=78838
+ximalaya-radio	141	安徽戏曲广播	3400001008	ahxqgb.cn	安徽戏曲广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=8；枚举地区=全部地区/安徽；playCount=76275
+ximalaya-radio	138	安徽交通广播	3400001005	ahjtgb.cn	安徽交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/安徽；playCount=76083
+ximalaya-radio	68	南京新闻综合广播	3201001001	njxwzhgb.cn	南京新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=新闻台；枚举地区=全部地区/江苏；playCount=73201
+ximalaya-radio	637	浙江音乐调频	3300001004	zjyytp.cn	浙江音乐调频	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/浙江；playCount=64814
+ximalaya-radio	74	广东音乐之声	4400001003	gdyyzs.cn	广东音乐之声	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/广东；playCount=62422
+ximalaya-radio	635	杭州西湖之声	3301001002	hzxhzs.cn	杭州西湖之声	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/浙江；playCount=51928
+ximalaya-radio	885	山西交通广播	1400001004	sxjtgb.cn	山西交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山西；playCount=51154
+ximalaya-radio	886	山西音乐广播	1400001007	sxyygb.cn	山西音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/山西；playCount=48863
+ximalaya-radio	869	陕西交通广播	6100001003	sxjtgb-610000.cn	陕西交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/陕西；playCount=42133
+ximalaya-radio	140	安徽老年广播	3400001007	ahlngb.cn	安徽老年广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/安徽；playCount=37765
+ximalaya-radio	331	辽宁都市广播	2100001004	lndsgb.cn	辽宁都市广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=13；枚举地区=全部地区/辽宁；playCount=35026
+ximalaya-radio	714	武汉经济广播	4201001003	whjjgb.cn	武汉经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=经济台；枚举地区=全部地区/湖北；playCount=34656
+ximalaya-radio	540	江苏故事广播	3200001007	jsgsgb.cn	江苏故事广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/江苏；playCount=33007
+ximalaya-radio	385	哈尔滨交通广播	2301001004	hebjtgb.cn	哈尔滨交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/本地台/黑龙江；playCount=31224
+ximalaya-radio	492	洛阳交通广播	4103001003	lyjtgb.cn	洛阳交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=31182
+ximalaya-radio	137	安徽生活广播	3400001004	ahshgb.cn	安徽生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/安徽；playCount=27551
+ximalaya-radio	904	云南音乐广播	5300001004	ynyygb.cn	云南音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/云南；playCount=26439
+ximalaya-radio	2168	大连新闻综合广播	2102001001	dlxwzhgb.cn	大连新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/辽宁；playCount=26403
+ximalaya-radio	802	山东经典音乐广播	3700001004	sdjdyygb.cn	山东经典音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山东；playCount=25780
+ximalaya-radio	249	广东南方生活广播	4400001004	gdnfshgb.cn	广东南方生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=生活台；枚举地区=全部地区/广东；playCount=25735
+ximalaya-radio	131	重庆音乐广播	5000001003	cqyygb.cn	重庆音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/重庆；playCount=24168
+ximalaya-radio	752	四川交通广播	5100001004	scjtgb.cn	四川交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/四川；playCount=24157
+ximalaya-radio	88	南京体育广播	3201001003	njtygb.cn	南京体育广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=2；枚举地区=全部地区/江苏；playCount=22955
+ximalaya-radio	386	哈尔滨音乐广播	2301001005	hebyygb.cn	哈尔滨音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/本地台/黑龙江；playCount=20944
+ximalaya-radio	66	苏州儿童广播	3205001003	szetgb.cn	苏州儿童广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/江苏；playCount=20188
+ximalaya-radio	136	安徽音乐广播	3400001003	ahyygb.cn	安徽音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/安徽；playCount=20165
+ximalaya-radio	1442	西安音乐广播	6101001003	xayygb.cn	西安音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/陕西；playCount=19955
+ximalaya-radio	516	保定新闻广播	1306001001	bdxwgb.cn	保定新闻广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/河北；playCount=19798
+ximalaya-radio	560	无锡交通广播	3202001004	wxjtgb.cn	无锡交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江苏；playCount=19113
+ximalaya-radio	649	宁波交通广播	3302001003	nbjtgb.cn	宁波交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/浙江；playCount=18792
+ximalaya-radio	2061	武汉音乐广播	4201001002	whyygb-420100.cn	武汉音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/湖北；playCount=17870
+ximalaya-radio	638	浙江城市之声	3300001006	zjcszs.cn	浙江城市之声	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=13；枚举地区=全部地区/浙江；playCount=16280
+ximalaya-radio	130	重庆交通广播	5000001002	cqjtgb.cn	重庆交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/重庆；playCount=16138
+ximalaya-radio	887	山西文艺广播	1400001003	sxwygb.cn	山西文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/山西；playCount=15222
+ximalaya-radio	533	江苏新闻综合广播	3200001001	jsxwzhgb.cn	江苏新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=15163
+ximalaya-radio	69	南京经济广播	3201001002	njjjgb.cn	南京经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/江苏；playCount=15133
+ximalaya-radio	257	广州金曲音乐广播	4401001002	gzjqyygb.cn	广州金曲音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/广东；playCount=14955
+ximalaya-radio	602	徐州新闻综合广播	3203001001	xzxwzhgb.cn	徐州新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=14954
+ximalaya-radio	514	邯郸新闻综合广播	1304001001	hdxwzhgb.cn	邯郸新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/河北；playCount=14264
+ximalaya-radio	716	武汉交通广播	4201001004	whjtgb-420100.cn	武汉交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/湖北；playCount=13746
+ximalaya-radio	867	陕西音乐广播	6100001004	sxyygb-610000.cn	陕西音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/陕西；playCount=13597
+ximalaya-radio	642	温州音乐之声	3303001003	wzyyzs.cn	温州音乐之声	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/浙江；playCount=12053
+ximalaya-radio	2255	大连都市之声广播	2102001006	dldszsgb.cn	大连都市之声广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=13；枚举地区=全部地区/辽宁；playCount=11294
+ximalaya-radio	334	大连体育广播	2102001003	dltygb.cn	大连体育广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=2；枚举地区=全部地区/辽宁；playCount=10997
+ximalaya-radio	1589	漯河综合广播	4111001001	thzhgb-411100.cn	漯河综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/河南；playCount=10822
+ximalaya-radio	1568	山西故事广播	1400001008	sxgsgb.cn	山西故事广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/山西；playCount=10782
+ximalaya-radio	1275	临沂交通旅游广播	3713001003	lyjtlygb.cn	临沂交通旅游广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/山东；playCount=10251
+ximalaya-radio	1603	宝鸡交通旅游广播	6103001002	bjjtlygb.cn	宝鸡交通旅游广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/陕西；playCount=10028
+ximalaya-radio	1080	大庆交通广播	2306001002	dqjtgb.cn	大庆交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/本地台/黑龙江；playCount=9709
+ximalaya-radio	790	福建交通广播	3500001003	fjjtgb.cn	福建交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/福建；playCount=9449
+ximalaya-radio	1291	临沂综合广播	3713001001	lyzhgb-371300.cn	临沂综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/山东；playCount=9363
+ximalaya-radio	362	贵州交通广播	5200001004	gzjtgb.cn	贵州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/贵州；playCount=8976
+ximalaya-radio	2024	德阳综合广播	5106001001	dyzhgb-510600.cn	德阳综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/四川；playCount=8823
+ximalaya-radio	474	郑州交通广播	4101001004	zzjtgb-410100.cn	郑州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=8682
+ximalaya-radio	561	无锡音乐广播	3202001003	wxyygb.cn	无锡音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/江苏；playCount=8618
+ximalaya-radio	436	吉林旅游广播	2200001008	jllygb.cn	吉林旅游广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/吉林；playCount=8425
+ximalaya-radio	661	宁波经济广播	3302001002	nbjjgb.cn	宁波经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/浙江；playCount=8351
+ximalaya-radio	2269	安徽综合广播	3400001001	ahzhgb.cn	安徽综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/安徽；playCount=8341
+ximalaya-radio	1600	宝鸡综合广播	6103001001	bjzhgb.cn	宝鸡综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/陕西；playCount=8248
+ximalaya-radio	539	江苏财经广播	3200001010	jscjgb.cn	江苏财经广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/江苏；playCount=8237
+ximalaya-radio	1079	大庆综合广播	2306001001	dqzhgb.cn	大庆综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/本地台/黑龙江；playCount=7965
+ximalaya-radio	732	荆门综合广播	4208001001	jmzhgb.cn	荆门综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=15；枚举地区=全部地区/湖北；playCount=7936
+ximalaya-radio	354	朝阳交通广播	2113001002	zyjtgb.cn	朝阳交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/辽宁；playCount=7779
+ximalaya-radio	491	洛阳综合广播	4103001001	lyzhgb-410300.cn	洛阳综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/河南；playCount=7775
+ximalaya-radio	1251	运城文艺广播	1408001002	ycwygb.cn	运城文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/山西；playCount=7762
+ximalaya-radio	350	盘锦交通文艺广播	2111001003	pjjtwygb.cn	盘锦交通文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/辽宁；playCount=7662
+ximalaya-radio	2116	蚌埠综合广播	3403001001	bbzhgb.cn	蚌埠综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/安徽；playCount=7657
+ximalaya-radio	523	秦皇岛交通广播	1303001003	qhdjtgb.cn	秦皇岛交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河北；playCount=7651
+ximalaya-radio	265	深圳生活广播	4403001004	szshgb-440300.cn	深圳生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=生活台；枚举地区=全部地区/广东；playCount=7399
+ximalaya-radio	541	江苏文艺广播	3200001009	jswygb.cn	江苏文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/江苏；playCount=7328
+ximalaya-radio	707	湖北经济广播	4200001002	hbjjgb.cn	湖北经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/湖北；playCount=7285
+ximalaya-radio	641	温州交通广播	3303001004	wzjtgb.cn	温州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/浙江；playCount=7281
+ximalaya-radio	1489	牡丹江交通广播	2310001002	mdjjtgb.cn	牡丹江交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/本地台/黑龙江；playCount=7012
+ximalaya-radio	505	石家庄交通广播	1301001003	sjzjtgb.cn	石家庄交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河北；playCount=6915
+ximalaya-radio	2251	辽宁生活广播	2100001008	lnshgb.cn	辽宁生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/辽宁；playCount=6882
+ximalaya-radio	1198	清远综合广播	4418001001	qyzhgb.cn	清远综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=15；枚举地区=全部地区/广东；playCount=6881
+ximalaya-radio	515	邯郸交通广播	1304001003	hdjtgb.cn	邯郸交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河北；playCount=6755
+ximalaya-radio	1828	辽阳交通文艺广播	2110001003	lyjtwygb.cn	辽阳交通文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/辽宁；playCount=6590
+ximalaya-radio	618	南昌交通音乐广播	3601001002	ncjtyygb.cn	南昌交通音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江西；playCount=6109
+ximalaya-radio	504	石家庄音乐广播	1301001002	sjzyygb.cn	石家庄音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/河北；playCount=5978
+ximalaya-radio	870	陕西青少广播	6100001006	sxqsgb.cn	陕西青少广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/陕西；playCount=5672
+ximalaya-radio	2328	肇庆综合广播	4412001001	zqzhgb.cn	肇庆综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/广东；playCount=5522
+ximalaya-radio	894	山西农村广播	1400001006	sxncgb.cn	山西农村广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/山西；playCount=5434
+ximalaya-radio	2179	徐州音乐广播	3203001002	xzyygb.cn	徐州音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/江苏；playCount=5366
+ximalaya-radio	365	贵阳综合广播	5201001001	gyzhgb-520100.cn	贵阳综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=新闻台；枚举地区=全部地区/贵州；playCount=5262
+ximalaya-radio	849	潍坊新闻广播	3707001001	wfxwgb.cn	潍坊新闻广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/山东；playCount=5243
+ximalaya-radio	573	苏州生活广播	3205001005	szshgb.cn	苏州生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/江苏；playCount=5151
+ximalaya-radio	139	安徽农村广播	3400001006	ahncgb.cn	安徽农村广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=15；枚举地区=全部地区/安徽；playCount=5101
+ximalaya-radio	603	徐州交通广播	3203001003	xzjtgb-320300.cn	徐州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/江苏；playCount=4841
+ximalaya-radio	493	洛阳音乐广播	4103001002	lyyygb.cn	洛阳音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/河南；playCount=4639
+ximalaya-radio	1726	新疆维吾尔语交通文艺广播	6500001007	xjwweyjtwygb.cn	新疆维吾尔语交通文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/新疆；playCount=4587
+ximalaya-radio	471	郑州经济生活广播	4101001002	zzjjshgb-410100.cn	郑州经济生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/河南；playCount=4443
+ximalaya-radio	684	舟山交通音乐广播	3309001002	zsjtyygb.cn	舟山交通音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/浙江；playCount=4240
+ximalaya-radio	835	东营交通音乐广播	3705001002	dyjtyygb.cn	东营交通音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山东；playCount=4187
+ximalaya-radio	656	湖州交通文艺广播	3305001002	hzjtwygb.cn	湖州交通文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/浙江；playCount=3879
+ximalaya-radio	475	郑州音乐广播	4101001003	zzyygb.cn	郑州音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/河南；playCount=3864
+ximalaya-radio	742	南通生活广播	3206001004	ntshgb.cn	南通生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/江苏；playCount=3841
+ximalaya-radio	151	蚌埠交通文艺广播	3403001002	bbjtwygb.cn	蚌埠交通文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/安徽；playCount=3840
+ximalaya-radio	741	南通交通广播	3206001003	ntjtgb.cn	南通交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江苏；playCount=3637
+ximalaya-radio	826	济宁综合广播	3708001001	jnzhgb.cn	济宁综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/山东；playCount=3563
+ximalaya-radio	387	哈尔滨经济广播	2301001002	hebjjgb.cn	哈尔滨经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/本地台/黑龙江；playCount=3537
+ximalaya-radio	2132	盘锦经济生活广播	2111001002	pjjjshgb.cn	盘锦经济生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/辽宁；playCount=3525
+ximalaya-radio	997	新疆维语综合广播	6500001002	xjwyzhgb.cn	新疆维语综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/新疆；playCount=3407
+ximalaya-radio	529	海南交通广播	4600001004	hnjtgb-460000.cn	海南交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/海南；playCount=3391
+ximalaya-radio	1875	张掖新闻综合广播	6207001001	zyxwzhgb.cn	张掖新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/甘肃；playCount=3160
+ximalaya-radio	80	常州音乐广播	3204001004	czyygb-320400.cn	常州音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/江苏；playCount=3142
+ximalaya-radio	2171	鸡西交通广播	2303001002	jxjtgb.cn	鸡西交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/本地台/黑龙江；playCount=3014
+ximalaya-radio	2300	周口交通广播	4116001002	zkjtgb.cn	周口交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/河南；playCount=3013
+ximalaya-radio	2086	常德综合广播	4307001001	cdzhgb-430700.cn	常德综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/湖南；playCount=2922
+ximalaya-radio	563	无锡经济广播	3202001002	wxjjgb.cn	无锡经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/江苏；playCount=2895
+ximalaya-radio	135	安徽经济广播	3400001002	ahjjgb.cn	安徽经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/安徽；playCount=2883
+ximalaya-radio	522	秦皇岛体育音乐广播	1303001004	qhdtyyygb.cn	秦皇岛体育音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/河北；playCount=2867
+ximalaya-radio	2330	宜昌交通广播	4205001003	ycjtgb-420500.cn	宜昌交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/湖北；playCount=2803
+ximalaya-radio	1563	哈尔滨古典音乐广播	2301001006	hebgdyygb.cn	哈尔滨古典音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/本地台/黑龙江；playCount=2785
+ximalaya-radio	167	芜湖交通经济广播	3402001002	whjtjjgb.cn	芜湖交通经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=经济台；枚举地区=全部地区/安徽；playCount=2697
+ximalaya-radio	880	安康综合广播	6109001001	akzhgb.cn	安康综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/陕西；playCount=2689
+ximalaya-radio	789	福建经济广播	3500001002	fjjjgb.cn	福建经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/福建；playCount=2551
+ximalaya-radio	2362	襄阳综合广播	4206001001	xyzhgb-420600.cn	襄阳综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/湖北；playCount=2484
+ximalaya-radio	1125	邯郸音乐广播	1304001002	hdyygb.cn	邯郸音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/河北；playCount=2450
+ximalaya-radio	303	广西北部湾之声	4500001006	gxbbwzs.cn	广西北部湾之声	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=6；枚举地区=全部地区/广西；playCount=2448
+ximalaya-radio	82	常州交通广播	3204001003	czjtgb-320400.cn	常州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江苏；playCount=2418
+ximalaya-radio	900	晋城综合广播	1405001001	jczhgb.cn	晋城综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/山西；playCount=2345
+ximalaya-radio	1081	大庆音乐广播	2306001003	dqyygb.cn	大庆音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/本地台/黑龙江；playCount=2297
+ximalaya-radio	676	台州交通广播	3310001003	tzjtgb-331000.cn	台州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/浙江；playCount=2289
+ximalaya-radio	683	舟山新闻综合广播	3309001001	zsxwzhgb.cn	舟山新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/浙江；playCount=2219
+ximalaya-radio	808	济宁交通文艺广播	3708001002	jnjtwygb.cn	济宁交通文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山东；playCount=2121
+ximalaya-radio	728	荆州交通广播	4210001002	jzjtgb-421000.cn	荆州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/湖北；playCount=2105
+ximalaya-radio	2277	东营综合广播	3705001001	dyzhgb.cn	东营综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/山东；playCount=2089
+ximalaya-radio	1252	运城综合广播	1408001001	yczhgb.cn	运城综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/山西；playCount=2048
+ximalaya-radio	1250	德阳经济生活广播	5106001002	dyjjshgb.cn	德阳经济生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/四川；playCount=2044
+ximalaya-radio	81	常州经济广播	3204001002	czjjgb.cn	常州经济广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/江苏；playCount=1993
+ximalaya-radio	1504	海口音乐广播	4601001003	hkyygb.cn	海口音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/海南；playCount=1937
+ximalaya-radio	1261	商丘交通广播	4114001002	sqjtgb.cn	商丘交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=1872
+ximalaya-radio	542	江苏健康广播	3200001008	jsjkgb.cn	江苏健康广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/江苏；playCount=1742
+ximalaya-radio	154	滁州综合广播	3411001001	czzhgb-341100.cn	滁州综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/安徽；playCount=1715
+ximalaya-radio	897	晋城交通广播	1405001002	jcjtgb.cn	晋城交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山西；playCount=1713
+ximalaya-radio	480	新乡交通广播	4107001002	xxjtgb.cn	新乡交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=1634
+ximalaya-radio	2074	永州新闻综合广播	4311001001	yzxwzhgb.cn	永州新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/湖南；playCount=1625
+ximalaya-radio	1952	眉山交通音乐广播	5114001002	msjtyygb.cn	眉山交通音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/四川；playCount=1582
+ximalaya-radio	780	凉山综合广播	5134001001	lszhgb-513400.cn	凉山综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/四川；playCount=1533
+ximalaya-radio	1096	巴彦淖尔交通广播	1508001002	bynejtgb.cn	巴彦淖尔交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/内蒙古；playCount=1526
+ximalaya-radio	2170	鸡西综合广播	2303001001	jxzhgb.cn	鸡西综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/本地台/黑龙江；playCount=1525
+ximalaya-radio	2324	梅州综合广播	4414001001	mzzhgb.cn	梅州综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/广东；playCount=1446
+ximalaya-radio	2145	承德交通文艺广播	1308001002	cdjtwygb.cn	承德交通文艺广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河北；playCount=1441
+ximalaya-radio	779	眉山综合广播	5114001001	mszhgb.cn	眉山综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=综合台；枚举地区=全部地区/四川；playCount=1433
+ximalaya-radio	2050	吕梁综合广播	1411001001	llzhgb.cn	吕梁综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/山西；playCount=1433
+ximalaya-radio	1303	江西旅游广播	3600001004	jxlygb.cn	江西旅游广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=7；枚举地区=全部地区/江西；playCount=1420
+ximalaya-radio	530	海南音乐广播	4600001003	hnyygb.cn	海南音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/海南；playCount=1417
+ximalaya-radio	1753	宁夏音乐广播	6400001003	nxyygb.cn	宁夏音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/宁夏；playCount=1413
+ximalaya-radio	2299	营口音乐之声广播	2108001003	ykyyzsgb.cn	营口音乐之声广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/辽宁；playCount=1384
+ximalaya-radio	2193	驻马店交通广播	4117001002	zmdjtgb.cn	驻马店交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=1322
+ximalaya-radio	614	江西财经广播	3600001005	jxcjgb.cn	江西财经广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/江西；playCount=1277
+ximalaya-radio	881	安康交通旅游音乐广播	6109001002	akjtlyyygb.cn	安康交通旅游音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/陕西；playCount=1055
+ximalaya-radio	2053	淮北交通广播	3406001002	hbjtgb.cn	淮北交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/安徽；playCount=1022
+ximalaya-radio	668	台州音乐广播	3310001002	tzyygb.cn	台州音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/浙江；playCount=915
+ximalaya-radio	2358	日照交通生活广播	3711001002	rzjtshgb.cn	日照交通生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山东；playCount=903
+ximalaya-radio	2084	常德交通广播	4307001002	cdjtgb.cn	常德交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/湖南；playCount=895
+ximalaya-radio	2134	延安交通音乐广播	6106001002	yajtyygb.cn	延安交通音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/陕西；playCount=882
+ximalaya-radio	580	泰州交通广播	3212001003	tzjtgb.cn	泰州交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/江苏；playCount=860
+ximalaya-radio	2051	吕梁交通广播	1411001002	lljtgb.cn	吕梁交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山西；playCount=835
+ximalaya-radio	1840	景德镇新闻综合广播	3602001001	jdzxwzhgb.cn	景德镇新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江西；playCount=793
+ximalaya-radio	1091	鄂尔多斯蒙语综合广播	1506001001	eedsmyzhgb.cn	鄂尔多斯蒙语综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/内蒙古；playCount=754
+ximalaya-radio	2365	承德综合广播	1308001001	cdzhgb.cn	承德综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/河北；playCount=728
+ximalaya-radio	2052	淮北综合广播	3406001001	hbzhgb.cn	淮北综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/安徽；playCount=711
+ximalaya-radio	2109	湘潭新闻综合广播	4303001001	xiangtancomprehensivenewschannel.cn	湘潭新闻综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/湖南；playCount=705
+ximalaya-radio	2275	东营生活广播	3705001003	dyshgb.cn	东营生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/山东；playCount=683
+ximalaya-radio	594	盐城交通广播	3209001002	ycjtgb-320900.cn	盐城交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江苏；playCount=640
+ximalaya-radio	2204	毕节交通音乐广播	5205001001	bjjtyygb.cn	毕节交通音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/贵州；playCount=576
+ximalaya-radio	416	娄底综合广播	4313001001	ldzhgb.cn	娄底综合广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/湖南；playCount=480
+ximalaya-radio	2364	承德旅游生活广播	1308001003	cdlyshgb.cn	承德旅游生活广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=7；枚举地区=全部地区/河北；playCount=465
+ximalaya-radio	1174	湘潭交通广播	4303001002	xtjtgb.cn	湘潭交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/湖南；playCount=199
+ximalaya-radio	2246	威海音乐广播	3710001002	whyygb.cn	威海音乐广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山东；playCount=185
+ximalaya-radio	848	威海交通广播	3710001003	whjtgb.cn	威海交通广播	radio	exact	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山东；playCount=162
+ximalaya-radio	58	上海新闻广播	3100001001	stvnewsandgeneral.cn	上海新闻广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=综合台；枚举地区=全部地区/上海；playCount=336198
+ximalaya-radio	538	江苏经典流行音乐	3200001005	jsjdlxyygb.cn	江苏经典流行音乐广播	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/江苏；playCount=230920
+ximalaya-radio	634	FM93浙江交通之声	3300001005	zjjtzs.cn	浙江交通之声	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/浙江；playCount=227839
+ximalaya-radio	494	河北音乐广播	1300001003	hbyygbpd.cn	河北音乐广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/河北；playCount=174340
+ximalaya-radio	498	河北交通广播	1300001001	hbjtgbpd.cn	河北交通广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河北；playCount=64437
+ximalaya-radio	60	上海戏剧曲艺广播	3100001003	shxjqygbpd.cn	上海戏剧曲艺广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=8；枚举地区=全部地区/上海；playCount=40591
+ximalaya-radio	59	上海交通广播电台	3100001002	shjtgbpd.cn	上海交通广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/上海；playCount=35949
+ximalaya-radio	463	河南交通广播	4100001003	hnjtgbpd.cn	河南交通广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=31308
+ximalaya-radio	255	广东广播电视台珠江之声	4400001008	gdzjzs.cn	广东珠江之声	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=综合台；枚举地区=全部地区/广东；playCount=15268
+ximalaya-radio	2172	山西健康之声广播	1400001005	sxjkzs.cn	山西健康之声	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/山西；playCount=12792
+ximalaya-radio	91	京津冀之声	1100001006	bjjjjzs.cn	北京京津冀之声	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=新闻台；枚举地区=全部地区/北京；playCount=8877
+ximalaya-radio	2044	FM92.9德州文艺广播	3714001002	dzwygbpd.cn	德州文艺广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=4；枚举地区=全部地区/山东；playCount=7940
+ximalaya-radio	287	甘肃新闻综合	6200001001	gsxwzhgb.cn	甘肃新闻综合广播	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/甘肃；playCount=7817
+ximalaya-radio	465	河南音乐广播	4100001007	hnyygbpd.cn	河南音乐广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/河南；playCount=7259
+ximalaya-radio	730	十堰综合广播	4203001001	syzhgbpd.cn	十堰综合广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=新闻台；枚举地区=全部地区/湖北；playCount=2955
+ximalaya-radio	856	德州交通音乐广播	3714001003	dzjtyygbpd.cn	德州交通音乐广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山东；playCount=1979
+ximalaya-radio	1549	河南信息广播	4100001005	hnxxgbpd.cn	河南信息广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/河南；playCount=1795
+ximalaya-radio	731	十堰交通音乐广播	4203001002	syjtyygbpd.cn	十堰交通音乐广播频道	radio	alias	自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/湖北；playCount=1513
+ximalaya-radio	966	怀集音乐之声	0000001003		音乐之声	radio	review	候选：yyzs.cn「音乐之声」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/广东；playCount=769045
+ximalaya-radio	56	第一财经广播	3100001008		上海第一财经广播	radio	review	候选：shdycjgb.cn「上海第一财经广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=经济台；枚举地区=全部地区/上海；playCount=377166
+ximalaya-radio	252	广东珠江经济电台	4400001002		广东珠江经济台广播	radio	review	候选：gdzjjjtgb.cn「广东珠江经济台广播」(0.92)。自动匹配 2026-12-05；喜马拉雅分类=经济台；枚举地区=全部地区/广东；playCount=307216
+ximalaya-radio	536	江苏交通广播	3200001004		江苏交通广播网	radio	review	候选：jsjtgbw.cn「江苏交通广播网」(0.89)。自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/江苏；playCount=176537
+ximalaya-radio	792	福建新闻广播	3500001001		福建新闻综合广播	radio	review	候选：fjxwzhgb.cn「福建新闻综合广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/福建；playCount=113720
+ximalaya-radio	64	苏州交通广播	3205001002		苏州交通经济广播	radio	review	候选：szjtjjgb-320500.cn「苏州交通经济广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江苏；playCount=80120
+ximalaya-radio	470	郑州新闻广播	4101001001		郑州新闻综合广播	radio	review	候选：zzxwzhgb.cn「郑州新闻综合广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/河南；playCount=57406
+ximalaya-radio	640	嘉兴交通广播	3304001002		嘉兴交通经济广播	radio	review	候选：jxjtjjgb.cn「嘉兴交通经济广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/浙江；playCount=48195
+ximalaya-radio	1205	怀集音乐之声第二台	0000001003		音乐之声	radio	review	候选：yyzs.cn「音乐之声」(0.62)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/广东；playCount=43316
+ximalaya-radio	967	广东广播电视台文体广播	4400001006		广东文体广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：gdwtgb.cn「广东文体广播」(1.00)；gdwtgb.cn「广东文体广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=2；枚举地区=全部地区/广东；playCount=38066
+ximalaya-radio	264	深圳交通频率	4403001003		深圳交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：szjtgb.cn「深圳交通广播」(1.00)；szjtgb.cn「深圳交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/广东；playCount=31839
+ximalaya-radio	537	江苏音乐广播PlayFM89.7	3200001006		江苏音乐广播	radio	review	候选：jsyygb.cn「江苏音乐广播」(0.67)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/江苏；playCount=31109
+ximalaya-radio	647	FM103.5湖州经济广播	3305001003		湖州经济广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：hzjjgb.cn「湖州经济广播」(1.00)；hzjjgb.cn「湖州经济广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=经济台；枚举地区=全部地区/浙江；playCount=30018
+ximalaya-radio	52	长三角之声	3100001004		上海长三角之声广播频道	radio	review	候选：shzsjzsgbpd.cn「上海长三角之声广播频道」(0.71)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/上海；playCount=21646
+ximalaya-radio	893	山西综合广播FM904	1400001001		山西综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：sxzhgb.cn「山西综合广播」(1.00)；sxzhgb.cn「山西综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/山西；playCount=21510
+ximalaya-radio	799	济南音乐广播Music88.7	3701001004		济南音乐广播	radio	review	候选：jnyygb.cn「济南音乐广播」(0.47)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山东；playCount=19690
+ximalaya-radio	389	哈尔滨广播电视台综合广播	2301001001		哈尔滨综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：hebzhgb.cn「哈尔滨综合广播」(1.00)；hebzhgb.cn「哈尔滨综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/本地台/黑龙江；playCount=19515
+ximalaya-radio	888	太原新闻综合广播	2207001001		松原新闻综合广播	radio	review	候选：syxwzhgb-220700.cn「松原新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/山西；playCount=18077
+ximalaya-radio	543	南京新闻广播	3201001001		南京新闻综合广播	radio	review	候选：njxwzhgb.cn「南京新闻综合广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=15635
+ximalaya-radio	883	FM107太原交通广播	1401001002		太原交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：tyjtgb.cn「太原交通广播」(1.00)；tyjtgb.cn「太原交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山西；playCount=14350
+ximalaya-radio	794	山东音乐频道	3700001006		山东音乐广播	radio	review	候选：sdyygb.cn「山东音乐广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山东；playCount=14015
+ximalaya-radio	97	北京城市广播副中心之声	1100001002		北京城市广播	radio	review	候选：bjcsgb.cn「北京城市广播」(0.62)。自动匹配 2026-12-05；喜马拉雅分类=13；枚举地区=全部地区/北京；playCount=12641
+ximalaya-radio	556	FM93.7无锡新闻综合广播	3202001001		无锡新闻综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：wxxwzhgb.cn「无锡新闻综合广播」(1.00)；wxxwzhgb.cn「无锡新闻综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=12455
+ximalaya-radio	5	文化休闲广播FM946	5101001004		成都文化休闲广播	radio	review	候选：cdwhxxgb.cn「成都文化休闲广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=10；枚举地区=全部地区/四川；playCount=11830
+ximalaya-radio	2235	四川新闻广播FM106.1	5100001005		四川新闻广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：scxwgb.cn「四川新闻广播」(1.00)；scxwgb.cn「四川新闻广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/四川；playCount=11601
+ximalaya-radio	304	广西交通台	4500001005		广西交通广播	radio	review	候选：gxjtgb.cn「广西交通广播」(0.89)。自动匹配 2026-12-05；喜马拉雅分类=交通台；枚举地区=全部地区/广西；playCount=10001
+ximalaya-radio	891	958电台山西经济广播	1400001002		山西经济广播	radio	review	候选：sxjjgb.cn「山西经济广播」(0.73)。自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/山西；playCount=8347
+ximalaya-radio	2039	FM98.5扬州新闻广播	3210001001		扬州新闻广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：yzxwgb.cn「扬州新闻广播」(1.00)；yzxwgb.cn「扬州新闻广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=8160
+ximalaya-radio	675	湖州新闻综合广播	3204001001		常州新闻综合广播	radio	review	候选：czxwzhgb.cn「常州新闻综合广播」(0.83)；fzxwzhgb.cn「抚州新闻综合广播」(0.83)；hubeicomprehensivenewschannel.cn「湖北新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/浙江；playCount=8096
+ximalaya-radio	459	白山交通广播FM95.0	2206001003		白山交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：bsjtgb.cn「白山交通广播」(1.00)；bsjtgb.cn「白山交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/吉林；playCount=7839
+ximalaya-radio	165	芜湖新闻综合广播	4200001001		湖北新闻综合广播	radio	review	候选：hubeicomprehensivenewschannel.cn「湖北新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/安徽；playCount=7545
+ximalaya-radio	636	FM104.5旅游之声	4407001002		江门旅游之声	radio	review	候选：jmlyzs.cn「江门旅游之声」(0.80)；zjlyzs.cn「浙江旅游之声」(0.80)；hsjtlyzsgb.cn「黄山交通旅游之声广播」(0.67)。自动匹配 2026-12-05；喜马拉雅分类=生活台；枚举地区=全部地区/浙江；playCount=7324
+ximalaya-radio	2154	经典音乐广播FM94.8	0000001004		经典音乐广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：jdyygb.cn「经典音乐广播」(1.00)；jdyygb.cn「经典音乐广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山东；playCount=6919
+ximalaya-radio	1114	秦皇岛新闻综合广播	1303001001		秦皇岛综合广播	radio	review	候选：qhdzhgb.cn「秦皇岛综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/河北；playCount=6825
+ximalaya-radio	653	宁波新闻综合广播	6301001001		西宁新闻综合广播	radio	review	候选：xnxwzhgb.cn「西宁新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/浙江；playCount=6804
+ximalaya-radio	2153	烟台综合广播FM101	3706001001		烟台综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：ytzhgb-370600.cn「烟台综合广播」(1.00)；ytzhgb-370600.cn「烟台综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=综合台；枚举地区=全部地区/山东；playCount=6446
+ximalaya-radio	174	FM105.4 滁州旅游交通广播	3411001002		滁州旅游交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：czlyjtgb.cn「滁州旅游交通广播」(1.00)；czlyjtgb.cn「滁州旅游交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/安徽；playCount=5863
+ximalaya-radio	2273	FM95.4海口旅游交通广播	4601001002		海口旅游交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：hklyjtgb.cn「海口旅游交通广播」(1.00)；hklyjtgb.cn「海口旅游交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/海南；playCount=5697
+ximalaya-radio	1371	西安交通旅游广播FM104.3	6101001002		西安交通旅游广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：xajtlygb.cn「西安交通旅游广播」(1.00)；xajtlygb.cn「西安交通旅游广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/陕西；playCount=4986
+ximalaya-radio	2118	阿克苏人民广播电台维吾尔语综合广播	6529001002		阿克苏维语综合广播	radio	review	候选：akswyzhgb.cn「阿克苏维语综合广播」(0.88)；wweygb.cn「维吾尔语广播」(0.62)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/新疆；playCount=4869
+ximalaya-radio	2295	FM93.6绍兴综合广播	3306001001		绍兴综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：sxzhgb-330600.cn「绍兴综合广播」(1.00)；sxzhgb-330600.cn「绍兴综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/浙江；playCount=4849
+ximalaya-radio	1089	鄂尔多斯文体交通广播FM100.8	1506001003		鄂尔多斯文体交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：eedswtjtgb.cn「鄂尔多斯文体交通广播」(1.00)；eedswtjtgb.cn「鄂尔多斯文体交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/内蒙古；playCount=4621
+ximalaya-radio	2016	徐州农村广播FM105	3203001004		徐州农村广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：xzncgb.cn「徐州农村广播」(1.00)；xzncgb.cn「徐州农村广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=15；枚举地区=全部地区/江苏；playCount=4454
+ximalaya-radio	2152	烟台音乐广播FM105.9	3706001002		烟台音乐广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：ytyygb.cn「烟台音乐广播」(1.00)；ytyygb.cn「烟台音乐广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山东；playCount=4330
+ximalaya-radio	283	FM91.6 阳江综合广播	4417001001		阳江综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：yjzhgb.cn「阳江综合广播」(1.00)；yjzhgb.cn「阳江综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/广东；playCount=4270
+ximalaya-radio	766	绵阳交通广播	5107001002		绵阳交通音乐广播	radio	review	候选：myjtyygb.cn「绵阳交通音乐广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/四川；playCount=3996
+ximalaya-radio	2209	喀什广播电视台综合广播	6531001001		喀什综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：kszhgb.cn「喀什综合广播」(1.00)；kszhgb.cn「喀什综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/新疆；playCount=3963
+ximalaya-radio	2135	延安新闻综合广播	4105001001		安阳新闻综合广播	radio	review	候选：ayxwzhgb.cn「安阳新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/陕西；playCount=3900
+ximalaya-radio	79	常州新闻广播	3204001001		常州新闻综合广播	radio	review	候选：czxwzhgb.cn「常州新闻综合广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=3602
+ximalaya-radio	2056	巴彦淖尔新闻综合频率FM107	1508001001		巴彦淖尔综合广播	radio	review	候选：bynezhgb.cn「巴彦淖尔综合广播」(0.86)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/内蒙古；playCount=3597
+ximalaya-radio	2151	烟台交通广播FM103	3706001003		烟台交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：ytjtgb.cn「烟台交通广播」(1.00)；ytjtgb.cn「烟台交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/山东；playCount=3516
+ximalaya-radio	479	南阳交通广播	4113001002		南阳交通音乐广播	radio	review	候选：nyjtyygb.cn「南阳交通音乐广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=3471
+ximalaya-radio	1185	FM98.9衡阳综合广播	4304001001		衡阳综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：hyzhgb.cn「衡阳综合广播」(1.00)；hyzhgb.cn「衡阳综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/湖南；playCount=3413
+ximalaya-radio	672	FM94.1绍兴交通广播	3306001002		绍兴交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：sxjtgb-330600.cn「绍兴交通广播」(1.00)；sxjtgb-330600.cn「绍兴交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/浙江；playCount=3047
+ximalaya-radio	517	FM104.8保定民生广播	1306001002		保定民生广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：bdmsgb.cn「保定民生广播」(1.00)；bdmsgb.cn「保定民生广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河北；playCount=2973
+ximalaya-radio	1984	FM107潍坊交通广播	3707001003		潍坊交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：wfjtgb.cn「潍坊交通广播」(1.00)；wfjtgb.cn「潍坊交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山东；playCount=2772
+ximalaya-radio	1242	南充综合广播FM100.4	5113001001		南充综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：nczhgb-511300.cn「南充综合广播」(1.00)；nczhgb-511300.cn「南充综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=新闻台；枚举地区=全部地区/四川；playCount=2709
+ximalaya-radio	589	FM104镇江综合广播	3211001001		镇江综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：zjzhgb.cn「镇江综合广播」(1.00)；zjzhgb.cn「镇江综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=2702
+ximalaya-radio	2183	FM896如东新闻综合广播	6302001001		海东新闻综合广播	radio	review	候选：hdxwzhgb-630200.cn「海东新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/江苏；playCount=2619
+ximalaya-radio	2236	四川综合广播FM98.1	5100001001		四川综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：sczhgb.cn「四川综合广播」(1.00)；sczhgb.cn「四川综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/四川；playCount=2556
+ximalaya-radio	660	宁波音乐广播私家车986	3302001004		宁波音乐广播	radio	review	候选：nbyygb.cn「宁波音乐广播」(0.57)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/浙江；playCount=2495
+ximalaya-radio	2361	合肥交通广播	3401001003		合肥交通信息广播	radio	review	候选：hfjtxxgb.cn「合肥交通信息广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/安徽；playCount=2399
+ximalaya-radio	353	朝阳新闻综合广播	4105001001		安阳新闻综合广播	radio	review	候选：ayxwzhgb.cn「安阳新闻综合广播」(0.83)；qyxwzhgb.cn「庆阳新闻综合广播」(0.83)；syxwzhgb.cn「沈阳新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/辽宁；playCount=2336
+ximalaya-radio	2117	阿克苏人民广播电台汉语综合广播	6529001001		阿克苏汉语综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：akshyzhgb.cn「阿克苏汉语综合广播」(1.00)；akshyzhgb.cn「阿克苏汉语综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/新疆；playCount=2319
+ximalaya-radio	772	南充交通音乐广播FM91.5	5113001002		南充交通音乐广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：ncjtyygb-511300.cn「南充交通音乐广播」(1.00)；ncjtyygb-511300.cn「南充交通音乐广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/四川；playCount=2166
+ximalaya-radio	1097	FM89.6鄂尔多斯汉语综合广播	1506001002		鄂尔多斯汉语综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：eedshyzhgb.cn「鄂尔多斯汉语综合广播」(1.00)；eedshyzhgb.cn「鄂尔多斯汉语综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/内蒙古；playCount=2059
+ximalaya-radio	2092	陇南广播电视台综合广播	6212001001		陇南综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：lnzhgb-621200.cn「陇南综合广播」(1.00)；lnzhgb-621200.cn「陇南综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/甘肃；playCount=1932
+ximalaya-radio	2027	临汾广播电视台综合广播	1410001001		临汾综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：lfzhgb-141000.cn「临汾综合广播」(1.00)；lfzhgb-141000.cn「临汾综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/山西；playCount=1867
+ximalaya-radio	1913	许昌交通广播FM92.6	4110001002		许昌交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：xcjtgb.cn「许昌交通广播」(1.00)；xcjtgb.cn「许昌交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=1861
+ximalaya-radio	2138	乐山广播电视台综合广播	5111001001		乐山综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：lszhgb-511100.cn「乐山综合广播」(1.00)；lszhgb-511100.cn「乐山综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/四川；playCount=1781
+ximalaya-radio	562	AM1161无锡新闻综合广播	3202001001		无锡新闻综合广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：wxxwzhgb.cn「无锡新闻综合广播」(1.00)；wxxwzhgb.cn「无锡新闻综合广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=1653
+ximalaya-radio	1116	衡水交通广播FM92.5	1311001003		衡水交通评书广播	radio	review	候选：hsjtpsgb.cn「衡水交通评书广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河北；playCount=1648
+ximalaya-radio	659	温州经济生活广播	4101001002		郑州经济生活广播	radio	review	候选：zzjjshgb-410100.cn「郑州经济生活广播」(0.83)；wzjjgb.cn「温州经济广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=11；枚举地区=全部地区/浙江；playCount=1643
+ximalaya-radio	1728	新疆哈萨克语广播	0000001016		哈萨克语广播	radio	review	候选：hskygb.cn「哈萨克语广播」(0.80)。自动匹配 2026-12-05；喜马拉雅分类=方言台；枚举地区=全部地区/新疆；playCount=1590
+ximalaya-radio	682	台州新闻综合广播	3204001001		常州新闻综合广播	radio	review	候选：czxwzhgb.cn「常州新闻综合广播」(0.83)；fzxwzhgb.cn「抚州新闻综合广播」(0.83)；qzxwzhgb.cn「泉州新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/浙江；playCount=1577
+ximalaya-radio	1181	FM101.8衡阳交通经济广播	4304001002		衡阳交通经济广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：hyjtjjgb.cn「衡阳交通经济广播」(1.00)；hyjtjjgb.cn「衡阳交通经济广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/湖南；playCount=1576
+ximalaya-radio	1749	881潍坊音乐之声	0000001003		音乐之声	radio	review	候选：yyzs.cn「音乐之声」(0.62)。自动匹配 2026-12-05；喜马拉雅分类=音乐台；枚举地区=全部地区/山东；playCount=1412
+ximalaya-radio	592	FM96.3镇江文艺广播	3211001002		镇江文艺广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：zjwygb.cn「镇江文艺广播」(1.00)；zjwygb.cn「镇江文艺广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/江苏；playCount=1380
+ximalaya-radio	1445	FM104.1长治交通广播	1404001002		长治交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：zzjtgb.cn「长治交通广播」(1.00)；zzjtgb.cn「长治交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山西；playCount=1372
+ximalaya-radio	744	淮安新闻综合广播	4105001001		安阳新闻综合广播	radio	review	候选：ayxwzhgb.cn「安阳新闻综合广播」(0.83)。自动匹配 2026-12-05；喜马拉雅分类=5；枚举地区=全部地区/江苏；playCount=1319
+ximalaya-radio	1978	安徽旅游高速之声	3400001009		安徽旅游广播	radio	review	候选：ahlygb.cn「安徽旅游广播」(0.67)。自动匹配 2026-12-05；喜马拉雅分类=7；枚举地区=全部地区/安徽；playCount=1255
+ximalaya-radio	2139	乐山广播电视台音乐交通广播	5111001002		乐山音乐交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：lsyyjtgb.cn「乐山音乐交通广播」(1.00)；lsyyjtgb.cn「乐山音乐交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/四川；playCount=1230
+ximalaya-radio	2199	衡水综合广播衡水之声	1311001001		衡水综合广播	radio	review	候选：hszhgb.cn「衡水综合广播」(0.67)。自动匹配 2026-12-05；喜马拉雅分类=12；枚举地区=全部地区/河北；playCount=1217
+ximalaya-radio	2028	临汾广播电视台交通文艺广播	1410001002		临汾交通文艺广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：lfjtwygb.cn「临汾交通文艺广播」(1.00)；lfjtwygb.cn「临汾交通文艺广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/山西；playCount=980
+ximalaya-radio	2029	临汾广播电视台音乐广播	1410001003		临汾音乐广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：lfyygb.cn「临汾音乐广播」(1.00)；lfyygb.cn「临汾音乐广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山西；playCount=958
+ximalaya-radio	2041	长治FM98.0都市音乐之声	0000001003		音乐之声	radio	review	候选：yyzs.cn「音乐之声」(0.44)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/山西；playCount=888
+ximalaya-radio	1434	恩施电台交通音乐频率 FM94	4228001002		恩施交通音乐广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：esjtyygb.cn「恩施交通音乐广播」(1.00)；esjtyygb.cn「恩施交通音乐广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/湖北；playCount=722
+ximalaya-radio	588	FM88.8镇江交通广播	3211001003		镇江交通广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：zjjtgb.cn「镇江交通广播」(1.00)；zjjtgb.cn「镇江交通广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/江苏；playCount=689
+ximalaya-radio	2286	衢州交通音乐频率	3308001002		衢州交通音乐广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：qzjtyygb.cn「衢州交通音乐广播」(1.00)；qzjtyygb.cn「衢州交通音乐广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/浙江；playCount=665
+ximalaya-radio	2237	四川广播电视台民族频率	5100001002		四川民族广播	radio	review	歧义：多个规范频道同名/同别名，不采信。候选：scmzgb.cn「四川民族广播」(1.00)；scmzgb.cn「四川民族广播」(1.00)。自动匹配 2026-12-05；喜马拉雅分类=14；枚举地区=全部地区/四川；playCount=572
+ximalaya-radio	1272	漯河交通广播（FM106.7）	4111001002		漯河交通广播	radio	review	候选：thjtgb.cn「漯河交通广播」(0.53)。自动匹配 2026-12-05；喜马拉雅分类=1；枚举地区=全部地区/河南；playCount=535

@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: radio-cn
+name: 云听（中央广播电视总台）
+channel_tier: official
+origin: broadcaster
+adapter: null
+url: "https://www.radio.cn/"
+days: 0
+coverage: "0"
+priority: 3
+status: pending
+license: 版权归总台
+probe: null
+note: Web 只有落地页，须 App 逆向；与 cnr.cn 价值重叠
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在 data/probe/20261204/cors-probe.json）

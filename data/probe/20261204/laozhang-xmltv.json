@@ -1,0 +1,46 @@
+{
+  "feed_id": "laozhang-xmltv",
+  "name": "51zmt 老张 EPG",
+  "channel_tier": "community",
+  "origin": "aggregator",
+  "days": 7,
+  "status": "candidate",
+  "license": "无声明",
+  "note": "社区镜像，底层聚合站数据",
+  "probe": {
+    "http": 200,
+    "contentType": "application/gzip",
+    "bytes": 1040223,
+    "seconds": 4.84,
+    "channels": 100,
+    "channelsWithProgrammes": 100,
+    "programmes": 7033,
+    "dayCount": 2,
+    "days": {
+      "2026-12-04": 3543,
+      "2026-12-05": 3490
+    },
+    "fields": [
+      "title"
+    ],
+    "sample": [
+      [
+        "1",
+        "20261204005200 +0800",
+        "今日说法-2026-221"
+      ],
+      [
+        "1",
+        "20261204012200 +0800",
+        "生活早参考-特别节目(生活圈)2026-"
+      ],
+      [
+        "1",
+        "20261204020400 +0800",
+        "晚间新闻"
+      ]
+    ]
+  },
+  "ok": true,
+  "elapsed": 4.86
+}

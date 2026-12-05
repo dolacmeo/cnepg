@@ -1,0 +1,94 @@
+{
+  "schema": "cnepg/probe/render/v1",
+  "probedAt": "2026-12-05",
+  "purpose": "COV-05 渲染型源：用 Playwright 渲染省级台官网节目表页，确认节目表在渲染后的 DOM 中可取，并找出页面自己的数据层",
+  "method": "playwright 1.63.0（本机 %LOCALAPPDATA%/ms-playwright chromium-1243，headless，UA=桌面 Chrome 126，locale zh-CN）；静态 HTML 用 urllib + 同 UA 取；时间串 = 正则 (?[01]?\\d|2[0-4]):[0-5]\\d 的命中数；XHR 为渲染期间 resource_type in (xhr, fetch) 的请求；CORS = 带 Origin 头请求后读 Access-Control-Allow-Origin",
+  "sites": [
+    {
+      "site": "广东",
+      "feed_id": "gdtv-cn",
+      "page": "https://epg.gdtv.cn/?c={id}&d={YYYY-MM-DD}",
+      "http": 200,
+      "title": "电视：广东卫视 - 节目表 | 广东广播电视台",
+      "timeStrings": {
+        "static": 4,
+        "rendered": 37
+      },
+      "renderedDom": "#epgtxt1 / #epgtxt2 下 <li>：<div class=\"timespan\">HH:MM</div> + <div class=\"epgspan\">标题</div>（正在播出的 li.islive 用 .timespannow）；只有开始时间",
+      "dataLayer": {
+        "channelList": "https://epg.gdtv.cn/f/1.xml（<channel id> 14 个，<cdate> = 最新可得日）",
+        "programme": "https://epg.gdtv.cn/f/{c}/{YYYY-MM-DD}.xml（<content time1 time2> 秒级时间戳 + CDATA 标题）；超出可得日期返回 502"
+      },
+      "cors": null,
+      "decision": "接入 gdtv-cn：直接取 XML（不渲染）；runtime.no_data_statuses=\"502\""
+    },
+    {
+      "site": "河北",
+      "feed_id": "hebtv-cn",
+      "page": "https://www.hebtv.com/2/2gfwz/jmb/index.shtml",
+      "http": 200,
+      "title": "节目单",
+      "timeStrings": {
+        "static": 0,
+        "rendered": 62
+      },
+      "renderedDom": ".program_list ul.ul_left > li：<span>HH:MM</span>--<span>HH:MM</span><p>标题</p>；频道 .program_left li.tv_li[data-id]（462 河北卫视 / 114 经济生活 / 118 农民频道 / 62 河北都市 / 334 河北影视剧 / 70 少儿科教 / 338 河北公共）；日期 .program_data li[data-date]（相对当天 -3..+3）",
+      "dataLayer": {
+        "xhr": "POST https://api.cmc.hebrts.cn/appapi/api/content/get-live-info（body 含 sourceId + App 租户参数，响应 result.data 按日期分组的 startDateTime / endDateTime / name）",
+        "policy": "不直接调用 App 接口，只渲染公开页面并点击频道 / 日期"
+      },
+      "cors": "www.hebtv.com",
+      "decision": "接入 hebtv-cn：runtime.render: true + render_click（先点频道 {key}，再点日期 {offset}），一个频道日一次渲染"
+    },
+    {
+      "site": "山西",
+      "feed_id": "sxrtv-cn",
+      "page": "https://www.sxrtv.com/tv/",
+      "http": 200,
+      "title": "看电视-山西网络广播电视台",
+      "timeStrings": {
+        "static": 0,
+        "rendered": 13
+      },
+      "renderedDom": "#lists 下 <li c=.. t=..>：<span class=\"program-name\" title> + <span class=\"program-time\">HH:MM</span>（仅当天）；频道 .channels-list li.channel-item[d=SXTV1..SXTV6]；页面同时拉起直播流（.m3u8 / .ts，渲染时已拦截 2 个媒体请求）",
+      "dataLayer": {
+        "programme": "静态 JSONP https://apphhplushttps.sxrtv.com/epg/{d}.json（liveList.jsonpCallback([...])，name / start_time / end_time，约一个月）"
+      },
+      "cors": "*",
+      "decision": "接入 sxrtv-cn：parse.jsonp 剥壳 + json-path（不渲染）；CORS *，网页客户端可直连"
+    },
+    {
+      "site": "宁夏",
+      "feed_id": null,
+      "page": "https://www.nxtv.com.cn/ 与 https://www.nxtv.cn/19/19kds/dsp/index.shtml",
+      "http": 200,
+      "title": "宁夏网络广播电视台 / 宁夏卫视频道_宁夏网络广播电视台",
+      "timeStrings": {
+        "static": 0,
+        "rendered": 0
+      },
+      "renderedDom": null,
+      "dataLayer": null,
+      "cors": null,
+      "decision": "上游没有节目表：首页与频道页渲染后均 0 个时间串，猜路径 /19/19kds/jmb/ 为 404（页面提示「更多资讯下载黄河云视客户端」）；不造"
+    },
+    {
+      "site": "央视",
+      "feed_id": "cntv-zh",
+      "page": "https://tv.cctv.cn/epg/",
+      "http": 200,
+      "title": "节目单_CCTV节目官网_央视网",
+      "timeStrings": {
+        "static": 7,
+        "rendered": 43
+      },
+      "renderedDom": null,
+      "dataLayer": {
+        "xhr": "zy.api.cntv.cn/epg/getEpgInfoByChannelNew（与已接入的 cntv-zh 规则所用 api.cntv.cn 接口一致，见 §28.3）"
+      },
+      "cors": null,
+      "decision": "不重复接入：数据层与 cntv-zh 相同，无新增频道"
+    }
+  ],
+  "conclusion": "5 个目标页里 4 个的节目表只在渲染后的 DOM 中；但其中广东、山西的页面数据层是静态 XML / JSONP（页面 JS 自己去取），所以只有河北需要真正的渲染（render: true + 点击频道 / 日期）。宁夏官网没有节目表，央视与已接入接口相同。"
+}

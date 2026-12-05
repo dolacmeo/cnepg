@@ -1,0 +1,67 @@
+{
+  "schema": "cnepg/window/v1",
+  "timezone": "Asia/Shanghai",
+  "runs": ["03:30", "11:30"],
+  "runSemantics": {
+    "03:30": "补全 D-1：此时上游对 D-1 的回补最全，用于生成 D-1 的修正版",
+    "11:30": "刷新 D：更新当日午后与晚间档"
+  },
+  "D": {
+    "definition": "运行开始时刻在 timezone 下的本地日期（YYYY-MM-DD）",
+    "example": "2026-12-04T03:30:00+08:00 启动 → D=2026-12-04"
+  },
+  "archiveWindow": {
+    "days": ["D-1", "D"],
+    "offsets": [-1, 0],
+    "rule": "归档与修正只锚定这两天；其他日期不进 bundle 的归档区"
+  },
+  "fetchDays": {
+    "mode": "upstream",
+    "min": 2,
+    "max": 7,
+    "rule": "采集天数随上游可得（3–7 天），不强求；上游只给 1 天就只采 1 天，不插值"
+  },
+  "fullCoverage": {
+    "registry": "cnrtinfos dist/cnrtinfos.json 的 channels 全集",
+    "attempt": "对每个规范频道逐一尝试所有 status=pilot 且 channel_tier 允许的源",
+    "noData": "记入 coverage.uncovered，不算失败"
+  },
+  "bundle": {
+    "root": "dist/bundle/<D>/",
+    "files": {
+      "manifest.json": "窗口、来源、覆盖、校验和、schema 版本、许可标注、revisions",
+      "guide-d1.xml.gz": "仅 D-1 的 XMLTV（gzip）",
+      "guide-d0.xml.gz": "仅 D 的 XMLTV（gzip）",
+      "site/": "仅窗口内日期的 d/ 分片 + ch/ + 窗口版 index.json（含 now/next）",
+      "coverage.json": "attempted / mapped / withData / bySource / uncovered 清单",
+      "corrections.json": "相对上一版已归档 bundle 的差异；首版为空数组",
+      "checksums.json": "bundle 内全部文件的 sha256"
+    }
+  },
+  "faces": {
+    "rule": "D-02：公开 bundle 只含 publishable 源；其余写本地 dist/collection/<D>/（gitignore，不归档、不部署）",
+    "publishableTiers": ["official", "community-authorized", "community-unlicensed", "commercial"],
+    "sourceTier": {
+      "cntv-zh": "official", "cnr-cn": "official", "csztv-cn": "official",
+      "cnrtv-cn": "community-unlicensed", "tvmao-zh": "commercial", "tvsou-zh": "commercial",
+      "kuke31-xmltv": "community-unlicensed", "ximalaya-radio": "commercial",
+      "gdtv-cn": "official", "hebtv-cn": "official", "sxrtv-cn": "official",
+      "rthk-hk": "official", "pts-tw": "official", "cts-tw": "official", "tvb-hk": "official", "mytvsuper-hk": "official"
+    },
+    "overrides": {}
+  },
+  "idempotency": {
+    "rule": "同一 D、同一上游输入，连跑两次除 manifest.generatedAt 外字节一致",
+    "json": "sort_keys=true, ensure_ascii=false, separators=(',', ':')",
+    "gzip": "mtime=0, filename 为空",
+    "ordering": "所有清单按 channel_id 升序；programmes 按 start 升序"
+  },
+  "retention": {
+    "local": { "dist/bundle": "保留 30 天", "site/": "只保留窗口 + 展示天数" },
+    "archive": { "rollingDays": 7, "monthly": "按月封存，不删" }
+  },
+  "fallback": {
+    "consecutiveFailures": 2,
+    "rule": "连续 2 次失败则用上一版归档 bundle 出站，不让站点开天窗"
+  }
+}

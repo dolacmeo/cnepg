@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 3 * * *"   # UTC 03:30 = 北京 11:30，对应本机第二轨；本机为主、此处为兜底（D-01）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  connectivity:
+    # G2-14：海外 runner 访问国内源的连通性预实验，结论写进 job summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe upstream sources
+        run: |
+          set +e
+          {
+            for u in "https://api.cntv.cn/epg/getEpgInfoByChannelNew?serviceId=tvcctv&c=cctv1&d=$(date -u +%Y%m%d)" \
+                     "https://m.tvmao.com/program/CCTV-CCTV1" \
+                     "https://cnrtv.cn/media1.html" \
+                     "https://www.cnr.cn/jmb/"; do
+              t=$(date +%s.%N)
+              code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 -A "Mozilla/5.0" "$u")
+              e=$(date +%s.%N)
+              printf "%s\t%s\t%.1fs\n" "$code" "$u" "$(echo "$e - $t" | bc)"
+            done
+          } | tee probe.tsv
+          {
+            echo "## G2-14 connectivity probe"
+            echo "| HTTP | URL | time |"
+            echo "|---|---|---|"
+            awk -F'\t' '{printf "| %s | %s | %s |\n", $1, $2, $3}' probe.tsv
+            echo
+            echo "判定：api.cntv.cn 非 200 → Actions 只做校验不做采集（D-01 结论）"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Static compile
+        run: python -m compileall -q scripts
+      - name: Unit tests
+        run: |
+          python scripts/test_check_quality.py
+          [ -f scripts/test_merge_sources.py ] && python scripts/test_merge_sources.py || true
+          python scripts/test_build_period_release.py   # 标签体系 / 周期合并 / 清理规则 / 布局还原（离线）
+      - name: Redline scan (G1-11)
+        run: python scripts/scan_redline.py

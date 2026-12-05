@@ -1,0 +1,38 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: cntv-zh
+adapter: null
+note: "json-path 取数。接口按 site_id × 日期返回 data.<site_id>.list[]，startTime / endTime 为秒级时间戳，title 为标题；采 D..D+2 共 3 天，87 条映射。"
+mapping:
+  method: manual
+  file: rules/upstream-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+  where:
+    feed_id: cntv-zh
+requests:
+  url: "https://api.cntv.cn/epg/getEpgInfoByChannelNew?serviceId=tvcctv&c={key}&d={date}"
+  per: channel-day
+  days: 3
+  date_format: "%Y%m%d"
+parse:
+  type: json-path
+  items: "data.{key}.list[]"
+time:
+  mode: absolute
+  zone: "+08:00"
+  unit: s
+  start: startTime
+  end: endTime
+fields:
+  title: title
+  desc: null
+  category: null
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  cache_ttl: 21600
+  throttleMs: 150
+  retries: 3
+  breaker: 5

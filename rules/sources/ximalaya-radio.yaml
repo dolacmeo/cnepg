@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: ximalaya-radio
+name: 喜马拉雅 FM
+channel_tier: commercial
+origin: aggregator
+adapter: json-path
+url: "https://live.ximalaya.com/live-web/v1/getProgramSchedules?radioId={key}&device=ios"
+days: 3
+coverage: "枚举 511 台 / 映射 206（exact 188 + alias 18）/ 出片 196 频道 10,566 档 / 新增 38"
+priority: 9
+status: pilot
+license: 无开放许可
+probe: ximalaya-radio.json
+note: "昨/今/明三桶，约 14 档/日；radioId 枚举自网页版电台页的列表接口（规则层 parse.days 多日桶）；目录不含央广频率；与站点时间轴同起点标题一致率 36.7%，只作末位补位与成源"
+runtime:
+  cors: false
+  render: false
+  throttleMs: 300
+  corsNote: "2026-12-04 探测 HTTP 200，无 ACAO 头"

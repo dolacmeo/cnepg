@@ -1,0 +1,9 @@
+# cnepg 上游频道映射：sxrtv-cn（山西网络广播电视台 sxrtv.com/tv/ 官方节目单）。
+# 上游键 = 频道项的 d 属性（https://apphhplushttps.sxrtv.com/epg/<d>.json 的文件名）。规则见 rules/rules/sxrtv-cn.yaml；探测记录 data/probe/20261205/render-probe.json。
+# feed_id	upstream_id	upstream_name	local_number	local_id	local_name	media_type	evidence	note
+sxrtv-cn	SXTV1	山西卫视		shanxitv.cn	山西卫视	tv	manual	名称一致
+sxrtv-cn	SXTV2	黄河电视台		sxhhdstpd.cn	山西黄河电视台频道	tv	synonym	规范别名「黄河电视台」
+sxrtv-cn	SXTV3	山西经济与科技		sxjjykjpd.cn	山西经济与科技频道	tv	synonym	官网简称 = 规范名去掉「频道」
+sxrtv-cn	SXTV4	山西影视		shanxifilmandvideochannel.cn	山西影视频道	tv	synonym	同上
+sxrtv-cn	SXTV5	山西社会与法治		sxshyfzpd.cn	山西社会与法治频道	tv	synonym	同上
+sxrtv-cn	SXTV6	山西文体生活		sxwtshpd.cn	山西文体生活频道	tv	synonym	同上

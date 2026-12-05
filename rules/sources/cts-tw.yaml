@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: cts-tw
+name: 华视 CTS
+channel_tier: official
+origin: broadcaster
+adapter: cts
+url: "https://www.cts.com.tw/schedule"
+days: 7
+coverage: 华视主频等
+priority: 2
+status: pilot
+license: 版权归华视
+probe: cts-tw.json
+note: Nuxt payload 内嵌，含集数/简介/分级
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在 data/probe/20261204/cors-probe.json）

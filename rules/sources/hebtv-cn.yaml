@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261205/render-probe.json（COV-05）。
+feed_id: hebtv-cn
+name: 河北广播电视台（hebtv.com 官方节目单，渲染型）
+channel_tier: official
+origin: broadcaster
+adapter: null
+url: "https://www.hebtv.com/2/2gfwz/jmb/index.shtml"
+days: 7
+coverage: "省级 7 个频道中 5 个映射到规范；页面只给当天前后 3 天，一个频道日一次渲染"
+priority: 2
+status: pilot
+license: "版权归河北广播电视台；接口未见开放许可"
+probe: "20261205/render-probe.json"
+note: "COV-05 首个 render: true 源：静态 HTML 无节目表，Playwright 渲染并点击频道 / 日期后取 DOM；需要本机 playwright + chromium"
+runtime:
+  cors: false
+  render: true
+  throttleMs: 600
+  corsNote: "2026-12-05 探测 HTTP 200，Access-Control-Allow-Origin 非通配（不回显请求 Origin），网页客户端不能直连"

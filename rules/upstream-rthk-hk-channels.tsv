@@ -1,0 +1,19 @@
+# cnepg 上游频道映射：rthk-hk（香港电台 RTHK 官方节目表，JSON result[] 的 name 字段）。
+# 页面 https://www.rthk.hk/timetable/main_timetable/{YYYYMMDD}；规则见 rules/rules/rthk-hk.yaml。
+# name 为锚点 dist/cnrtinfos.json 的繁体频道名（region.province=香港），name_hans 为对应简体；local_id 为 cnrtinfos channel_id。
+# evidence：key=上游键与频道号一一对应（dtt31 = 港台电视 31 的 DTT 频道号；radio1..5 = RTHK 第一至第五台；pth = Putonghua 普通话台）；
+#           title-confirmed=上游键无别名，按排除法映射后经节目标题证实（2026-12-05）。
+# feed_id	upstream_id	name	name_hans	local_number	local_id	local_name	media_type	evidence	note
+rthk-hk	dtt31	港台電視31	港台电视31	8100000008	rthk31.cn	港台電視31	tv	key	short_eng_name=TV 31
+rthk-hk	dtt32	港台電視32	港台电视32	8100000009	rthk32.cn	港台電視32	tv	key	short_eng_name=TV 32
+rthk-hk	dtt33	港台電視33	港台电视33	8100000010	rthk33.cn	港台電視33	tv	key	short_eng_name=TV 33
+rthk-hk	dtt34	港台電視34	港台电视34	8100000011	rthk34.cn	港台電視34	tv	key	short_eng_name=TV 34
+rthk-hk	dtt35	港台電視35	港台电视35	8100000012	rthk35.cn	港台電視35	tv	key	short_eng_name=TV 35
+rthk-hk	radio1	第一台	第一台	8100001010	rthkradio1.cn	第一台	radio	key	short_eng_name=Radio 1
+rthk-hk	radio2	第二台	第二台	8100001012	rthkradio2.cn	第二台	radio	key	short_eng_name=Radio 2
+rthk-hk	radio3	第三台	第三台	8100001011	rthkradio3.cn	第三台	radio	key	short_eng_name=Radio 3
+rthk-hk	radio4	第四台	第四台	8100001014	rthkradio4.cn	第四台	radio	key	short_eng_name=Radio 4
+rthk-hk	radio5	第五台	第五台	8100001013	rthkradio5.cn	第五台	radio	key	short_eng_name=Radio 5
+rthk-hk	pth	普通話台	普通话台	8100001007	rthkputonghua.cn	普通話台	radio	key	short_eng_name=Putonghua
+rthk-hk	radiocnrhk	港聲	港声	8100001008	rthkgs.cn	港聲	radio	title-confirmed	上游键 CNR/HK；节目标题「轉播中央人民廣播電台香港之聲」证实=港聲；每日仅 2 档（00:00-06:00 / 06:00-00:00）
+rthk-hk	radiocmgrgb	灣聲	湾声	8100001009	rthkws.cn	灣聲	radio	title-confirmed	上游键 CMG/RGB；节目标题「轉播中央廣播電視總台粵港澳大灣區之聲」证实=灣聲；每日仅 2 档

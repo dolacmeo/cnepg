@@ -1,0 +1,49 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: tvmao-zh
+adapter: null
+note: "html-regex 取数。m.tvmao.com/<slug>-w<N>.html 一页一天（w1=周一 … w7=周日，w8 起为下周）；行 li.epg-row，data-time / data-endtime（可缺省，缺省 +30 分钟），标题取 a[title] 并去空白。商业源，只进收集面。tls_verify=false 与 scripts/adapters/tvmao_tv.py 一致（上游证书链在本机校验失败），核实后应改回 true。"
+mapping:
+  method: manual
+  file: rules/upstream-tvmao-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+  first_wins: true
+requests:
+  url: "https://m.tvmao.com/{key}-w{week}.html"
+  per: channel-day
+  days: 7
+  week_index: iso
+parse:
+  type: html-regex
+  row:
+    regex: '<li class="epg-row">(.*?)</li>'
+    flags: S
+time:
+  mode: cross-day
+  zone: "+08:00"
+  anchor: request
+  start:
+    regex: 'data-time="(\d{1,2}:\d{2})"'
+  end:
+    regex: 'data-endtime="(\d{1,2}:\d{2})"'
+    optional: true
+  missing_end: "+30m"
+fields:
+  title:
+    regex: '<span class="epg-row-link">.*?<a[^>]*title="([^"]*)"'
+    flags: S
+    clean: remove-ws
+  desc: null
+  category: null
+merge:
+  priority: 3
+  publishable: false
+runtime:
+  cache_ttl: 86400
+  throttleMs: 150
+  retries: 3
+  breaker: 5
+  headers:
+    Referer: "https://m.tvmao.com/"
+  tls_verify: false

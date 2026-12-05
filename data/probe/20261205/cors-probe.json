@@ -1,0 +1,283 @@
+{
+ "date": "2026-12-05",
+ "origin": "https://dolacmeo.github.io",
+ "browserFetchable": [
+  "cntv-zh",
+  "hebtv-cn",
+  "hoy-hk",
+  "qtfm-radio",
+  "tvb-hk"
+ ],
+ "rows": [
+  {
+   "feed": "cnr-cn",
+   "url": "https://www.cnr.cn/jmb/",
+   "direct": {
+    "status": 200,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 200,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "cnrtv-cn",
+   "url": "https://cnrtv.cn/epg<N>.html",
+   "direct": {
+    "status": 404,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 404,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "cntv-zh",
+   "url": "https://api.cntv.cn/epg/getEpgInfoByChannelNew",
+   "direct": {
+    "status": 200,
+    "acao": "*"
+   },
+   "viaProxy": null,
+   "cors": true,
+   "acao": "*",
+   "browser": "direct"
+  },
+  {
+   "feed": "csztv-cn",
+   "url": "https://www.csztv.cn/dspd/jmsjb/index.shtml",
+   "direct": {
+    "status": 200,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 200,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "cts-tw",
+   "url": "https://www.cts.com.tw/schedule",
+   "direct": {
+    "status": null,
+    "error": "URLError"
+   },
+   "viaProxy": {
+    "status": 200,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "gdtv-cn",
+   "url": "https://epg.gdtv.cn/f/cctv1/20261205.xml",
+   "direct": {
+    "status": 502,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 502,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "hebtv-cn",
+   "url": "https://www.hebtv.com/2/2gfwz/jmb/index.shtml",
+   "direct": {
+    "status": 200,
+    "acao": "www.hebtv.com"
+   },
+   "viaProxy": null,
+   "cors": true,
+   "acao": "www.hebtv.com",
+   "browser": "direct"
+  },
+  {
+   "feed": "hndt-cn",
+   "url": "https://pubmod.hntv.tv/program/getAuth/live/class/program/1",
+   "direct": {
+    "status": 403,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 403,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "hoy-hk",
+   "url": "https://epg-file.hoy.tv/hoy/OTTJ20261205.xml",
+   "direct": {
+    "status": 403,
+    "acao": "*"
+   },
+   "viaProxy": null,
+   "cors": true,
+   "acao": "*",
+   "browser": "direct"
+  },
+  {
+   "feed": "iptv-org-config",
+   "url": "https://github.com/iptv-org/epg",
+   "direct": {
+    "status": null,
+    "error": "URLError"
+   },
+   "viaProxy": {
+    "status": 200,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "kuke31-xmltv",
+   "url": "https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz",
+   "direct": {
+    "status": null,
+    "error": "TimeoutError"
+   },
+   "viaProxy": {
+    "status": 200,
+    "acao": "*"
+   },
+   "cors": true,
+   "acao": "*",
+   "browser": "proxy-only-upstream-sends-cors"
+  },
+  {
+   "feed": "mytvsuper-hk",
+   "url": "https://content-api.mytvsuper.com/v1/epg?network_code=J&from=2026-12-05&to=2026-12-05",
+   "direct": {
+    "status": 200,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 200,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "pts-tw",
+   "url": "https://schedule.pts.org.tw/",
+   "direct": {
+    "status": null,
+    "error": "URLError"
+   },
+   "viaProxy": {
+    "status": null,
+    "error": "URLError"
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "qtfm-radio",
+   "url": "https://m.qtfm.cn/channels/<id>/",
+   "direct": {
+    "status": 200,
+    "acao": "https://dolacmeo.github.io"
+   },
+   "viaProxy": null,
+   "cors": true,
+   "acao": "https://dolacmeo.github.io",
+   "browser": "direct"
+  },
+  {
+   "feed": "rthk-hk",
+   "url": "https://www.rthk.hk/timetable/main_timetable/20261205",
+   "direct": {
+    "status": null,
+    "error": "URLError"
+   },
+   "viaProxy": {
+    "status": 200,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "sxrtv-cn",
+   "url": "https://apphhplushttps.sxrtv.com/epg/cctv1.json",
+   "direct": {
+    "status": 404,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 404,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "tvb-hk",
+   "url": "https://programme.tvb.com/api/schedule?input_date=20261205&network_code=J",
+   "direct": {
+    "status": 200,
+    "acao": "*"
+   },
+   "viaProxy": null,
+   "cors": true,
+   "acao": "*",
+   "browser": "direct"
+  },
+  {
+   "feed": "tvmao-zh",
+   "url": "https://m.tvmao.com/<slug>-w1.html",
+   "direct": {
+    "status": 400,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 400,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  },
+  {
+   "feed": "ximalaya-radio",
+   "url": "https://live.ximalaya.com/live-web/v1/getProgramSchedules?radioId=cctv1&device=ios",
+   "direct": {
+    "status": 403,
+    "acao": null
+   },
+   "viaProxy": {
+    "status": 403,
+    "acao": null
+   },
+   "cors": false,
+   "acao": null,
+   "browser": "blocked"
+  }
+ ]
+}

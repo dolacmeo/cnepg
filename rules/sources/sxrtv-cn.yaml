@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261205/render-probe.json（COV-05）。
+feed_id: sxrtv-cn
+name: 山西网络广播电视台（sxrtv.com 官方节目单）
+channel_tier: official
+origin: broadcaster
+adapter: null
+url: "https://apphhplushttps.sxrtv.com/epg/{key}.json"
+days: 7
+coverage: "省级 6 个频道（SXTV1..SXTV6）全部映射到规范；每频道一次返回约一个月"
+priority: 2
+status: pilot
+license: "版权归山西广播电视台；接口未见开放许可"
+probe: "20261205/render-probe.json"
+note: "页面 JS 渲染（liveList）但数据层是静态 JSONP，规则剥壳后按 json-path 取；CORS *，可被网页客户端直连"
+runtime:
+  cors: true
+  render: false
+  throttleMs: 600
+  corsNote: "2026-12-05 探测 HTTP 200，Access-Control-Allow-Origin: *"

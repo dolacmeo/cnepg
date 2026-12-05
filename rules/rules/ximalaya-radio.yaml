@@ -1,0 +1,39 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: ximalaya-radio
+adapter: null
+note: "json-path 取数，多日桶（parse.days）。live.ximalaya.com/live-web/v1/getProgramSchedules?radioId={key}&device=ios 一次返回昨日 / 今日 / 明日三桶（yesterdaySchedules / todaySchedules / tomorrowSchedules，每桶约 14 档），startTime / endTime 为 HH:MM（首档可能写作 24:00，按 wrap_hours 归锚点日 00:00）；只取 programName / startTime / endTime，listenBackUrl 等播放地址不取、不落盘。radioId 映射见 rules/upstream-ximalaya-channels.tsv（scripts/gen_ximalaya_map.py 生成：枚举自网页版电台页的列表接口，只采信 exact / alias，review 行 local_id 留空不参与）。桶的「今日」以上游服务器当天为准，运行 D 须为当天（缓存 6 小时）。商业聚合源、无开放许可：只进收集面；排在 cnrtv-cn（8）之后，只在其他源没有的频道 / 日期成源或在缺口里补位。"
+mapping:
+  method: manual
+  file: rules/upstream-ximalaya-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://live.ximalaya.com/live-web/v1/getProgramSchedules?radioId={key}&device=ios"
+  per: channel
+parse:
+  type: json-path
+  items: "result.{day}[]"
+  days:
+    yesterdaySchedules: -1
+    todaySchedules: 0
+    tomorrowSchedules: 1
+time:
+  mode: cross-day
+  zone: "+08:00"
+  wrap_hours: true
+  drop_zero_length: true
+  start: startTime
+  end: endTime
+fields:
+  title: programName
+  desc: null
+  category: null
+merge:
+  priority: 9
+  publishable: false
+runtime:
+  cache_ttl: 21600
+  throttleMs: 300
+  retries: 3
+  breaker: 5

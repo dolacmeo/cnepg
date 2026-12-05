@@ -1,0 +1,43 @@
+{
+  "feed_id": "qtfm-radio",
+  "name": "蜻蜓FM 单台页",
+  "channel_tier": "commercial",
+  "origin": "aggregator",
+  "days": 1,
+  "status": "candidate",
+  "license": "无声明",
+  "note": "广播 EPG 首个候选",
+  "probe": {
+    "http": 200,
+    "bytes": 32686,
+    "seconds": 0.19,
+    "hits": {
+      "programmeWord": 2,
+      "timeLike": 302,
+      "hourLabel": 0
+    },
+    "slots": 7,
+    "sampleSlots": [
+      [
+        "10:00",
+        "11:00"
+      ],
+      [
+        "09:00",
+        "10:00"
+      ],
+      [
+        "07:30",
+        "09:00"
+      ]
+    ],
+    "sampleTitles": [
+      "歌吧",
+      "资讯百脑汇",
+      "速度早高峰"
+    ],
+    "note": "当天节目表 + 回听列表；非整周"
+  },
+  "ok": true,
+  "elapsed": 0.19
+}

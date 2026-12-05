@@ -1,0 +1,52 @@
+{
+  "feed_id": "tvb-hk",
+  "name": "TVB 节目表 API",
+  "channel_tier": "official",
+  "origin": "broadcaster",
+  "days": 7,
+  "status": "candidate",
+  "license": "版权归 TVB",
+  "note": "site_id 取自 iptv-org channels.xml（J=翡翠台）",
+  "probe": {
+    "http": 200,
+    "bytes": 35032,
+    "seconds": 1.4,
+    "programmes": 45,
+    "fields": [
+      "box_set_id",
+      "default_language",
+      "en_programme_title",
+      "en_synopsis",
+      "en_uri",
+      "event_datetime",
+      "event_time",
+      "mytv_super_url",
+      "network_code",
+      "on_air_code",
+      "play_available",
+      "programme_path",
+      "programme_title",
+      "synopsis",
+      "tag",
+      "tc_uri",
+      "video_definition",
+      "video_ratio"
+    ],
+    "sample": [
+      [
+        "2026-12-04 06:00:00",
+        "香港早晨[粵] 及 交通消息[粵]"
+      ],
+      [
+        "2026-12-04 07:40:00",
+        "環球新聞檔案[粵]"
+      ],
+      [
+        "2026-12-04 07:45:00",
+        "香港早晨[粵] 及 交通消息[粵]"
+      ]
+    ]
+  },
+  "ok": true,
+  "elapsed": 1.4
+}

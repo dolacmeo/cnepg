@@ -1,0 +1,7 @@
+# feed_id	name	tier	kind	adapter	endpoint	license	status	note
+bangumi	Bangumi 番组计划	community	anime/movie/tv	bangumi	https://api.bgm.tv/v0/search/subjects	开放	working	动漫首选；中文名、封面、简介齐全
+tvmaze	TVmaze	community	tv	tvmaze	https://api.tvmaze.com/search/shows	CC BY-SA	working	欧美剧集权威，带首播日
+douban	豆瓣影视	commercial	movie/tv	douban_video	https://movie.douban.com/j/subject_suggest	未声明	working	中文影视命中好，只取公开联想数据
+wikidata	维基数据	community	entity	wikidata	https://www.wikidata.org/w/api.php	CC0	limited	中文检索常空，英文可作回退；主要价值是跨库 ID 映射
+tmdb	TMDB	official	 movie/tv	-	https://api.themoviedb.org/3/	需署名	blocked	需要 API Key（401）
+omdb	OMDb	commercial	movie/tv	-	https://www.omdbapi.com/	需 Key	blocked	需要 API Key（401）

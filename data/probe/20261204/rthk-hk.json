@@ -1,0 +1,34 @@
+{
+  "feed_id": "rthk-hk",
+  "name": "香港电台 RTHK",
+  "channel_tier": "official",
+  "origin": "broadcaster",
+  "days": 7,
+  "status": "candidate",
+  "license": "版权归 RTHK",
+  "note": "返回 JSON 包 HTML；含 tv 与 radio 两类",
+  "probe": {
+    "http": 200,
+    "bytes": 466757,
+    "seconds": 2.77,
+    "channels": 13,
+    "tvChannels": 5,
+    "radioChannels": 8,
+    "channelSamples": [
+      "dtt31",
+      "dtt32",
+      "dtt33",
+      "dtt34",
+      "dtt35",
+      "radio1"
+    ],
+    "programmesFirstTv": 37,
+    "dayPlus6": {
+      "http": 200,
+      "channels": 13,
+      "programmesFirstTv": 45
+    }
+  },
+  "ok": true,
+  "elapsed": 5.49
+}

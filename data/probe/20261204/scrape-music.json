@@ -1,0 +1,35 @@
+{
+ "musicbrainz": {
+  "status": 200,
+  "ms": 1513,
+  "len": 14630,
+  "head": "{\"created\":\"2026-12-04T07:07:46.701Z\",\"count\":12441,\"offset\":0,\"recordings\":[{\"id\":\"85d5aa38-ce77-4993-a043-302e0bb232a7\",\"score\":100,\"artist-credit-id\":\"88a2699f-ba5f-3cfc-a3d5-8861f14767fa\",\"title\":\"夜の第七章/夜的第七章メイキング＆NGシーン\",\"video\":null,\"a"
+ },
+ "audiodb": {
+  "status": 404,
+  "ms": 2219,
+  "error": "http"
+ },
+ "itunes": {
+  "status": 200,
+  "ms": 646,
+  "len": 1052,
+  "head": "\n\n\n{\n \"resultCount\":1,\n \"results\": [\n{\"wrapperType\":\"collection\", \"collectionType\":\"Album\", \"artistId\":300117743, \"collectionId\":1858840329, \"amgArtistId\":761143, \"artistName\":\"Jay Chou, Jerry Yan, Van Ness Wu, Vic Chou & Ashin Chen\", \"coll"
+ },
+ "deezer": {
+  "status": 403,
+  "ms": 1131,
+  "error": "http"
+ },
+ "douban-music": {
+  "status": 404,
+  "ms": 203,
+  "error": "http"
+ },
+ "netease": {
+  "status": 200,
+  "ms": 230,
+  "len": 2180,
+  "head": "{\"result\":{\"songs\":[{\"album\":{\"publishTime\":1507046400000,\"size\":16,\"artist\":{\"img1v1Url\":\"https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg\",\"musicSize\":0,\"albumSize\":0,\"img1v1\":0,\"name\":\"\",\"alias\":[],\"id\":0,\"picId\":0}"
+ }
+}

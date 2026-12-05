@@ -1,0 +1,46 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: hebtv-cn
+adapter: null
+note: "渲染型源（COV-05，runtime.render 为 true）。hebtv.com/2/2gfwz/jmb/index.shtml 的节目单由 JS 渲染（静态 HTML 0 个时间串，渲染后 62 个）；数据来自页面自己的 XHR（api.cmc.hebrts.cn POST，带 App 租户参数），本规则不走该接口、只渲染公开页面。渲染后 DOM 为 .program_list ul.ul_left > li（<span>HH:MM</span>--<span>HH:MM</span><p>标题</p>），频道在 .program_left li.tv_li[data-id]，日期在 .program_data li[data-date]（相对当天的天数 -3..+3）。runtime.render_click 先点频道（{key} = data-id）再点日期（{offset}），一个频道日一次渲染（约 6 秒），同一 URL 的不同点击序列分别缓存。官方源，publishable。"
+mapping:
+  method: manual
+  file: rules/upstream-hebtv-cn-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://www.hebtv.com/2/2gfwz/jmb/index.shtml"
+  per: channel-day
+  days: 3
+  start_offset: -1
+parse:
+  type: html-regex
+  row:
+    regex: '<li>\s*<span>(\d{1,2}:\d{2})</span>--\s*<span>(\d{1,2}:\d{2})</span>\s*<p>([^<]*)</p>'
+    flags: S
+time:
+  mode: cross-day
+  zone: "+08:00"
+  anchor: request
+  start: 1
+  end: 2
+fields:
+  title:
+    group: 3
+    clean: strip-ws collapse-ws
+  desc: null
+  category: null
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  render: true
+  render_click: ".program_left li.tv_li[data-id='{key}'] && .program_data li[data-date='{offset}']"
+  render_selector: ".program_list ul.ul_left li"
+  render_wait_ms: 1000
+  render_timeout_ms: 45000
+  render_until: "networkidle"
+  cache_ttl: 21600
+  throttleMs: 600
+  retries: 1
+  breaker: 3

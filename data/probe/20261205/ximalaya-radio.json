@@ -1,0 +1,42 @@
+{
+  "feed_id": "ximalaya-radio",
+  "name": "喜马拉雅直播电台节目单",
+  "probed_on": "2026-12-05",
+  "schedule_api": {
+    "url": "https://live.ximalaya.com/live-web/v1/getProgramSchedules?radioId={id}&device=ios",
+    "http": 200,
+    "bytes_sample": 10205,
+    "structure": "result.{yesterdaySchedules|todaySchedules|tomorrowSchedules}[]: {startTime HH:MM, endTime HH:MM, programName, programId, programScheduleId, listenBackUrl(播放地址，不取)}",
+    "days": 3,
+    "slots_per_day_sample": 14,
+    "first_slot_may_be_24_00": true,
+    "zero_length_slots_seen": "07:01 ~ 07:01 播放国歌"
+  },
+  "enumeration": {
+    "url": "https://mobile.ximalaya.com/radio-first-page-app/search?locationId=&locationTypeId=&categoryId=&pageNum=&pageSize=48",
+    "source_of_params": "www.ximalaya.com/radio/ 网页版电台页自己的列表接口（webpack bundle 内 RadioPageApi.searchRadio）；homePage 的 SEARCH 模块给出 15 个分类 × 34 个地区",
+    "robots": "www.ximalaya.com/robots.txt 仅禁止 /revision/search/main/ 等（风控搜索接口未使用）；live./mobile. 域名无 robots（404）",
+    "cells": 510,
+    "requests": 524,
+    "failures": 0,
+    "unique_radios": 511,
+    "per_cell_cap": 300
+  },
+  "mapping": {
+    "registry": "../cnrtinfos/dist/cnrtinfos.json radio=1010",
+    "exact": 188,
+    "alias": 18,
+    "review_untrusted": 91,
+    "unmatched": 214,
+    "trusted_channels": 206,
+    "channels_with_programmes": 196,
+    "programmes_3_days": 10566,
+    "new_channels_vs_site_index": 38,
+    "baseline_radio_in_site_index": 625
+  },
+  "crosscheck": {
+    "vs_cnr_cn": "重叠频道 0（目录不含央广频率），无样本",
+    "vs_site_timeline": "重叠 157 频道 / 2,098 同起点档，标题一致 769（36.7%）"
+  },
+  "constraints": "只取节目单元数据；未下载音频、未请求任何 listenBackUrl / playUrl；请求间隔 ≥300ms、带 UA"
+}

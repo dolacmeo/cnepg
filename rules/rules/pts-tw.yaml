@@ -1,0 +1,48 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: pts-tw
+adapter: null
+note: "html-regex 取数。schedule.pts.org.tw 一页为公视主频当前周（周一..周日）节目表（SSR）：按时段区（data-schedule-section 早/午/晚/夜）分成 4 个 ds-schedule-surface__week-grid，每个 grid 内 7 个 ds-schedule-surface__week-day 依次为周一..周日，每档一个 article.ds-week-program-block，aria-label=「HH:MM 节目名」；4 个 grid 都属于同一频道，映射表把块序号 0..3 全部指向 pts.cn（first_wins=false）。只有开始时间，结束取下一档开始、最后一档 +30 分钟。频道选择器为客户端渲染，其余公视系频道（3 台 / 台语台 / 小公视）的切换参数未定位，暂只接主频。官方源，可进公开面。上游证书缺 SubjectKeyIdentifier，Python 3.15 严格模式下被拒，执行器默认不按 X.509 严格模式校验（仍校验链与主机名）。"
+mapping:
+  method: manual
+  file: rules/upstream-pts-tw-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+  first_wins: false
+requests:
+  url: "https://schedule.pts.org.tw/"
+  per: feed
+parse:
+  type: html-regex
+  group:
+    split: '<div class="ds-schedule-surface__week-grid"'
+    key: index
+  day:
+    split: '<div class="ds-schedule-surface__week-day">(.*?)(?=<div class="ds-schedule-surface__week-day">|$)'
+    flags: S
+    anchor: index
+    fallback: none
+  row:
+    regex: '<article class="ds-week-program-block"[^>]*aria-label="(\d{1,2}:\d{2}) ([^"]*)"'
+    flags: S
+time:
+  mode: start-only
+  zone: "+08:00"
+  anchor: monday
+  start: 1
+  missing_end: next
+  last_minutes: 30
+fields:
+  title:
+    group: 2
+    clean: html-unescape strip-ws collapse-ws
+  desc: null
+  category: null
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  cache_ttl: 21600
+  throttleMs: 300
+  retries: 3
+  breaker: 3

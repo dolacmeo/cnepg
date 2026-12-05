@@ -1,0 +1,20 @@
+{
+  "feed_id": "taiwanplus",
+  "name": "TaiwanPlus",
+  "channel_tier": "official",
+  "origin": "broadcaster",
+  "days": 7,
+  "status": "candidate",
+  "license": "版权归 TaiwanPlus",
+  "note": "接口路径已变更：2026-12-04 探测返回 not found，待重新定位",
+  "probe": {
+    "http": 200,
+    "bytes": 80,
+    "seconds": 1.76,
+    "days": 0,
+    "dateSamples": [],
+    "programmes": 0
+  },
+  "ok": true,
+  "elapsed": 1.76
+}

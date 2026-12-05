@@ -1,0 +1,31 @@
+# docker compose up -d --build   → http://127.0.0.1:8080/v1/health
+services:
+  cnepg-server:
+    build: .
+    image: cnepg-server:local
+    container_name: cnepg-server
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      CNEPG_LISTEN: 0.0.0.0:8080
+      CNEPG_DATA_DIR: /data
+      # 冒号分隔多个目录；这里是容器内路径（下面只读挂载的 bundle 目录）
+      CNEPG_BUNDLE_DIRS: /bundles
+      CNEPG_REFRESH_SECS: "3600"
+      CNEPG_CACHE_TTL_SECS: "300"
+      CNEPG_NOW_NEXT_TTL_SECS: "15"
+      # MCP /mcp 的 Host 白名单（host 或 host:port）；留空 = 默认 localhost / 127.0.0.1 / ::1
+      CNEPG_MCP_ALLOWED_HOSTS: ""
+      # 长期备份：<data>/bundles/<D>/，append-only；0 = 永久保留
+      CNEPG_BACKUP_BUNDLES: "true"
+      CNEPG_BACKUP_KEEP_DAYS: "0"
+      RUST_LOG: info
+    volumes:
+      - cnepg-data:/data
+      # 采集器仍在写 dist/：只读挂载，服务端只读取并校验，不会写入
+      - ../dist/bundle:/bundles:ro
+    restart: unless-stopped
+    stop_grace_period: 10s
+
+volumes:
+  cnepg-data:

@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: mytvsuper-hk
+name: myTV SUPER
+channel_tier: official
+origin: broadcaster
+adapter: mytvsuper
+url: "https://content-api.mytvsuper.com/v1/epg?network_code={code}&from={day}&to={day}"
+days: 8
+coverage: "100 频道"
+priority: 3
+status: pilot
+license: 版权归 TVB/myTV
+probe: mytvsuper-hk.json
+note: 单请求 1 天，需按天循环
+runtime:
+  cors: false
+  render: false
+  throttleMs: 300
+  corsNote: "2026-12-04 探测 HTTP 200，无 ACAO 头"

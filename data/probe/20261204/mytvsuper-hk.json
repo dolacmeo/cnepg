@@ -1,0 +1,46 @@
+{
+  "feed_id": "mytvsuper-hk",
+  "name": "myTV SUPER",
+  "channel_tier": "official",
+  "origin": "broadcaster",
+  "days": 8,
+  "status": "candidate",
+  "license": "版权归 TVB / myTV",
+  "note": null,
+  "probe": {
+    "http": 200,
+    "channels": 100,
+    "networkCodeSample": "CWIN",
+    "daysInPayload": 1,
+    "programmes": 35,
+    "bytes": 27111,
+    "seconds": 1.01,
+    "fields": [
+      "episode_no",
+      "episode_synopsis_en",
+      "episode_synopsis_tc",
+      "onair_codes",
+      "programme_id",
+      "programme_path",
+      "programme_title_en",
+      "programme_title_tc",
+      "start_datetime"
+    ],
+    "sample": [
+      [
+        "2026-12-04 06:00:00",
+        "表妹吉祥 #34 [粵]"
+      ],
+      [
+        "2026-12-04 06:25:00",
+        "狂飆 #22 [普]"
+      ],
+      [
+        "2026-12-04 07:15:00",
+        "HEALER追擊 #19 [粵/韓]"
+      ]
+    ]
+  },
+  "ok": true,
+  "elapsed": 2.08
+}

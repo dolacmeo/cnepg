@@ -1,0 +1,49 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: csztv-cn
+adapter: null
+note: "html-regex 取数。csztv.cn 节目时间表一页含 5 个频道块（div.tablist，顺序即 upstream-csztv-channels.tsv 的 tab 序号），每块 7 张表以 th 的星期名锚定到 D 所在周；每行只有开始时间，结束取下一档开始，最后一档 +30 分钟。tls_verify=false 与 scripts/adapters/csztv.py 一致，核实后应改回 true。"
+mapping:
+  method: manual
+  file: rules/upstream-csztv-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://www.csztv.cn/dspd/jmsjb/index.shtml"
+  per: feed
+parse:
+  type: html-regex
+  group:
+    split: '<div class="tablist"'
+    key: index
+  day:
+    split: '<table.*?</table>'
+    flags: S
+    anchor: weekday-name
+    regex: '<th[^>]*>\s*(星期[一二三四五六日])\s*</th>'
+    skip_unanchored: true
+  row:
+    regex: '<td[^>]*>\s*(\d{1,2}:\d{2})\s*</td>\s*<td[^>]*>([^<]*)</td>'
+time:
+  mode: start-only
+  zone: "+08:00"
+  anchor: monday
+  start: 1
+  wrap_hours: true
+  missing_end: next
+  last_minutes: 30
+fields:
+  title:
+    group: 2
+    clean: remove-ws remove-nbsp
+  desc: null
+  category: null
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  cache_ttl: 86400
+  throttleMs: 300
+  retries: 3
+  breaker: 5
+  tls_verify: false

@@ -1,0 +1,9 @@
+# feed_id	source_id	adapter	url	days	priority	status	note	mapping
+# adapter  cntv 央视网节目单接口 / tvmao 电视猫聚合站 / tvsou 搜视聚合站 / xmltv 任意 XMLTV
+# status   pilot 参与合并 / pending 就绪未启用 / excluded 停用
+# priority 数字小=优先；同一频道同一开始时间取高优先源
+cntv-zh	cntv-official	cntv	https://api.cntv.cn/epg/getEpgInfoByChannelNew	3	2	pilot	央视网节目单接口；site_id 见 mapping	epg/channels.tsv
+tvmao-zh	tvmao	tvmao	https://m.tvmao.com/program/	7	3	pilot	电视猫聚合站；只作补充：官方源已覆盖的日期整日保留官方数据；三种频道前缀 program/program_satellite/program_digital；无开放许可	epg/tvmao-channels.tsv
+tvsou-zh	tvsou	tvsou	https://www.tvsou.com/epg/	7	4	pending	搜视聚合站（页面标注「参考：电视猫」）；仅补充；脚本就绪，暂不启用	epg/tvsou-channels.tsv
+# 公开库兜底模板（需要时取消注释；xmltv adapter 按 channel id 取节目，mapping 需自备）
+# <feed_id>	<source_id>	xmltv	<指南 URL 或本地路径>	3	9	pending	公开库 XMLTV 兜底	<mapping.tsv>

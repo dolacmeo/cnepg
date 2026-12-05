@@ -1,0 +1,41 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: tvb-hk
+adapter: null
+note: "json-path 取数。programme.tvb.com/api/schedule?input_date={YYYYMMDD}&network_code={code} 按频道 × 日返回 data.list[].schedules[]；event_datetime 为香港时间 YYYY-MM-DD HH:MM:SS（无时区，按 +08:00），上游不给结束时间，取下一档开始、最后一档 +30 分钟。上游只给 2 天。官方源（CORS=*），可进公开面；与 mytvsuper-hk 同属 TVB，本源为主。"
+mapping:
+  method: manual
+  file: rules/upstream-tvb-hk-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://programme.tvb.com/api/schedule?input_date={date}&network_code={key}"
+  per: channel-day
+  days: 2
+  start_offset: -1
+  date_format: "%Y%m%d"
+parse:
+  type: json-path
+  items: "data.list[].schedules[]"
+time:
+  mode: absolute
+  zone: "+08:00"
+  unit: iso
+  start: event_datetime
+  end: null
+  missing_end: next
+  last_minutes: 30
+fields:
+  title: programme_title
+  desc: synopsis
+  category: null
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  cache_ttl: 21600
+  throttleMs: 300
+  retries: 3
+  breaker: 4
+  headers:
+    Referer: "https://programme.tvb.com/"

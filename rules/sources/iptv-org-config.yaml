@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: iptv-org-config
+name: iptv-org/epg 站点配置
+channel_tier: community
+origin: broadcaster
+adapter: null
+url: "https://github.com/iptv-org/epg"
+days: null
+coverage: "254 站点；中国 6 个"
+priority: 1
+status: candidate
+license: Unlicense
+probe: null
+note: 不抓产物，只取官方端点
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在 data/probe/20261204/cors-probe.json）

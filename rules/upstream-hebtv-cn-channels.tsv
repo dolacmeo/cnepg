@@ -1,0 +1,11 @@
+# cnepg 上游频道映射：hebtv-cn（河北广播电视台 hebtv.com 官方节目单，渲染型源）。
+# 上游键 = 频道项 .program_left li.tv_li 的 data-id；local_id 为空 = 规范（cnrtinfos）无对应频道，不出片。
+# 「农民频道 → 河北三农频道」为 synonym 假定，以 data/crosscheck/render-<D>.tsv 的对拍结果核实。规则见 rules/rules/hebtv-cn.yaml。
+# feed_id	upstream_id	upstream_name	local_number	local_id	local_name	media_type	evidence	note
+hebtv-cn	462	河北卫视		hbws.cn	河北卫视	tv	manual	名称一致
+hebtv-cn	114	经济生活		hbjjshpd.cn	河北经济生活频道	tv	synonym	官网简称 = 规范名去掉「河北」「频道」
+hebtv-cn	118	农民频道		hbsnpd.cn	河北三农频道	tv	synonym	待对拍核实（同起点标题一致才算确认）
+hebtv-cn	62	河北都市		hbdspd.cn	河北都市频道	tv	synonym	官网简称 = 规范名去掉「频道」
+hebtv-cn	334	河北影视剧						规范无省级「河北影视剧频道」
+hebtv-cn	70	少儿科教		hbsekjpd.cn	河北少儿·科教频道	tv	synonym	官网简称
+hebtv-cn	338	河北公共						规范无省级「河北公共频道」

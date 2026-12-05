@@ -1,0 +1,100 @@
+[
+  {
+    "feed_id": "kuke31-xmltv",
+    "name": "kuke31/xmlgz（all.xml）",
+    "channel_tier": "community",
+    "origin": "aggregator",
+    "days": 8,
+    "status": "candidate",
+    "license": "未声明",
+    "note": "社区 XMLTV，实测 8 天 510 频道，覆盖最广",
+    "probe": {
+      "http": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 18407222,
+      "seconds": 4.12,
+      "channels": 510,
+      "channelsWithProgrammes": 179,
+      "programmes": 130520,
+      "dayCount": 7,
+      "days": {
+        "2026-11-28": 7173,
+        "2026-11-29": 7105,
+        "2026-11-30": 7142,
+        "2026-12-01": 7142,
+        "2026-12-02": 7140,
+        "2026-12-03": 7134,
+        "2026-12-04": 7164
+      },
+      "fields": [
+        "desc",
+        "title"
+      ],
+      "sample": [
+        [
+          "1",
+          "20261128000000 +0800",
+          "开始"
+        ],
+        [
+          "1",
+          "20261128000700 +0800",
+          "今日说法"
+        ],
+        [
+          "1",
+          "20261128003800 +0800",
+          "生活圈"
+        ]
+      ]
+    },
+    "ok": true,
+    "elapsed": 4.45
+  },
+  {
+    "feed_id": "ccsh-iptv-xmltv",
+    "name": "CCSH/IPTV（e.xml）",
+    "channel_tier": "community",
+    "origin": "aggregator",
+    "days": 1,
+    "status": "pending",
+    "license": "未声明",
+    "note": "498 频道但只 1 天，疑似滞后",
+    "probe": {
+      "http": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 6790905,
+      "seconds": 4.95,
+      "channels": 498,
+      "channelsWithProgrammes": 498,
+      "programmes": 14862,
+      "dayCount": 1,
+      "days": {
+        "2026-12-03": 14862
+      },
+      "fields": [
+        "desc",
+        "title"
+      ],
+      "sample": [
+        [
+          "1178",
+          "20261203002800 +0800",
+          "重播:第三调解室"
+        ],
+        [
+          "1178",
+          "20261203011800 +0800",
+          "凌晨剧场"
+        ],
+        [
+          "1178",
+          "20261203020300 +0800",
+          "凌晨剧场"
+        ]
+      ]
+    },
+    "ok": true,
+    "elapsed": 5.02
+  }
+]

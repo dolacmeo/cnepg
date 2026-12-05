@@ -1,0 +1,9 @@
+# feed_id	name	tier	kind	adapter	endpoint	license	status	note
+musicbrainz	MusicBrainz	community	track/album/artist	musicbrainz	https://musicbrainz.org/ws/2/	CC0 / 数据 CC0	working	元数据最权威；限速 1 req/s；中文覆盖一般
+itunes	Apple iTunes Search	commercial	track/album/artist	itunes	https://itunes.apple.com/search	Apple 条款	working	带封面；中文查询命中低（"周杰伦" 0 条，"coldplay" 5 条）
+netease	网易云音乐	commercial	track/album/artist	netease	https://music.163.com/api/search/get/web	未声明	working	中文命中最好；字段含专辑与封面
+deezer	Deezer	commercial	track/album/artist	deezer	https://api.deezer.com/search	未声明	limited	可用但会间歇 403（限流）
+douban-music	豆瓣音乐	commercial	album	douban_music	https://music.douban.com/j/subject_suggest	未声明	limited	接口可达但中文查询常返回空
+qqmusic	QQ音乐	commercial	track	qqmusic	https://c.y.qq.com/soso/fcgi-bin/client_search_cp	未声明	working	中文单曲命中好
+kugou	酷狗音乐	commercial	track	kugou	https://mobilecdn.kugou.com/api/v3/search/song	未声明	working	中文单曲命中好
+migu	咪咕音乐	commercial	track/album	-	https://music.migu.cn/v3/api/search/song	未声明	blocked	music-tag-web 在用；实测两个接口都返回 HTML 壳，有反爬，需签名或 App 接口

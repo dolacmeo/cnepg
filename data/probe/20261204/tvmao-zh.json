@@ -1,0 +1,27 @@
+{
+  "feed_id": "tvmao-zh",
+  "name": "电视猫",
+  "channel_tier": "commercial",
+  "origin": "aggregator",
+  "days": 7,
+  "status": "pilot",
+  "license": "无开放许可；robots 禁 /data/ /js/",
+  "note": "锚点已 pilot；本次核对页面结构是否仍可解析",
+  "probe": {
+    "http": 200,
+    "bytes": 68541,
+    "seconds": 0.15,
+    "url": "https://m.tvmao.com/program/CCTV-CCTV1-w2.html",
+    "programmes": 40,
+    "times": 38,
+    "titles": 22,
+    "sample": [
+      "00:51",
+      "01:21",
+      "02:07"
+    ],
+    "note": "新路径 /program/<台名>-<台号>-wN.html 仍带 epg-row + data-time"
+  },
+  "ok": true,
+  "elapsed": 0.15
+}

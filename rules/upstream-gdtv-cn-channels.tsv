@@ -1,0 +1,18 @@
+# cnepg 上游频道映射：gdtv-cn（广东广播电视台 epg.gdtv.cn 官方节目表）。
+# 上游键 = 频道清单 https://epg.gdtv.cn/f/1.xml 的 <channel id>；local_id 为空 = 规范（cnrtinfos）无对应频道，不出片、不并到其他频道。
+# 规则见 rules/rules/gdtv-cn.yaml；探测记录 data/probe/20261205/render-probe.json。
+# feed_id	upstream_id	upstream_name	local_number	local_id	local_name	media_type	evidence	note
+gdtv-cn	1	广东卫视		guangdongsatellitetv.cn	广东卫视	tv	manual	清单频道 id；名称一致
+gdtv-cn	2	广东珠江		guangdongpearlriverchannel.cn	广东珠江频道	tv	synonym	官网简称 = 规范名去掉「频道」
+gdtv-cn	3	广东体育		guangdongsports.cn	广东体育频道	tv	synonym	同上
+gdtv-cn	4	广东民生		gdmspd.cn	广东民生频道	tv	synonym	同上
+gdtv-cn	6	广东新闻		guangdongnewschannel.cn	广东新闻频道	tv	synonym	同上
+gdtv-cn	7	嘉佳卡通		gdjjktpd.cn	广东嘉佳卡通频道	tv	synonym	同上
+gdtv-cn	14	大湾区卫视		gbasatellitetv.cn	广东大湾区卫视	tv	synonym	规范别名「大湾区卫视」
+gdtv-cn	16	4K超高清		gdcgqpd.cn	广东4K超高清频道	tv	synonym	同上
+gdtv-cn	17	广东影视		guangdongdramamoviechannel.cn	广东影视频道	tv	synonym	同上
+gdtv-cn	18	广东少儿		gdsepd.cn	广东少儿频道	tv	synonym	同上
+gdtv-cn	33	岭南戏曲		guangdonglingnanopera.cn	岭南戏曲	tv	manual	名称一致
+gdtv-cn	34	广东卫视4K						规范无 4K 版频道；不并入广东卫视（节目单可能不同）
+gdtv-cn	8	大湾区卫视（海外版）						规范无海外版
+gdtv-cn	32	广东移动						规范无对应频道

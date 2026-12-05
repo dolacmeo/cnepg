@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: taiwanplus
+name: TaiwanPlus
+channel_tier: official
+origin: broadcaster
+adapter: taiwanplus
+url: POST /api/proxy -> /api/live/live-schedule-today
+days: 7
+coverage: "1 频道"
+priority: 3
+status: pending
+license: 版权归 TaiwanPlus
+probe: taiwanplus.json
+note: 调用方式已破解（需 POST /api/proxy 代发），上游服务当前不可用
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在 data/probe/20261204/cors-probe.json）

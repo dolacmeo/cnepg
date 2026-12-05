@@ -1,0 +1,13 @@
+{
+  "feed_id": "suzukua-xmltv",
+  "name": "suzukua/epg",
+  "channel_tier": "community",
+  "origin": "aggregator",
+  "days": 7,
+  "status": "candidate",
+  "license": "MIT",
+  "note": "MIT 仓库产物，由 iptv-tool 生成",
+  "ok": false,
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "elapsed": 0.82
+}

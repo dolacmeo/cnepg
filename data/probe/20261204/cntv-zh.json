@@ -1,0 +1,44 @@
+{
+  "feed_id": "cntv-zh",
+  "name": "央视网节目单接口",
+  "channel_tier": "official",
+  "origin": "broadcaster",
+  "days": 3,
+  "status": "pilot",
+  "license": "接口未见开放许可；节目版权归各台",
+  "note": null,
+  "probe": {
+    "http": 200,
+    "bytes": 7750,
+    "seconds": 0.21,
+    "programmes": 34,
+    "fields": [
+      "columnBackvideourl",
+      "column_url",
+      "endTime",
+      "eventId",
+      "eventType",
+      "length",
+      "showTime",
+      "startTime",
+      "title",
+      "top"
+    ],
+    "sample": [
+      [
+        1796316720,
+        "今日说法-2026-221"
+      ],
+      [
+        1796318520,
+        "生活早参考-特别节目（生活圈）2026-332"
+      ],
+      [
+        1796321060,
+        "晚间新闻"
+      ]
+    ]
+  },
+  "ok": true,
+  "elapsed": 0.21
+}

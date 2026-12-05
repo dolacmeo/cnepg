@@ -1,0 +1,62 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: cnr-cn
+adapter: null
+note: "html-regex 取数。cnr.cn/jmb/ 索引页列出 erji/*.html 各频率周表；表内每行「时段 + 周一..周日 7 列 + 播出形式」，部分行 rowspan 合并，所以按锚点数判断，7 个锚点逐日、否则首个铺满全周；纯文本时间表页面走 text-timetable 回退。频道映射靠页面标题（括号内频率名）与注册表 name-norm 匹配，与 scripts/build_unified.py load_cnr 同款。"
+mapping:
+  method: name-norm
+  registry:
+    file: "../cnrtinfos/dist/cnrtinfos.json"
+    channels: channels
+    id: id
+    name: name
+    aliases: aliases
+  name_from:
+    regex: "（([^）]+)）"
+    else_strip: 时间表
+  norm: cnepg
+requests:
+  index:
+    url: "https://www.cnr.cn/jmb/"
+    regex: 'href="(erji/[^"]+)"[^>]*>([^<]{2,60})'
+    key_group: 1
+    name_group: 2
+  url: "https://www.cnr.cn/jmb/{key}"
+  per: channel
+parse:
+  type: html-regex
+  row:
+    regex: '<tr[^>]*>(.*?)</tr>'
+    flags: S
+  expand:
+    field: title
+    columns: 7
+    fallback: first
+  fallback: text-timetable
+time:
+  mode: cross-day
+  zone: "+08:00"
+  anchor: monday
+  start:
+    regex: '(\d{1,2}:\d{2})\s*[-－—–~～至]\s*(\d{1,2}:\d{2})'
+    group: 1
+  end:
+    regex: '(\d{1,2}:\d{2})\s*[-－—–~～至]\s*(\d{1,2}:\d{2})'
+    group: 2
+fields:
+  title:
+    regex: '<a[^>]*>([^<]{1,40})'
+    multi: true
+    clean: strip-tags strip-ws
+    fallback: text-tail
+    max: 40
+  desc: null
+  category: null
+merge:
+  priority: 1
+  publishable: true
+runtime:
+  cache_ttl: 86400
+  throttleMs: 300
+  retries: 3
+  breaker: 5

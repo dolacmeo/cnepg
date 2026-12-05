@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cnepg:epg:rule.schema.json",
+  "title": "cnepg EPG 规则层条目（G2-04）",
+  "description": "rules/rules/<feed_id>.yaml 的契约。规则层只描述「怎么取、怎么映射、怎么归一」，不含网络与落盘细节（那些在 scripts/exec_rules.py）。DSL 只收 json-path / xmltv / html-regex 三类取数方式；复杂源（RTHK 的 JSON 包 HTML、新城 XHR、河南签名等）不硬塞 DSL，adapter 填 Python handler 模块名，由 scripts/adapters/<name>.py 处理。取值写法：json-path 下字段是相对条目的路径（如 title 或 a.b），html-regex 下字段是行正则的捕获组序号（整数）或 {regex, group} 子正则。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "feed_id",
+    "adapter",
+    "mapping",
+    "requests",
+    "merge",
+    "runtime"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "adapter": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "parse",
+          "time",
+          "fields"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "feed_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "源唯一标识；必须与文件名（不含 .yaml）一致，且在 rules/sources/ 有同名源登记"
+    },
+    "source": {
+      "type": "string",
+      "description": "对应的源登记 feed_id（读取 days / runtime.throttleMs 等默认值）；省略时等于 feed_id"
+    },
+    "adapter": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "null = 纯 DSL（执行器按本文件取数）；非 null = Python handler 模块名（scripts/adapters/<adapter>.py，须暴露 run(ctx) -> {channel_id: [{s, e, title}]}，ctx 为 exec_rules.AdapterContext：rule / today / keys / get(url)）。执行器对这类源不走 DSL，但负责缓存 / 限流 / 重试 / 熔断 / UA 与落盘（data/raw/<feed>/<D>.json）"
+    },
+    "note": {
+      "type": "string",
+      "description": "人工备注"
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "description": "频道映射：上游键（site_id / slug / eid / tab 序号 / 页面 href）→ 规范 channel_id",
+      "properties": {
+        "method": {
+          "enum": [
+            "id-equal",
+            "name",
+            "name-norm",
+            "manual",
+            "contain"
+          ],
+          "description": "id-equal=上游键即 channel_id；manual=查映射文件（file）或内联表（channels）；name / name-norm / contain=用 registry 的 name+aliases 做精确 / 归一化 / 包含匹配"
+        },
+        "file": {
+          "type": "string",
+          "description": "TSV 映射文件（仓库相对路径）；manual 时与 channels 二选一"
+        },
+        "key_column": {
+          "type": "string",
+          "description": "映射文件里上游键所在列名（manual + file 必填）"
+        },
+        "channel_column": {
+          "type": "string",
+          "description": "映射文件里 channel_id 所在列名（manual + file 必填）"
+        },
+        "where": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "description": "行过滤：列名=值 全部相等才采用（如 feed_id: cntv-zh）"
+        },
+        "first_wins": {
+          "type": "boolean",
+          "default": true,
+          "description": "同一 channel_id 多行时只取第一行（TSV 顺序即证据优先级）"
+        },
+        "channels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "manual 内联：上游键 → channel_id（键须为字符串）"
+        },
+        "registry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file"
+          ],
+          "description": "name / name-norm / contain 用的频道注册表（JSON：{channels: [{id, name, aliases[]}]})",
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "路径或目录；可用环境变量 CNRTINFOS_PATH 覆盖目录（与 build_unified 一致）"
+            },
+            "channels": {
+              "type": "string",
+              "default": "channels"
+            },
+            "id": {
+              "type": "string",
+              "default": "id"
+            },
+            "name": {
+              "type": "string",
+              "default": "name"
+            },
+            "aliases": {
+              "type": "string",
+              "default": "aliases"
+            }
+          }
+        },
+        "name_from": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "从页面标题提取频道名：regex 捕获组 1；不匹配时去掉 else_strip 后用全文",
+          "properties": {
+            "regex": {
+              "type": "string"
+            },
+            "else_strip": {
+              "type": "string"
+            }
+          }
+        },
+        "norm": {
+          "enum": [
+            "none",
+            "cnepg"
+          ],
+          "description": "name-norm 的归一化：cnepg = 与 scripts/build_unified._norm 同款（去「时间表/广播/电台/频率」等词、去空白与括号、小写）"
+        }
+      }
+    },
+    "requests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "per"
+      ],
+      "description": "请求计划：占位符 {key}（上游键）、{date}（date_format 格式化的日期）、{week}（tvmao 式周序号：ISO 周内序号 + 7×相对 D 所在周的周差，w1=周一）",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "per": {
+          "enum": [
+            "feed",
+            "channel",
+            "channel-day",
+            "day"
+          ],
+          "description": "feed=整源 1 个请求；channel=每个上游键 1 个；channel-day=每个上游键 × 每天各 1 个；day=每天 1 个请求（url 含 {date}，一页含全部频道，键来自 parse.group）"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 14,
+          "description": "channel-day 时从 D 起的天数；省略时取源登记的 days"
+        },
+        "date_format": {
+          "type": "string",
+          "default": "%Y%m%d"
+        },
+        "start_offset": {
+          "type": "integer",
+          "minimum": -13,
+          "maximum": 0,
+          "default": 0,
+          "description": "per=day / channel-day 时第一天的偏移：-1 = 从 D-1 起算（归档窗口 D-1+D 当天一次运行即可覆盖）"
+        },
+        "week_index": {
+          "enum": [
+            "iso"
+          ],
+          "description": "启用 {week} 占位符"
+        },
+        "index": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "regex"
+          ],
+          "description": "两段式取数：先抓索引页，用 regex 的 key_group 捕获上游键列表（name_group 为页面名，供 name 映射）",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "regex": {
+              "type": "string"
+            },
+            "key_group": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "name_group": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "parse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "json-path",
+            "xmltv",
+            "html-regex"
+          ]
+        },
+        "items": {
+          "type": "string",
+          "description": "json-path：条目列表路径（如 data.{key}.list[] 或 data.list[].schedules[]），相对文档根；段名带 [] = 取列表并展开元素，可连续多层；{key}=上游键；{day}=parse.days 的桶名"
+        },
+        "days": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -13,
+            "maximum": 13
+          },
+          "description": "json-path 多日桶（如喜马拉雅 getProgramSchedules 的 yesterdaySchedules / todaySchedules / tomorrowSchedules）：items 路径里的 {day} 依次替换为本映射的键，该桶条目的日期锚点 = D + 偏移天数；时间用 relative / cross-day / start-only（钟点 + 锚点日期）"
+        },
+        "jsonp": {
+          "type": "boolean",
+          "default": false,
+          "description": "json-path：文档是 JSONP（cb([...])）时先剥掉外壳再解析（如 sxrtv-cn）"
+        },
+        "group": {
+          "type": "object",
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "split"
+              ]
+            },
+            {
+              "required": [
+                "json"
+              ]
+            }
+          ],
+          "description": "html-regex：把一份文档切成多个频道块，两种切法二选一。split=按正则切（之前的部分丢弃），键 = 块序号（key: index）或块内 regex 捕获组；json=「JSON 包 HTML」（文档是 JSON，json 为对象数组路径如 result[]，每个对象一个频道块，key 为对象里作上游键的字段名，html 为存块 HTML 的字段名，默认 data）",
+          "properties": {
+            "split": {
+              "type": "string"
+            },
+            "json": {
+              "type": "string",
+              "minLength": 1,
+              "description": "JSON 对象数组路径（json-path 子集，末段带 []）；元素须为对象"
+            },
+            "html": {
+              "type": "string",
+              "default": "data",
+              "description": "json 模式下存放频道块 HTML 的字段名"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "description": "index=块序号；其他值=块内 regex 捕获组（配合 regex / group）或 json 对象里作上游键的字段名"
+            },
+            "regex": {
+              "type": "string"
+            },
+            "group": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
+        },
+        "day": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "html-regex：把频道块切成天块并识别日期锚点",
+          "properties": {
+            "after": {
+              "type": "string",
+              "description": "先截取该标记之后的内容（如 class=\"ax-tab-body）"
+            },
+            "split": {
+              "type": "string",
+              "description": "天块正则（findall，无捕获组）"
+            },
+            "anchor": {
+              "enum": [
+                "index",
+                "weekday-name"
+              ],
+              "description": "index=第 i 块为周一+i；weekday-name=块内 regex 捕获的星期名（相对 D 所在周的周一）"
+            },
+            "regex": {
+              "type": "string",
+              "description": "anchor=weekday-name 时识别星期的正则（捕获组 1 含 一二三四五六日/天）"
+            },
+            "fallback": {
+              "enum": [
+                "whole",
+                "none"
+              ],
+              "description": "切不出天块时：whole=整块视为 1 天（周一）；none=无数据。默认 whole"
+            },
+            "skip_unanchored": {
+              "type": "boolean",
+              "default": false,
+              "description": "识别不到星期的天块跳过（不按序号兜底）"
+            },
+            "flags": {
+              "type": "string",
+              "pattern": "^[SMI]*$",
+              "description": "天块 split 正则的 re 标志：S=. 匹配换行（块内容跨行时必填）"
+            }
+          }
+        },
+        "row": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "regex"
+          ],
+          "description": "html-regex：行正则（在天块/频道块/文档内 findall；有捕获组时字段可按组号取）",
+          "properties": {
+            "regex": {
+              "type": "string"
+            },
+            "flags": {
+              "type": "string",
+              "pattern": "^[SMI]*$",
+              "description": "re 标志字母：S=. 匹配换行，M=多行，I=忽略大小写"
+            }
+          }
+        },
+        "expand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "columns"
+          ],
+          "description": "html-regex：一行展开为多天（cnr 的「时段 + 周一..周日 7 列」）：该字段 multi 取值 ≥ columns 时逐日取第 i 个，否则首个铺满全周",
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "fallback": {
+              "enum": [
+                "first",
+                "skip"
+              ],
+              "default": "first"
+            }
+          }
+        },
+        "fallback": {
+          "enum": [
+            "text-timetable"
+          ],
+          "description": "html-regex：按 row 解析不出任何行时的回退——去标签后按「HH:MM[-HH:MM] + 标题」的纯文本时间表解析（cnr 部分页面）"
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "zone",
+        "start"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "absolute",
+            "relative",
+            "cross-day",
+            "start-only"
+          ],
+          "description": "absolute=绝对时间戳/ISO；relative=HH:MM 相对锚点日期；cross-day=同 relative 且 e<=s 时 e+1 天；start-only=只有开始时间，结束取下一档开始，最后一档 +last_minutes"
+        },
+        "zone": {
+          "type": "string",
+          "pattern": "^[+-][0-9]{2}:[0-9]{2}$",
+          "default": "+08:00"
+        },
+        "unit": {
+          "enum": [
+            "s",
+            "ms",
+            "iso",
+            "xmltv"
+          ],
+          "default": "s",
+          "description": "absolute 的取值单位：s / ms = unix 秒 / 毫秒；iso = ISO 8601；xmltv = YYYYMMDDHHMMSS +0800"
+        },
+        "anchor": {
+          "enum": [
+            "request",
+            "monday"
+          ],
+          "default": "request",
+          "description": "relative/cross-day/start-only 的日期锚点：request=该请求对应的日期；monday=D 所在周的周一（天块 anchor 决定偏移）"
+        },
+        "start": {
+          "$ref": "#/$defs/field"
+        },
+        "end": {
+          "$ref": "#/$defs/field"
+        },
+        "missing_end": {
+          "enum": [
+            "next",
+            "+30m"
+          ],
+          "default": "next",
+          "description": "start-only、end 为空（optional）或 absolute 缺结束时间时：next=下一档开始（最后一档 +last_minutes）；+30m=开始 +30 分钟"
+        },
+        "last_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 30
+        },
+        "wrap_hours": {
+          "type": "boolean",
+          "default": false,
+          "description": "开始小时 ≥24 时按 mod 24 归锚点日（csztv adapter 口径）；默认 false = 开始小时 >23 的行丢弃（cnr 口径）"
+        },
+        "drop_zero_length": {
+          "type": "boolean",
+          "default": false,
+          "description": "relative / cross-day / start-only：开始与结束钟点完全相同的档（如喜马拉雅 07:01 ~ 07:01 的「播放国歌」提示）直接丢弃；默认 false = 按 e<=s 口径视为跨零点（结束 +1 天）"
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "description": "字段取值：title 必填；desc / category 为 null 或取值写法",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/field"
+        },
+        "desc": {
+          "$ref": "#/$defs/field"
+        },
+        "category": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    },
+    "merge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "priority",
+        "publishable"
+      ],
+      "properties": {
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "合并优先级，数字小者优先（与源登记一致）"
+        },
+        "publishable": {
+          "type": "boolean",
+          "description": "能否进公开 bundle（D-02：official / community-authorized 为 true，commercial / community-unlicensed 为 false）"
+        },
+        "fill_only": {
+          "type": "boolean",
+          "default": false,
+          "description": "只作补位源：合并时不作任何频道日的主源，仅在更高优先源留下的缺口里补位（补进的档带 padded: <feed>）"
+        },
+        "crosscheck": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "against",
+            "min_agreement"
+          ],
+          "description": "补位门槛：只允许在与 against 源同起点标题一致率 ≥ min_agreement 的频道日补位（对拍报告由 scripts/crosscheck_<feed>.py 产出）",
+          "properties": {
+            "against": {
+              "type": "string",
+              "minLength": 1,
+              "description": "对拍基准 feed_id（如 tvmao-zh）"
+            },
+            "min_agreement": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "pattern": "^(?:0(?:\\.[0-9]+)?|1(?:\\.0+)?)$",
+              "description": "同起点标题一致率下限（0.8 = 80%）。写成带引号的字符串（如 \"0.8\"）以兼容标准库回退解析器；执行器按 float 读取"
+            },
+            "unit": {
+              "enum": [
+                "channel-day"
+              ],
+              "default": "channel-day",
+              "description": "门槛的粒度：按频道日逐日判定"
+            },
+            "report": {
+              "type": "string",
+              "description": "对拍报告路径（仓库相对路径，TSV）"
+            }
+          }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "执行期参数；省略项取源登记 runtime.throttleMs 或执行器默认值",
+      "properties": {
+        "cache_ttl": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "缓存有效期（秒）；0 = 永久（随 D 变化的源不要用）"
+        },
+        "throttleMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "单请求重试次数（不含首发）"
+        },
+        "retry_backoff": {
+          "type": "number",
+          "minimum": 0,
+          "description": "重试退避基数（秒），按 1×/2×/4× 递增"
+        },
+        "timeout": {
+          "type": "number",
+          "minimum": 1,
+          "description": "单请求超时（秒）"
+        },
+        "breaker": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "连续失败多少次后跳过该源余下请求"
+        },
+        "breaker_cooldown": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "熔断打开后多少秒内下一次运行直接跳过该源"
+        },
+        "render": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否需要 Playwright 渲染（COV-05）：true 时取 page.content() 再走既有 parse；省略时沿用源登记 runtime.render"
+        },
+        "render_click": {
+          "type": "string",
+          "description": "渲染后依次点击的 CSS 选择器，多个用 \" && \" 连接；支持 {key} / {date} / {offset}（目标日相对 D 的天数）占位；同一 URL 不同点击序列分别缓存"
+        },
+        "render_selector": {
+          "type": "string",
+          "description": "点击后等待该选择器出现（超时按 render_timeout_ms）"
+        },
+        "render_wait_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 1000,
+          "description": "每次点击后与取 HTML 前的额外等待（毫秒）"
+        },
+        "render_timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "default": 45000,
+          "description": "渲染导航 / 点击 / 等待选择器的超时（毫秒）"
+        },
+        "render_until": {
+          "type": "string",
+          "enum": [
+            "load",
+            "domcontentloaded",
+            "networkidle",
+            "commit"
+          ],
+          "default": "networkidle",
+          "description": "page.goto 的 wait_until"
+        },
+        "no_data_statuses": {
+          "type": "string",
+          "pattern": "^[0-9 ,]*$",
+          "description": "空格分隔的 HTTP 状态码（如 \"404 502\"）：视为该日期无节目表，记 empty，不重试、不计熔断、不写缓存"
+        },
+        "ua": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "tls_verify": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否校验上游证书；与现 adapter 一致时才关掉，并在 note 说明"
+        },
+        "tls_x509_strict": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否按 X.509 严格模式校验证书。Python 3.15 起默认开启，会拒绝缺 SubjectKeyIdentifier 的证书（如 schedule.pts.org.tw）；默认 false = 与 ≤3.14 口径一致，仍校验证书链与主机名"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "json-path：相对条目的路径（如 title、a.b）"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "description": "html-regex：行正则的捕获组序号"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "html-regex：regex+group 在行块内再匹配子正则；或仅 group=行正则的捕获组序号；可带 clean 等清洗步骤",
+          "properties": {
+            "regex": {
+              "type": "string"
+            },
+            "group": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "flags": {
+              "type": "string",
+              "pattern": "^[SMI]*$"
+            },
+            "optional": {
+              "type": "boolean",
+              "default": false,
+              "description": "允许取不到（配合 time.missing_end）"
+            },
+            "multi": {
+              "type": "boolean",
+              "default": false,
+              "description": "findall 取全部匹配（供 parse.expand）"
+            },
+            "clean": {
+              "type": "string",
+              "pattern": "^[a-z-]+(?: [a-z-]+)*$",
+              "description": "清洗步骤（空格分隔，按序执行）：strip-tags / strip-ws / collapse-ws / remove-ws / remove-nbsp / html-unescape"
+            },
+            "fallback": {
+              "enum": [
+                "text-tail"
+              ],
+              "description": "multi 取不到时：行内时间时段之后的纯文本（去标签，≤max 字）"
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "fallback 文本截断长度"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "regex"
+              ]
+            },
+            {
+              "required": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "null",
+          "description": "null = 该字段不取（输出里不出现）"
+        }
+      ]
+    }
+  }
+}

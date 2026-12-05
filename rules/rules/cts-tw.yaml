@@ -1,0 +1,21 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: cts-tw
+adapter: cts
+note: "adapter 取数（Nuxt devalue payload，不进 DSL）。www.cts.com.tw/schedule 的 SSR 页面内嵌 4 周节目表：{channel, timeRange 05:00–29:00（播出日到次日 5 点）, dates[{date, programs[{title, episode, startTime, endTime, isOffAir}]}]}；handler scripts/adapters/cts.py 解码 payload、把相对播出日的 HH:MM（小时可到 29）算成 +08:00 绝对时间，标题 = title + episode，isOffAir 不取。页面 SSR 只带華視主頻（id A）；另两个台的接口在客户端懒加载 chunk 内，未定位。官方源，可进公开面。本机直连被重置时需经系统代理。"
+mapping:
+  method: manual
+  file: rules/upstream-cts-tw-channels.tsv
+  key_column: upstream_id
+  channel_column: local_id
+requests:
+  url: "https://www.cts.com.tw/schedule"
+  per: feed
+merge:
+  priority: 2
+  publishable: true
+runtime:
+  cache_ttl: 21600
+  throttleMs: 300
+  retries: 3
+  breaker: 3

@@ -1,0 +1,44 @@
+# cnepg 规则层（G2-04）。契约 rules/schema/rule.schema.json；执行器 scripts/exec_rules.py；对拍 scripts/diff_rules_vs_adapters.py。
+# 只描述「怎么取、怎么映射、怎么归一」；源层（端点/分层/许可/runtime.cors）见 rules/sources/<feed_id>.yaml。YAML 写法保持标准库回退解析器可读（块映射 + 单/双引号标量，无列表）。
+feed_id: cnrtv-cn
+adapter: null
+note: "html-regex 取数。cnrtv.cn/epg<eid>.html 一页一周，class=ax-tab-body 之后的 7 个 <li> 依次为周一..周日（按块序号锚定到 D 所在周），每行 td 为 时段 HH:MM-HH:MM、节目、主播；结束 <= 开始时归次日。社区源未声明许可，不进公开面。"
+mapping:
+  method: manual
+  file: rules/cnrtv-channel-map.tsv
+  key_column: cnrtv_eid
+  channel_column: channel_id
+requests:
+  url: "https://cnrtv.cn/epg{key}.html"
+  per: channel
+parse:
+  type: html-regex
+  day:
+    after: 'class="ax-tab-body'
+    split: '<li>(.*?)</li>'
+    flags: S
+    anchor: index
+    fallback: whole
+  row:
+    regex: '<tr><td>\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\s*</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>'
+    flags: S
+time:
+  mode: cross-day
+  zone: "+08:00"
+  anchor: monday
+  start: 1
+  end: 2
+fields:
+  title:
+    group: 3
+    clean: strip-tags collapse-ws strip-ws
+  desc: null
+  category: null
+merge:
+  priority: 8
+  publishable: false
+runtime:
+  cache_ttl: 1560
+  throttleMs: 400
+  retries: 3
+  breaker: 5

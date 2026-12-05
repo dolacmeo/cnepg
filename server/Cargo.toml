@@ -1,0 +1,51 @@
+# cnepg 路线一：可部署服务端（Rust）。只消费归一化 bundle（cnepg/* v1.1），不含源与规则。
+[package]
+name = "cnepg-server"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "cnepg deployable EPG server: ingest normalized bundles into SQLite and serve REST/OpenAPI"
+license = "MIT"
+publish = false
+
+[lib]
+name = "cnepg_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cnepg-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+hex = "0.4"
+moka = { version = "0.12", features = ["future"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "json"] }
+rmcp = { version = "3.12", features = ["server", "transport-streamable-http-server", "transport-worker"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tar = "0.4"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+utoipa = { version = "5", features = ["yaml"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+# rustc 1.99.1 在增量编译 rmcp 的 ToolRouter<CnepgMcp>（dropck）时会 ICE，开发构建关闭增量编译
+[profile.dev]
+incremental = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

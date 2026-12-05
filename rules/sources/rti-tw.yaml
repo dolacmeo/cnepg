@@ -1,0 +1,20 @@
+# cnepg 源登记 v2（G2-03）。本文件是该源的唯一事实来源；rules/sources.tsv 由 scripts/gen_sources_tsv.py 反向生成，勿手改。
+# 字段契约见 rules/schema/source.schema.json；runtime.cors 依据 data/probe/20261204/cors-probe.json（null = 未探测，见 runtime.corsNote）。
+feed_id: rti-tw
+name: 中央廣播電臺（RTI）
+channel_tier: official
+origin: broadcaster
+adapter: rti
+url: "https://www.rti.org.tw/programview?uid=4"
+days: 1
+coverage: "92 条/页"
+priority: 3
+status: pending
+license: 版权归 RTI
+probe: null
+note: 可解析（日期+时间+标题），但页面无频道字段，无法归属到具体频率；不硬接
+runtime:
+  cors: null
+  render: false
+  throttleMs: 300
+  corsNote: 未探测（不在 data/probe/20261204/cors-probe.json）
