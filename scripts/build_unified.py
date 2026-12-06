@@ -17,7 +17,6 @@ rules/sources.tsv + rules/upstream-feeds.tsv 的 priority 列）。规则源数�
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
 from collections import defaultdict
@@ -30,7 +29,8 @@ import cnrtv as A  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
-from collector.paths import resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
+from collector import anchor as ANCHOR  # noqa: E402  锚点取用：本地优先，缺失时按 CNRTINFOS_REF 从 CDN 回落
+from collector.paths import from_env as anchor_paths, resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
 from merge_sources import format_conflicts_tsv, merge_channel, parse_priority, primary_source  # noqa: E402
 from crosscheck_kuke31 import FILLERS  # noqa: E402  社区源占位标题（与对拍脚本同一集合）
 from exec_rules import load_yaml  # noqa: E402  与执行器同一套 YAML 解析（pyyaml 或标准库回退）
@@ -40,7 +40,8 @@ NOW = datetime.now(TZ)
 RULES_ROOT = resolve_rules_root(ROOT)
 OUT = ROOT / "site"
 MAP = RULES_ROOT / "cnrtv-channel-map.tsv"
-CHANNELS = Path(os.environ.get("CNRTINFOS_PATH", str(Path(__file__).resolve().parent.parent.parent / "cnrtinfos"))) / "dist" / "cnrtinfos.json"
+_ANCHOR = anchor_paths()          # 本地锚点优先；缺失时回落到 CDN（见 collector/anchor.py）
+CHANNELS = _ANCHOR.registry       # 本地名录路径；实际读取走 ANCHOR.load_registry（可回落）
 
 
 def load_cnr(big_channels):
@@ -198,7 +199,7 @@ def load_rule_data(rules: dict, fill_only: set, today) -> tuple[dict, dict]:
 
 def main():
     mapping = load_map()
-    big = json.loads(CHANNELS.read_text(encoding="utf-8"))
+    big = ANCHOR.load_registry(_ANCHOR)
     by_id = {c["id"]: c for c in big["channels"]}
     today = NOW.date()
     monday = today - timedelta(days=today.isoweekday() - 1)

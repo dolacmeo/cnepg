@@ -57,7 +57,7 @@ async fn channels_filters_and_cursor_pagination() {
     assert_eq!(str(&items2[0], "id"), "cctv3.cn");
     assert_eq!(str(&items2[1], "id"), "rthkradio1.cn");
     assert!(p2["nextCursor"].is_null());
-    for key in ["id", "number", "name", "mediaType", "level", "province", "gb", "logo", "hasProgrammes"] {
+    for key in ["id", "number", "name", "mediaType", "level", "province", "gb", "logo", "logoCdn", "hasProgrammes"] {
         assert!(items[0].get(key).is_some(), "missing {key}");
     }
 
@@ -102,6 +102,7 @@ async fn channel_detail_matches_contract_and_404() {
     assert_eq!(ch["province"], "中央");
     assert_eq!(ch["gb"], "000000");
     assert!(ch["logo"].is_null());
+    assert!(ch["logoCdn"].is_null(), "fixture 没有 logoCdn 字段时为 null");
     assert_eq!(ch["aliases"], json!(["CCTV1", "央视一套", "中央电视台综合频道"]));
     assert_eq!(ch["frequencies"], json!([{ "band": "satellite", "value": "3808 H 27500", "city": null }]));
     assert_eq!(ch["days"], json!([{ "date": "2026-12-04", "count": 7, "source": "cntv-zh" }, { "date": "2026-12-05", "count": 5, "source": "cntv-zh" }]));

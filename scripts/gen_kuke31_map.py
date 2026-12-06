@@ -24,11 +24,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from collector.paths import resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
+from collector import anchor as ANCHOR  # noqa: E402  锚点取用：本地优先，缺失时按 CNRTINFOS_REF 从 CDN 回落
+from collector.paths import from_env as anchor_paths, resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
 OUT = resolve_rules_root(ROOT) / "upstream-kuke31-xmltv-channels.tsv"
 CACHE = ROOT / "tmp" / "exec-cache" / "kuke31-xmltv"
 URL = "https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"
-CHANNELS = Path(os.environ.get("CNRTINFOS_PATH", str(ROOT.parent / "cnrtinfos"))) / "dist" / "cnrtinfos.json"
+_ANCHOR = anchor_paths()          # 本地锚点优先；缺失时回落到 CDN（见 collector/anchor.py）
+CHANNELS = _ANCHOR.registry       # 本地名录路径；实际读取走 ANCHOR.load_registry（可回落）
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36 cnepg-gen-kuke31-map/0.1"
 
 # 人工裁决：uid → 处理方式
@@ -86,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     progs: dict[str, int] = {}
     for p in root.findall("programme"):
         progs[p.get("channel", "")] = progs.get(p.get("channel", ""), 0) + 1
-    big = json.loads(CHANNELS.read_text(encoding="utf-8"))
+    big = ANCHOR.load_registry(_ANCHOR)
     by_id = {c["id"]: c for c in big["channels"]}
     index: dict[str, list[dict]] = {}
     for c in big["channels"]:

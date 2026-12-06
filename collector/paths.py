@@ -12,6 +12,9 @@ rules/：rules/、sources/、schema/ 子目录，以及 upstream-*.tsv、cnrtv-c
   CNEPG_OPS_JSON     运行参数（proxy 等），默认 <仓库根>/epg/ops.json
   CNEPG_WINDOW_JSON  归档窗口契约，默认 <仓库根>/epg/window.json
   CNRTINFOS_PATH     频道名录锚点仓库（现有脚本已识别的同名变量），默认 <仓库根>/../cnrtinfos
+  CNRTINFOS_REF      cnrtinfos 产物标签（默认 20261206）；构建链路用日期标签，不用 latest
+  CNRTINFOS_CDN      cnrtinfos 的 jsDelivr 基址；本地锚点缺失时回落到它，置空则关闭回落
+  CNRTINFOS_TTL_HOURS 远端锚点缓存时长（小时），默认 12
   CNEPG_CACHE_DIR    tmp 缓存卷，默认 /cache（存在才启用）
   CNEPG_OUT_DIR      产物输出卷，默认 /out（存在才启用）
 """
@@ -31,12 +34,18 @@ ENV_WINDOW_JSON = "CNEPG_WINDOW_JSON"
 ENV_CACHE_DIR = "CNEPG_CACHE_DIR"
 ENV_OUT_DIR = "CNEPG_OUT_DIR"
 ENV_ANCHOR = "CNRTINFOS_PATH"
+ENV_REF = "CNRTINFOS_REF"
+ENV_CDN = "CNRTINFOS_CDN"
+ENV_TTL = "CNRTINFOS_TTL_HOURS"
 ENV_REPO = "CNEPG_REPO"
 ENV_TOKEN = "GITHUB_TOKEN"
 DEFAULT_REPO = "dolacmeo/cnepg"
 DEFAULT_CACHE_DIR = "/cache"
 DEFAULT_OUT_DIR = "/out"
 DEFAULT_RULES_DIRNAME = "rules"   # 「源与规则根目录」的默认目录名
+DEFAULT_CDN = "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos"
+DEFAULT_REF = "20261206"          # cnrtinfos 首个正式版（日期即版本号）；构建链路锁标签，不用 latest
+DEFAULT_TTL_HOURS = 12.0
 
 
 def _dir_option(env: dict, name: str, default: str) -> Path | None:
@@ -59,6 +68,9 @@ class Paths:
     anchor: Path              # cnrtinfos 锚点仓库（频道名录 dist/cnrtinfos.json）
     cache_dir: Path | None    # tmp 缓存卷（/cache），None = 不启用
     out_dir: Path | None      # 产物卷（/out），None = 不启用
+    ref: str = DEFAULT_REF    # cnrtinfos 产物标签（日期即版本号）
+    cdn: str = DEFAULT_CDN    # 本地锚点缺失时的回落基址；空串 = 只用本地
+    ttl_hours: float = DEFAULT_TTL_HOURS
 
     # ---- 规则根下的布局（迁目录时只需改这几行）----
     @property
@@ -89,6 +101,27 @@ class Paths:
     @property
     def registry(self) -> Path:
         return self.anchor / "dist" / "cnrtinfos.json"
+
+    # ---- cnrtinfos 远端产物（见 anchor.py）----
+    @property
+    def cdn_base(self) -> str:
+        """CDN 基址，不含标签；空串表示不回落到远端。"""
+        return (self.cdn or "").rstrip("/")
+
+    @property
+    def anchor_cache(self) -> Path:
+        """远端锚点缓存目录（tmp/ 已 gitignore）：tmp/cnrtinfos/<ref>/。"""
+        return self.tmp / "cnrtinfos" / (self.ref or "latest")
+
+    @property
+    def registry_url(self) -> str:
+        """名录地址：<cdn>@<ref>/min/cnrtinfos.json（标签锁定，不用 version.json 的 base）。"""
+        return f"{self.cdn_base}@{self.ref}/min/cnrtinfos.json"
+
+    @property
+    def logo_dir(self) -> Path:
+        """本地台标目录（x256 WebP）；远端回落见 anchor.logo_url。"""
+        return self.anchor / "images" / "channels" / "x256"
 
     # ---- 仓库内固定布局（脚本写死；这里只是单一事实来源）----
     @property
@@ -168,10 +201,19 @@ def from_env(env: dict | None = None, rules_root: Path | str | None = None) -> P
     env = os.environ if env is None else env
     root = Path(env.get(ENV_ROOT) or HERE.parent).expanduser().resolve()
     anchor = Path(env.get(ENV_ANCHOR) or (root.parent / "cnrtinfos")).expanduser().resolve()
+    cdn = env.get(ENV_CDN)
+    ref = (env.get(ENV_REF) or DEFAULT_REF).strip()
+    try:
+        ttl = float(env.get(ENV_TTL) or DEFAULT_TTL_HOURS)
+    except ValueError:
+        ttl = DEFAULT_TTL_HOURS
     return Paths(
         root=root,
         rules_root=resolve_rules_root(root, env, rules_root),
         anchor=anchor,
         cache_dir=_dir_option(env, ENV_CACHE_DIR, DEFAULT_CACHE_DIR),
         out_dir=_dir_option(env, ENV_OUT_DIR, DEFAULT_OUT_DIR),
+        ref=ref or DEFAULT_REF,
+        cdn=(DEFAULT_CDN if cdn is None else cdn.strip()),
+        ttl_hours=ttl,
     )

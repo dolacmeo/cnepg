@@ -10,14 +10,17 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CNRTINFOS = Path(os.environ.get("CNRTINFOS_PATH", str(ROOT.parent / "cnrtinfos")))
-REGISTRY = CNRTINFOS / "dist" / "cnrtinfos.json"
+sys.path.insert(0, str(ROOT))
+from collector import anchor as ANCHOR  # noqa: E402  锚点取用：本地优先，缺失时按 CNRTINFOS_REF 从 CDN 回落
+from collector.paths import from_env as anchor_paths  # noqa: E402
+
+_ANCHOR = anchor_paths()
+REGISTRY = _ANCHOR.registry       # 本地名录路径；实际读取走 ANCHOR.load_registry（可回落）
 OUT = ROOT / "site" / "all.json"
 
 
@@ -32,7 +35,7 @@ def try_pinyin():
 
 
 def main() -> int:
-    data = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    data = ANCHOR.load_registry(_ANCHOR)
     pinyin = try_pinyin()
     site_index = {}
     ip = ROOT / "site" / "index.json"

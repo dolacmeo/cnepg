@@ -72,6 +72,8 @@ pub struct ChannelSummary {
     pub gb: String,
     /// 站点内相对路径；无台标为 null
     pub logo: Option<String>,
+    /// 台标绝对地址（cnrtinfos 公开产物，按标签锁定）；无台标为 null
+    pub logo_cdn: Option<String>,
     pub has_programmes: bool,
 }
 
@@ -102,6 +104,8 @@ pub struct NowNextItem {
     pub province: String,
     pub gb: String,
     pub logo: Option<String>,
+    /// 台标绝对地址（cnrtinfos 公开产物，按标签锁定）；无台标为 null
+    pub logo_cdn: Option<String>,
     /// 正在播出：s <= t < e；无节目单或空档为 null
     pub now: Option<crate::model::Programme>,
     /// 下一档：s > t 的第一档；无则 null

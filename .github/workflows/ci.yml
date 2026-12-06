@@ -47,11 +47,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Static compile
-        run: python -m compileall -q scripts
+        run: python -m compileall -q scripts collector
       - name: Unit tests
         run: |
           python scripts/test_check_quality.py
           [ -f scripts/test_merge_sources.py ] && python scripts/test_merge_sources.py || true
           python scripts/test_build_period_release.py   # 标签体系 / 周期合并 / 清理规则 / 布局还原（离线）
+          python collector/test_anchor.py              # cnrtinfos 锚点：URL 拼装 / 本地优先 / CDN 回落（离线，mock 取数）
+          python collector/test_cli.py                 # 采集器参数、退出码、产物守卫（离线）
       - name: Redline scan
         run: python scripts/scan_redline.py

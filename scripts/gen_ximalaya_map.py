@@ -34,10 +34,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from collector.paths import resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
+from collector import anchor as ANCHOR  # noqa: E402  锚点取用：本地优先，缺失时按 CNRTINFOS_REF 从 CDN 回落
+from collector.paths import from_env as anchor_paths, resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
 OUT = resolve_rules_root(ROOT) / "upstream-ximalaya-channels.tsv"
 CACHE = ROOT / "tmp" / "ximalaya-radio-cache"
-CHANNELS = Path(__import__("os").environ.get("CNRTINFOS_PATH", str(ROOT.parent / "cnrtinfos"))) / "dist" / "cnrtinfos.json"
+_ANCHOR = anchor_paths()          # 本地锚点优先；缺失时回落到 CDN（见 collector/anchor.py）
+CHANNELS = _ANCHOR.registry       # 本地名录路径；实际读取走 ANCHOR.load_registry（可回落）
 HOME = "https://mobile.ximalaya.com/radio-first-page-app/homePage"
 SEARCH = "https://mobile.ximalaya.com/radio-first-page-app/search?locationId={lid}&locationTypeId={ltid}&categoryId={cid}&pageNum={page}&pageSize=48"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 cnepg-gen-ximalaya-map/0.1"
@@ -185,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     except (AttributeError, ValueError):
         pass
     radios, requests, failures = enumerate_radios(args.quick)
-    big = json.loads(CHANNELS.read_text(encoding="utf-8"))
+    big = ANCHOR.load_registry(_ANCHOR)
     exact, alias, norms, keys = build_index(big["channels"])
     rows, used, stats = [], {}, {"exact": 0, "alias": 0, "review": 0, "none": 0}
     for rid in sorted(radios):

@@ -12,7 +12,7 @@
 
 用法：
   python scripts/build_bundle.py                 # D = 今天
-  python scripts/build_bundle.py --date 2026-12-04
+  python scripts/build_bundle.py --date YYYY-MM-DD
   python scripts/build_bundle.py --check         # 重建到临时目录并与现有 bundle 比对（幂等验收）
 幂等：同一输入两次构建，除 manifest.generatedAt / index.now|next 外字节一致（gzip mtime=0）。
 """
@@ -23,7 +23,6 @@ import gzip
 import hashlib
 import io
 import json
-import os
 import shutil
 import sys
 import xml.etree.ElementTree as ET
@@ -31,13 +30,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from collector import anchor as A  # noqa: E402  锚点取用：本地检出优先，缺失时按 CNRTINFOS_REF 从 CDN 取
+from collector.paths import from_env as paths_from_env  # noqa: E402
+
 TZ = timezone(timedelta(hours=8))
 SITE = ROOT / "site"
 DIST = ROOT / "dist"
 WINDOW = ROOT / "epg" / "window.json"
-CNRTINFOS = Path(os.environ.get("CNRTINFOS_PATH", str(ROOT.parent / "cnrtinfos")))
-LOGOS = CNRTINFOS / "images" / "channels" / "x256"  # 台标直接取锚点产物；无台标 → logo=null
-REGISTRY = CNRTINFOS / "dist" / "cnrtinfos.json"
+PATHS = paths_from_env()
+LOGOS = PATHS.logo_dir          # 本地 x256 WebP；无图 → logo=null
+REGISTRY = PATHS.registry       # 本地名录；缺失时由 A.load_registry 回落到 CDN
 
 
 def jdump(obj) -> bytes:
@@ -91,11 +94,37 @@ def now_next(programmes: list, as_of: datetime):
     return now, nxt
 
 
+_LOGO_NUMBERS: set[str] | None = None
+
+
+def logo_numbers() -> set[str]:
+    """有台标的台号集合：本地 `logos-*.json` 索引或 CDN 上同一份索引（见 anchor.logo_numbers）。"""
+    global _LOGO_NUMBERS
+    if _LOGO_NUMBERS is None:
+        _LOGO_NUMBERS = A.logo_numbers(PATHS)
+    return _LOGO_NUMBERS
+
+
 def logo_path(number) -> str | None:
+    """站点内相对路径（本地有 x256 WebP 时）；无本地图但锚点索引里有，仍给出 logoCdn。"""
     if not number:
         return None
     p = LOGOS / (str(number) + ".webp")
     return "/logos/x256/" + str(number) + ".webp" if p.exists() else None
+
+
+def logo_cdn(number) -> str | None:
+    """台标的绝对 CDN 地址（标签锁定）；锚点索引说没有这张图时为 null。
+
+    独立于 `logo`：CI 只 sparse-checkout 了 cnrtinfos 的 `dist/`（没有 images/），
+    这时 `logo` 必为 null，而 `logoCdn` 依旧可用——静态站因此不会再出现 404 台标。
+    """
+    if not number:
+        return None
+    n = str(number)
+    if n not in logo_numbers() and not (LOGOS / (n + ".webp")).exists():
+        return None
+    return A.logo_url(PATHS, n)
 
 
 def main() -> int:
@@ -117,7 +146,7 @@ def main() -> int:
     as_of = datetime.fromisoformat(args.as_of) if args.as_of else now
 
     site_manifest = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))
-    registry = {c["id"]: c for c in json.loads(REGISTRY.read_text(encoding="utf-8"))["channels"]}
+    registry = {c["id"]: c for c in A.load_registry(PATHS)["channels"]}
 
     target = ROOT / "tmp" / ("bundle-check-" + D.isoformat()) if args.check else DIST / "bundle" / D.isoformat()
     if target.exists():
@@ -182,6 +211,7 @@ def main() -> int:
               "aliases": meta.get("aliases", []), "mediaType": meta.get("mediaType"), "level": meta.get("level"),
               "status": meta.get("status"), "province": (meta.get("region") or {}).get("province"),
               "gb": (meta.get("region") or {}).get("gb"), "logo": logo_path(meta.get("number")),
+              "logoCdn": logo_cdn(meta.get("number")),
               "frequencies": meta.get("frequencies", []), "days": days_list}
         written["site/ch/" + cid + ".json"] = jdump(ch)
         allp = [p for day in days.values() if day in pub_days.get(cid, {}) for p in per_day[day].get(cid, [])
@@ -191,7 +221,8 @@ def main() -> int:
                              "mediaType": meta.get("mediaType"), "level": meta.get("level"),
                              "province": (meta.get("region") or {}).get("province"),
                              "gb": (meta.get("region") or {}).get("gb"),
-                             "logo": logo_path(meta.get("number")), "now": nw, "next": nx})
+                             "logo": logo_path(meta.get("number")), "logoCdn": logo_cdn(meta.get("number")),
+                             "now": nw, "next": nx})
     channels_out.sort(key=lambda x: (x["number"] or "", x["id"]))
     index_out = {"schema": "cnepg/site/v1", "generatedAt": as_of.isoformat(timespec="seconds"), "timezone": "Asia/Shanghai",
                  "days": list(days.values()), "window": {"D": D.isoformat(), "days": list(days.values())},

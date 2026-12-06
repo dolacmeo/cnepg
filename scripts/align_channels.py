@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
 from collections import Counter
@@ -19,9 +18,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "tmp" / "cnrtv-media-all.json"
-CHANNELS = Path(os.environ.get("CNRTINFOS_PATH", str(Path(__file__).resolve().parent.parent.parent / "cnrtinfos"))) / "dist" / "cnrtinfos.json"
+
 sys.path.insert(0, str(ROOT))
-from collector.paths import resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
+from collector import anchor as ANCHOR  # noqa: E402  锚点取用：本地优先，缺失时按 CNRTINFOS_REF 从 CDN 回落
+from collector.paths import from_env as anchor_paths, resolve_rules_root  # noqa: E402  规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
 OUT = resolve_rules_root(ROOT) / "cnrtv-channel-map.tsv"
 
 SYNONYM = [
@@ -94,7 +94,7 @@ def main():
     if extra_path.exists():
         for eid, name in json.loads(extra_path.read_text(encoding="utf-8")).items():
             stations.setdefault(eid, {"eid": eid, "name": name, "broadcaster": "地区页补充"})
-    big = json.loads(CHANNELS.read_text(encoding="utf-8"))
+    big = ANCHOR.load_registry(anchor_paths())   # 本地锚点优先；缺失时按 CNRTINFOS_REF 从 CDN 回落
     radio = [c for c in big["channels"] if c.get("mediaType") == "radio"]
     prov_of = {c["id"]: (c.get("region") or {}).get("province", "") for c in radio}
     idx = []

@@ -147,6 +147,13 @@ ALTER TABLE bundles ADD COLUMN backup_path       TEXT;
 ALTER TABLE bundles ADD COLUMN backup_verified_at TEXT;
 ALTER TABLE bundles ADD COLUMN backup_detail     TEXT;
 "#,
+),
+// 3：台标绝对地址 logo_cdn（cnrtinfos 公开产物地址，见 docs/data-contract.md §6）
+(
+    3,
+    r#"
+ALTER TABLE channels ADD COLUMN logo_cdn TEXT;
+"#,
 )];
 
 /// SQL 参数（避免 `Box<dyn ToSql>` 的对象安全问题）。
@@ -202,6 +209,8 @@ pub struct ChannelRow {
     pub province: String,
     pub gb: String,
     pub logo: Option<String>,
+    /// 台标绝对地址（cnrtinfos 公开产物，按标签锁定）；无台标为 None
+    pub logo_cdn: Option<String>,
     pub has_programmes: bool,
 }
 
@@ -218,6 +227,8 @@ pub struct ChannelDetailRow {
     pub province: String,
     pub gb: String,
     pub logo: Option<String>,
+    /// 台标绝对地址（cnrtinfos 公开产物，按标签锁定）；无台标为 None
+    pub logo_cdn: Option<String>,
     pub frequencies: Vec<Value>,
     pub days: Vec<ChannelDay>,
 }
@@ -488,7 +499,7 @@ impl Store {
         self.with(move |c| {
             let d = c
                 .query_row(
-                    "SELECT id, number, name, aliases, media_type, level, status, province, gb, logo, frequencies FROM channels WHERE id = ?1",
+                    "SELECT id, number, name, aliases, media_type, level, status, province, gb, logo, logo_cdn, frequencies FROM channels WHERE id = ?1",
                     params![id],
                     |r| {
                         Ok(ChannelDetailRow {
@@ -502,7 +513,8 @@ impl Store {
                             province: r.get(7)?,
                             gb: r.get(8)?,
                             logo: r.get(9)?,
-                            frequencies: json_col(r, 10)?,
+                            logo_cdn: r.get(10)?,
+                            frequencies: json_col(r, 11)?,
                             days: Vec::new(),
                         })
                     },
@@ -735,7 +747,7 @@ fn list_channels(c: &Connection, f: &ChannelFilter, after: Option<(String, Strin
     }
     p.push(Val::Int(limit as i64 + 1));
     let sql = format!(
-        "SELECT c.id, c.number, c.name, c.media_type, c.level, c.province, c.gb, c.logo, c.has_programmes FROM channels c{where_clause}{} ORDER BY c.number, c.id LIMIT ?",
+        "SELECT c.id, c.number, c.name, c.media_type, c.level, c.province, c.gb, c.logo, c.logo_cdn, c.has_programmes FROM channels c{where_clause}{} ORDER BY c.number, c.id LIMIT ?",
         match &after {
             Some(_) if where_clause.is_empty() => " WHERE (c.number, c.id) > (?, ?)",
             Some(_) => " AND (c.number, c.id) > (?, ?)",
@@ -762,7 +774,8 @@ fn channel_row(r: &Row<'_>) -> rusqlite::Result<ChannelRow> {
         province: r.get(5)?,
         gb: r.get(6)?,
         logo: r.get(7)?,
-        has_programmes: r.get::<_, i64>(8)? != 0,
+        logo_cdn: r.get(8)?,
+        has_programmes: r.get::<_, i64>(9)? != 0,
     })
 }
 
@@ -824,6 +837,7 @@ pub fn channel_values(ch: &Channel, updated_at: &str) -> Result<Vec<Val>> {
         Val::Text(ch.province.clone()),
         Val::Text(ch.gb.clone()),
         ch.logo.clone().map(Val::Text).unwrap_or(Val::Null),
+        ch.logo_cdn.clone().map(Val::Text).unwrap_or(Val::Null),
         Val::Text(json_text(&ch.aliases)?),
         Val::Text(json_text(&ch.frequencies)?),
         Val::Text(updated_at.to_string()),

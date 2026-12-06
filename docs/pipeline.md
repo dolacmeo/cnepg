@@ -14,7 +14,9 @@ scripts/daily_run.py（计划任务 cnepg-daily-0330 / cnepg-daily-1130）
   └─ scripts/archive_release.py     归档到 GitHub Release（日版、latest、旧标签改名、滚动清理）
 ```
 
-所有脚本在仓库根目录运行，Python 3.10+，只用标准库（有 pyyaml + jsonschema 时用完整实现，否则回退到标准库子集）；频道名录锚点仓库 cnrtinfos 默认在 `../cnrtinfos`，可用环境变量 `CNRTINFOS_PATH` 指定。
+所有脚本在仓库根目录运行，Python 3.10+，只用标准库（有 pyyaml + jsonschema 时用完整实现，否则回退到标准库子集）；频道名录锚点仓库 cnrtinfos 默认在 `../cnrtinfos`，可用环境变量 `CNRTINFOS_PATH` 指定；本地没有检出时按
+`CNRTINFOS_CDN@CNRTINFOS_REF`（默认 `https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206`）回落到公开产物，
+缓存落在 `tmp/cnrtinfos/<ref>/`（见 [collector/anchor.py](../collector/anchor.py)）。
 
 退出码（采集器与 `daily_run.py` 一致）：**0** 成功；**2** 参数或预检失败；**3** 抓取或合并失败；**4** 质量门失败；**5** bundle 失败；**6** 归档失败（不阻断已推送的数据）；**7** 修正链路失败；**9** 数据分支推送失败（`daily_run.py`）。
 

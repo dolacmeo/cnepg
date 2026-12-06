@@ -11,7 +11,7 @@
   python scripts/exec_rules.py --dry-run           # 只打印计划（请求清单 / 缓存命中 / 输出路径），不联网、不落盘
   python scripts/exec_rules.py --check             # 只校验规则（schema + 语义），任一不过非零退出
   python scripts/exec_rules.py --offline           # 只用缓存，不联网（缓存缺失或过期的源记为 skipped）
-  python scripts/exec_rules.py --today 2026-12-04  # 指定 D（默认 +08:00 当前日期；对拍时与 adapter 产物对齐）
+  python scripts/exec_rules.py --today YYYY-MM-DD  # 指定 D（默认 +08:00 当前日期；对拍时与 adapter 产物对齐）
   python scripts/exec_rules.py --force-fetch       # 越过管线门禁强制联网
 
 缓存固定在 tmp/exec-cache/<feed>/，与 adapters 的 tmp/cnrtv-cache、tmp/tvmao-cache 隔离，后台采集管线运行期间互不写入。
@@ -382,11 +382,28 @@ def read_tsv(path: Path) -> list[dict]:
 
 
 def _resolve_registry_path(spec: str) -> Path:
+    """规则里的 registry.file：CNRTINFOS_PATH 覆盖目录，否则按规则相对仓库根解析。"""
     import os
     env = os.environ.get("CNRTINFOS_PATH")
     if env:
         return Path(env) / "dist" / Path(spec).name
     return (ROOT / spec).resolve()
+
+
+def registry_doc(spec: dict) -> dict:
+    """读频道名录：本地文件优先，缺失时按 CNRTINFOS_REF 从 CNRTINFOS_CDN 回落（见 collector/anchor.py）。
+
+    回落只在规则真的用到名录（name / name-norm / contain）时发生；离线环境照旧报错。
+    """
+    path = _resolve_registry_path(spec["file"])
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    from collector import anchor as A
+    from collector.paths import from_env
+    try:
+        return A.load_registry(from_env())
+    except A.AnchorError as exc:
+        raise RuleError(f"{exc}（也可用环境变量 CNRTINFOS_PATH 指定目录）") from exc
 
 
 def norm_cnepg(s: str) -> str:
@@ -440,10 +457,7 @@ def build_mapping(rule: dict) -> tuple[dict[str, str], dict[str, str]]:
 
 def load_registry(rule: dict) -> list[dict]:
     spec = rule["mapping"]["registry"]
-    path = _resolve_registry_path(spec["file"])
-    if not path.exists():
-        raise RuleError(f"频道注册表不存在 {path}（可用环境变量 CNRTINFOS_PATH 指定目录）")
-    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc = registry_doc(spec)
     channels = doc[spec.get("channels", "channels")]
     return channels if isinstance(channels, list) else list(channels.values())
 

@@ -18,7 +18,7 @@
 
 用法：
   python collector/cli.py                                   # D = 今天（Asia/Shanghai），全流程
-  python collector/cli.py --date 2026-12-05 --skip-fetch --skip-publish
+  python collector/cli.py --date YYYY-MM-DD --skip-fetch --skip-publish
   python collector/cli.py --proxy http://127.0.0.1:7897 --prune
 退出码（与 scripts/daily_run.py 一致）：0 成功；2 参数/预检失败；3 抓取或合并失败；4 质量门失败；
 5 bundle 失败；6 发布失败；7 修正链路失败。
@@ -598,8 +598,10 @@ def preflight(args: argparse.Namespace, paths: P.Paths) -> list[str]:
     errs = []
     if not (paths.scripts / "run_pipeline.py").exists():
         errs.append(f"仓库根下没有 scripts/run_pipeline.py：{paths.root}（可用 CNEPG_ROOT 指定仓库根）")
-    if not paths.registry.exists():
-        errs.append(f"频道名录锚点不存在：{paths.registry}（把 cnrtinfos 挂到 /cnrtinfos 或设 CNRTINFOS_PATH）")
+    if not paths.registry.exists() and not paths.cdn_base:
+        # 本地没检出且关闭了回落（CNRTINFOS_CDN 置空）才算预检失败；开着回落时取数阶段自行下载
+        errs.append(f"频道名录锚点不存在：{paths.registry}（把 cnrtinfos 挂到 /cnrtinfos、设 CNRTINFOS_PATH，"
+                    "或设 CNRTINFOS_CDN 从 CDN 回落）")
     if args.rules_dir:
         for sub in ("rules", "sources"):
             if not (paths.rules_root / sub).is_dir():

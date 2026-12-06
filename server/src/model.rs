@@ -73,6 +73,9 @@ pub struct Channel {
     pub gb: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub logo: Option<String>,
+    /// 台标绝对地址（cnrtinfos 公开产物，按标签锁定）；无台标时省略
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_cdn: Option<String>,
     #[serde(default)]
     pub frequencies: Vec<Value>,
     #[serde(default)]
@@ -95,6 +98,9 @@ pub struct IndexChannel {
     pub gb: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub logo: Option<String>,
+    /// 台标绝对地址（cnrtinfos 公开产物，按标签锁定）；无台标时省略
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logo_cdn: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub now: Option<Programme>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

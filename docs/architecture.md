@@ -62,6 +62,20 @@ store（SQLite）+ cache（LRU、ETag）──▶ REST /v1 · OpenAPI · MCP /mc
 | `cnrtv-channel-map.tsv` | 电台之家频道对齐表，由 `scripts/align_channels.py` 按 cnrtinfos 规范生成 |
 | `diff-whitelist.yaml` | 规则路径与适配器路径对拍时可解释差异的白名单 |
 
+### 频道名录锚点（cnrtinfos）
+
+频道 / ID / 台标 / 频率名录来自 [cnrtinfos](https://github.com/dolacmeo/cnrtinfos)（CC BY 4.0），取用集中在
+[collector/anchor.py](../collector/anchor.py)：
+
+| 来源 | 条件 | 说明 |
+|---|---|---|
+| 本地检出 | `CNRTINFOS_PATH` 指向的目录存在 `dist/cnrtinfos.json` | 默认 `../cnrtinfos`；离线、可审计，采集与构建的首选 |
+| jsDelivr 产物 | 本地缺失且 `CNRTINFOS_CDN` 非空 | `<cdn>@<CNRTINFOS_REF>/min/`，缓存到 `tmp/cnrtinfos/<ref>/`（带 TTL 与 `meta.json`） |
+
+地址一律用**日期标签**拼（默认 `CNRTINFOS_REF=20261206`），不读产物里的 `version.json.base`——那份文件在日期标签上
+仍写着 `@latest`，照它拼会随发布漂移。频道数据因此同时带 `logo`（站点内相对路径，本地已镜像时才有）与
+`logoCdn`（该标签下 `images/channels/x256/<台号>.webp` 的绝对地址），消费方优先用后者。
+
 规则由 `scripts/exec_rules.py` 执行：负责缓存、限流、重试、熔断、UA、渲染（`runtime.render: true` 时用 Playwright）与落盘，取数与解析按规则文件进行；规则无法表达的源（Nuxt payload、XHR、签名等）在 `adapter` 字段填 Python handler 模块名，由 `scripts/adapters/<name>.py` 处理。规则根目录可用 `CNEPG_RULES_DIR` 改，`collector/paths.py` 是唯一的定义处。
 
 ### 新增或替换一个源

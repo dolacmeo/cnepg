@@ -111,6 +111,7 @@ fn summary(c: &ChannelRow) -> ChannelSummary {
         province: c.province.clone(),
         gb: c.gb.clone(),
         logo: c.logo.clone(),
+        logo_cdn: c.logo_cdn.clone(),
         has_programmes: c.has_programmes,
     }
 }
@@ -214,6 +215,7 @@ pub async fn get_channel(State(ctx): State<AppCtx>, Path(id): Path<String>) -> R
         province: d.province,
         gb: d.gb,
         logo: d.logo,
+        logo_cdn: d.logo_cdn,
         frequencies: d.frequencies,
         days: d.days,
     }))
@@ -307,6 +309,7 @@ pub async fn now_next(State(ctx): State<AppCtx>, Query(q): Query<Q>) -> Result<J
                 province: c.province.clone(),
                 gb: c.gb.clone(),
                 logo: c.logo.clone(),
+                logo_cdn: c.logo_cdn.clone(),
                 now: raw.now.get(&c.id).map(ProgrammeRow::to_programme),
                 next: raw.next.get(&c.id).map(ProgrammeRow::to_programme),
             })

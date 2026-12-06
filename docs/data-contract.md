@@ -63,6 +63,7 @@ site/（或 bundle 内的 site/）
       "id": "cctv1.cn", "number": "0000000001", "name": "CCTV-1 综合",
       "mediaType": "tv", "level": "central", "province": "中央", "gb": "000000",
       "logo": "/logos/x256/0000000001.webp",
+      "logoCdn": "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206/images/channels/x256/0000000001.webp",
       "now":  { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "新闻联播" },
       "next": { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "天气预报" }
     },
@@ -81,7 +82,8 @@ site/（或 bundle 内的 site/）
 | `level` | `central` / `province` / `city` / `county` / `overseas` | 是 | 层级 |
 | `province` | string | 是 | 省级名称 |
 | `gb` | string | 是 | 6 位行政区划码（中央级为 `000000`） |
-| `logo` | string / null | 是 | 台标路径；无台标为 `null` |
+| `logo` | string / null | 是 | 台标路径（站点内相对路径）；无台标为 `null` |
+| `logoCdn` | string / null | 否 | 台标绝对地址（cnrtinfos 公开产物，按 `CNRTINFOS_REF` 锁定）；无台标或未启用回落为 `null` |
 | `now` / `next` | object / null | 是 | 当前 / 下一档；无节目单为 `null` |
 
 - `window`：bundle 锚定的 D 与两天窗口；`days` 只列窗口内有分片的日期。
@@ -126,6 +128,7 @@ site/（或 bundle 内的 site/）
   "province": "中央",
   "gb": "000000",
   "logo": "/logos/x256/0000000001.webp",
+  "logoCdn": "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206/images/channels/x256/0000000001.webp",
   "frequencies": [],
   "days": [
     { "date": "<YYYY-MM-DD>", "count": 34, "source": "cntv-zh" },
@@ -170,4 +173,9 @@ site/（或 bundle 内的 site/）
 - 时间以带偏移的 ISO 8601 为准，消费方不重新解释时区。
 - 服务端对 `/v1/*` 响应带 `ETag` / `Cache-Control`：列表类接口的 `max-age` 由 `CNEPG_CACHE_TTL_SECS` 决定，`/v1/now-next` 由 `CNEPG_NOW_NEXT_TTL_SECS` 决定，节目单与 XMLTV 由 `CNEPG_PROGRAMMES_TTL_SECS` 决定并附带 `stale-while-revalidate=86400`。
 - 数据缺失时的降级：`logo` 为 `null` 表示无台标；`now` 为 `null` 表示暂无节目单。
+- 台标两个字段并存：`logo` 是站点内相对路径（本地已镜像时才给），`logoCdn` 是 cnrtinfos 公开产物上的绝对地址，
+  与 `CNRTINFOS_REF` 同一个不可变标签。消费方优先用 `logoCdn`（不依赖本站是否拷贝了图片），没有再用 `logo`；
+  两者都为 `null` 表示该频道确实没有台标（cnrtinfos 名录里 `logos-*.json` 的 `missing`）。
+- 频道名录由 [collector/anchor.py](../collector/anchor.py) 取用：本地 `CNRTINFOS_PATH` 优先，缺失时按
+  `CNRTINFOS_CDN@CNRTINFOS_REF` 拉 `min/cnrtinfos.json` 并缓存到 `tmp/cnrtinfos/<ref>/`。
 - 契约变更必须升版本号（`cnepg/…/v2`），消费方同时兼容当前与上一版一个发布周期。

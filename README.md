@@ -194,3 +194,6 @@ MCP 工具与 REST 一一对应，共 6 个：`search_channels`、`get_channel`�
 ## 关联项目
 
 - [cnrtinfos](https://github.com/dolacmeo/cnrtinfos) —— 频道 / ID / 台标 / 频率名录的数据锚点（`dist/cnrtinfos.json`，CC BY 4.0）。节目单的采集、归档与接口都在本仓库。
+  自 20261206 起它把产物按日期标签发布到 jsDelivr（`https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206/min/`），
+  本仓库的锚点取用见 [collector/anchor.py](collector/anchor.py)：本地检出优先，缺失时按 `CNRTINFOS_REF` 从 CDN 回落；
+  频道数据里的 `logoCdn` 就是该标签下 `images/channels/x256/<台号>.webp` 的绝对地址。

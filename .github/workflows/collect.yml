@@ -47,7 +47,10 @@ jobs:
         with:
           repository: dolacmeo/cnrtinfos
           path: cnrtinfos
-          sparse-checkout: dist
+          # dist/ 有名录与台标索引；images/channels/x256 让 logo 走本地相对路径（缺失时 build_bundle 自动给 logoCdn）
+          sparse-checkout: |
+            dist
+            images/channels/x256
           sparse-checkout-cone-mode: true
 
       - name: Compute D (Asia/Shanghai)

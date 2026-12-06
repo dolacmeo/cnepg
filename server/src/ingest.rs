@@ -721,11 +721,13 @@ fn write_bundle(conn: &Connection, lb: &LoadedBundle, ingested_at: &str) -> Resu
     for ch in &lb.channels {
         let v = store::channel_values(ch, ingested_at)?;
         tx.execute(
-            "INSERT INTO channels (id, number, name, media_type, level, status, province, gb, logo, aliases, frequencies, updated_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+            "INSERT INTO channels (id, number, name, media_type, level, status, province, gb, logo, logo_cdn, aliases, frequencies, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
              ON CONFLICT(id) DO UPDATE SET number = excluded.number, name = excluded.name, media_type = excluded.media_type,
                level = excluded.level, status = excluded.status, province = excluded.province, gb = excluded.gb,
-               logo = excluded.logo, aliases = excluded.aliases, frequencies = excluded.frequencies, updated_at = excluded.updated_at",
+               logo = COALESCE(excluded.logo, channels.logo),
+               logo_cdn = COALESCE(excluded.logo_cdn, channels.logo_cdn),
+               aliases = excluded.aliases, frequencies = excluded.frequencies, updated_at = excluded.updated_at",
             params_from_iter(v.iter()),
         )?;
     }
@@ -733,14 +735,15 @@ fn write_bundle(conn: &Connection, lb: &LoadedBundle, ingested_at: &str) -> Resu
     if let Some(idx) = &lb.index {
         for c in &idx.channels {
             tx.execute(
-                "INSERT INTO channels (id, number, name, media_type, level, province, gb, logo, updated_at)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                "INSERT INTO channels (id, number, name, media_type, level, province, gb, logo, logo_cdn, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
                  ON CONFLICT(id) DO UPDATE SET
                    number = CASE WHEN excluded.number != '' THEN excluded.number ELSE channels.number END,
                    name = CASE WHEN excluded.name != '' THEN excluded.name ELSE channels.name END,
                    media_type = excluded.media_type, level = excluded.level, province = excluded.province, gb = excluded.gb,
-                   logo = COALESCE(excluded.logo, channels.logo), updated_at = excluded.updated_at",
-                params![c.id, c.number, c.name, c.media_type, c.level, c.province, c.gb, c.logo, ingested_at],
+                   logo = COALESCE(excluded.logo, channels.logo),
+                   logo_cdn = COALESCE(excluded.logo_cdn, channels.logo_cdn), updated_at = excluded.updated_at",
+                params![c.id, c.number, c.name, c.media_type, c.level, c.province, c.gb, c.logo, c.logo_cdn, ingested_at],
             )?;
         }
     }

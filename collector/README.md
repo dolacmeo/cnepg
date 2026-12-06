@@ -81,7 +81,10 @@ docker run --rm \
 
 - Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`：镜像里浏览器装在 `/ms-playwright`（`PLAYWRIGHT_BROWSERS_PATH`），非 root 也能用；以 root 跑时 chromium 无 `--no-sandbox` 会拒绝启动，渲染型源会记为失败，其余源不受影响。
 - `/cache`：挂了卷才启用；把卷直接挂到 `/work/tmp` 也行（此时不再同步）。`/out` 同理。
-- 锚点仓库：脚本通过 `CNRTINFOS_PATH`（镜像内默认 `/cnrtinfos`）读频道名录 `dist/cnrtinfos.json`，不挂会在预检时报错（退出 2）。
+- 锚点仓库：脚本通过 `CNRTINFOS_PATH`（镜像内默认 `/cnrtinfos`）读频道名录 `dist/cnrtinfos.json`；
+  本地没挂时按 `CNRTINFOS_CDN@CNRTINFOS_REF` 从 jsDelivr 取 `min/cnrtinfos.json`、`logos-*.json`
+  （缓存 `tmp/cnrtinfos/<ref>/`），不再退出。两者都不可用才报错（退出 2）。
+  `CNRTINFOS_REF` 默认 `20261206`（日期标签不可变，别用 `latest`）；`CNRTINFOS_CDN` 置空 = 只用本地。
 - 构建参数 `PIP_INDEX_URL`、`PLAYWRIGHT_DOWNLOAD_HOST`、`DEBIAN_MIRROR` 只在访问官方源很慢时使用；GitHub Actions 不传，用官方源。
 
 ## 6. GitHub Actions
