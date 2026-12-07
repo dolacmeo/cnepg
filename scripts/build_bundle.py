@@ -26,21 +26,22 @@ import json
 import shutil
 import sys
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from collector import anchor as A  # noqa: E402  锚点取用：本地检出优先，缺失时按 CNRTINFOS_REF 从 CDN 取
-from collector.paths import from_env as paths_from_env  # noqa: E402
+from collector.paths import from_env as paths_from_env, resolve_rules_root  # noqa: E402
+from site_common import channel_fields, now_next  # noqa: E402
 
 TZ = timezone(timedelta(hours=8))
 SITE = ROOT / "site"
 DIST = ROOT / "dist"
 WINDOW = ROOT / "epg" / "window.json"
 PATHS = paths_from_env()
-LOGOS = PATHS.logo_dir          # 本地 x256 WebP；无图 → logo=null
 REGISTRY = PATHS.registry       # 本地名录；缺失时由 A.load_registry 回落到 CDN
+RULES = resolve_rules_root(ROOT)  # 规则根目录（CNEPG_RULES_DIR，默认 <仓库根>/rules/）
 
 
 def jdump(obj) -> bytes:
@@ -56,6 +57,34 @@ def gz(data: bytes) -> bytes:
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+FUTURE_DAYS = 6  # D+1 … D+6：与 rthk-hk 的 T+6、kuke31 的 7 天对齐
+
+
+def future_day_list(d: date, site_dir: Path, limit: int = FUTURE_DAYS) -> list[str]:
+    """D+1 … D+limit 中根 site/ 实际有分片的日期（升序）；只收窗口之后的连续日。"""
+    out = []
+    for k in range(1, limit + 1):
+        day = (d + timedelta(days=k)).isoformat()
+        if (site_dir / "d" / day).is_dir():
+            out.append(day)
+    return out
+
+
+def load_day(site_dir: Path, day: str) -> tuple[dict, dict]:
+    """读取某日全部分片 → ({cid: programmes}, {cid: source})；空分片不计。"""
+    per: dict = {}
+    src: dict = {}
+    ddir = site_dir / "d" / day
+    if not ddir.exists():
+        return per, src
+    for p in sorted(ddir.glob("*.json")):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        if doc.get("programmes"):
+            per[doc["id"]] = doc["programmes"]
+            src[doc["id"]] = doc.get("source", "")
+    return per, src
 
 
 def xmltv_time(iso: str) -> str:
@@ -79,52 +108,30 @@ def build_xmltv(index: dict, progs: dict, day: str) -> bytes:
     return b'<?xml version="1.0" encoding="UTF-8"?>' + b"\n" + ET.tostring(root, encoding="utf-8") + b"\n"
 
 
-def now_next(programmes: list, as_of: datetime):
-    """按 as_of 落点判定 now/next；生成端计算，客户端不重算。"""
-    iso = as_of.isoformat()
-    now = nxt = None
-    for p in sorted(programmes, key=lambda x: x["s"]):
-        if p["e"] <= iso:
-            continue
-        if p["s"] <= iso:
-            now = p
-        else:
-            nxt = p
-            break
-    return now, nxt
+def source_licenses() -> dict[str, str]:
+    """rules/sources.tsv 的 license 列（源自行声明的许可文本）；缺表或缺列时返回空表。
 
-
-_LOGO_NUMBERS: set[str] | None = None
-
-
-def logo_numbers() -> set[str]:
-    """有台标的台号集合：本地 `logos-*.json` 索引或 CDN 上同一份索引（见 anchor.logo_numbers）。"""
-    global _LOGO_NUMBERS
-    if _LOGO_NUMBERS is None:
-        _LOGO_NUMBERS = A.logo_numbers(PATHS)
-    return _LOGO_NUMBERS
-
-
-def logo_path(number) -> str | None:
-    """站点内相对路径（本地有 x256 WebP 时）；无本地图但锚点索引里有，仍给出 logoCdn。"""
-    if not number:
-        return None
-    p = LOGOS / (str(number) + ".webp")
-    return "/logos/x256/" + str(number) + ".webp" if p.exists() else None
-
-
-def logo_cdn(number) -> str | None:
-    """台标的绝对 CDN 地址（标签锁定）；锚点索引说没有这张图时为 null。
-
-    独立于 `logo`：CI 只 sparse-checkout 了 cnrtinfos 的 `dist/`（没有 images/），
-    这时 `logo` 必为 null，而 `logoCdn` 依旧可用——静态站因此不会再出现 404 台标。
+    随 coverage.json 的 faces.sourceLicense 下发，服务端据此在 /v1/sources 与 /v1/coverage 暴露许可。
     """
-    if not number:
-        return None
-    n = str(number)
-    if n not in logo_numbers() and not (LOGOS / (n + ".webp")).exists():
-        return None
-    return A.logo_url(PATHS, n)
+    path = RULES / "sources.tsv"
+    if not path.exists():
+        return {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if not lines:
+        return {}
+    header = lines[0].split("\t")
+    if "feed_id" not in header or "license" not in header:
+        return {}
+    fi, li = header.index("feed_id"), header.index("license")
+    out: dict[str, str] = {}
+    for line in lines[1:]:
+        cells = line.split("\t")
+        if len(cells) <= max(fi, li) or not cells[fi].strip():
+            continue
+        lic = cells[li].strip()
+        if lic and lic != "-":
+            out[cells[fi].strip()] = lic
+    return out
 
 
 def main() -> int:
@@ -144,6 +151,11 @@ def main() -> int:
     D = datetime.fromisoformat(args.date).date() if args.date else now.date()
     days = {"d1": (D - timedelta(days=1)).isoformat(), "d0": D.isoformat()}
     as_of = datetime.fromisoformat(args.as_of) if args.as_of else now
+    if args.check and args.as_of is None:
+        # 幂等比对要用与已归档 bundle 相同的判定时刻：now/next 随时刻变化，而 checksums.json 的 bytes 是原始字节数
+        live_manifest = DIST / "bundle" / D.isoformat() / "manifest.json"
+        if live_manifest.exists():
+            as_of = datetime.fromisoformat(json.loads(live_manifest.read_text(encoding="utf-8"))["generatedAt"])
 
     site_manifest = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))
     registry = {c["id"]: c for c in A.load_registry(PATHS)["channels"]}
@@ -156,14 +168,15 @@ def main() -> int:
     per_day = {day: {} for day in days.values()}
     src_of = {day: {} for day in days.values()}
     for day in days.values():
-        ddir = SITE / "d" / day
-        if not ddir.exists():
-            continue
-        for p in sorted(ddir.glob("*.json")):
-            doc = json.loads(p.read_text(encoding="utf-8"))
-            if doc.get("programmes"):
-                per_day[day][doc["id"]] = doc["programmes"]
-                src_of[day][doc["id"]] = doc.get("source", "")
+        per_day[day], src_of[day] = load_day(SITE, day)
+
+    # 未来日分片（E-10）：D+1 … D+6 有分片就带进 bundle 的 site/d/，只增文件；
+    # manifest.window、coverage、corrections 与 index.json 的 window 都不变（归档语义仍是 D-1 + D）。
+    future = future_day_list(D, SITE)
+    fut_per = {day: {} for day in future}
+    fut_src = {day: {} for day in future}
+    for day in future:
+        fut_per[day], fut_src[day] = load_day(SITE, day)
 
     def is_pub(src: str) -> bool:
         return tier_of.get(src, "community-unlicensed") in publish_tiers
@@ -200,6 +213,25 @@ def main() -> int:
             rel = "site/d/" + day + "/" + cid + ".json"
             (written if is_pub(src) else coll)[rel] = jdump(payload)
 
+    # 未来日分片：只写公开面、且在窗口里已有频道的分片（与 ch/ 的频道集合对齐）；
+    # 不计入 coverage / corrections，ch.days 里带 future: true 方便消费方区分。
+    fut_counts: dict[str, dict] = {}
+    for day in future:
+        for cid, progs in fut_per[day].items():
+            src = fut_src[day][cid]
+            if cid not in pub_ids or not is_pub(src):
+                continue
+            kept = [p for p in progs if not p.get("padded") or is_pub(p["padded"])]
+            if not kept:
+                continue
+            fut_counts.setdefault(cid, {})[day] = len(kept)
+            written["site/d/" + day + "/" + cid + ".json"] = jdump(
+                {"schema": "cnepg/programmes/v1", "id": cid, "date": day, "timezone": "Asia/Shanghai",
+                 "source": src, "programmes": kept})
+
+    # 实际写出的未来日（有些日期只在非公开面/窗口外频道有分片，就没写文件）
+    future_out = sorted({day for days in fut_counts.values() for day in days})
+
     channels_out = []
     for cid in sorted(pub_ids):
         meta = registry.get(cid, {})
@@ -207,22 +239,19 @@ def main() -> int:
         for day in days.values():
             if day in pub_days.get(cid, {}):
                 days_list.append({"date": day, "count": pub_days[cid][day], "source": src_of[day][cid]})
-        ch = {"schema": "cnepg/channel/v1", "id": cid, "number": meta.get("number"), "name": meta.get("name"),
-              "aliases": meta.get("aliases", []), "mediaType": meta.get("mediaType"), "level": meta.get("level"),
-              "status": meta.get("status"), "province": (meta.get("region") or {}).get("province"),
-              "gb": (meta.get("region") or {}).get("gb"), "logo": logo_path(meta.get("number")),
-              "logoCdn": logo_cdn(meta.get("number")),
+        for day in future:
+            if day in fut_counts.get(cid, {}):
+                days_list.append({"date": day, "count": fut_counts[cid][day],
+                                  "source": fut_src[day][cid], "future": True})
+        base = channel_fields(meta)  # 与根 site/ 同一套字段拼装（scripts/site_common.py）
+        ch = {"schema": "cnepg/channel/v1", "id": cid, **base,
+              "aliases": meta.get("aliases", []), "status": meta.get("status"),
               "frequencies": meta.get("frequencies", []), "days": days_list}
         written["site/ch/" + cid + ".json"] = jdump(ch)
         allp = [p for day in days.values() if day in pub_days.get(cid, {}) for p in per_day[day].get(cid, [])
                 if not p.get("padded") or is_pub(p["padded"])]
         nw, nx = now_next(allp, as_of)
-        channels_out.append({"id": cid, "number": meta.get("number"), "name": meta.get("name"),
-                             "mediaType": meta.get("mediaType"), "level": meta.get("level"),
-                             "province": (meta.get("region") or {}).get("province"),
-                             "gb": (meta.get("region") or {}).get("gb"),
-                             "logo": logo_path(meta.get("number")), "logoCdn": logo_cdn(meta.get("number")),
-                             "now": nw, "next": nx})
+        channels_out.append({"id": cid, **base, "now": nw, "next": nx})
     channels_out.sort(key=lambda x: (x["number"] or "", x["id"]))
     index_out = {"schema": "cnepg/site/v1", "generatedAt": as_of.isoformat(timespec="seconds"), "timezone": "Asia/Shanghai",
                  "days": list(days.values()), "window": {"D": D.isoformat(), "days": list(days.values())},
@@ -251,6 +280,7 @@ def main() -> int:
         by_gb.setdefault(gb, {})[cid] = rows
     for gb, rows in sorted(by_gb.items()):
         written["guide-" + gb + ".xml.gz"] = gz(build_xmltv(index_by_id, rows, days["d0"]))
+    _licenses = source_licenses()  # 源许可（rules/sources.tsv 的 license 列）
     by_src_ch = {}
     for day in days.values():
         for cid in per_day[day]:
@@ -260,7 +290,9 @@ def main() -> int:
                 "withDataAnyFace": len(with_data), "publishable": len(pub_ids),
                 "bySourceProgrammes": dict(sorted(by_source.items())),
                 "bySourceChannels": {k: len(v) for k, v in sorted(by_src_ch.items())},
-                "faces": {"publishableTiers": sorted(publish_tiers), "sourceTier": tier_of},
+                "faces": {"publishableTiers": sorted(publish_tiers), "sourceTier": tier_of,
+                          "sourceLicense": {k: v for k, v in sorted(_licenses.items())
+                                            if k in by_source or k in tier_of}},
                 "uncovered": sorted(c for c in registry if c not in with_data),
                 "collectionOnly": sorted(with_data - pub_ids), "strippedPadded": stripped}
     conflicts_tsv = ROOT / "data" / "conflicts" / (D.isoformat() + ".tsv")
@@ -280,6 +312,8 @@ def main() -> int:
                    **({"normalized": True} if rel == "site/index.json" else {})} for rel, b in sorted(written.items())}
     written["checksums.json"] = jdump({"schema": "cnepg/checksums/v1", "D": D.isoformat(), "files": files})
     manifest = {"schema": "cnepg/bundle/v1", "D": D.isoformat(), "window": list(days.values()),
+                # 未来日分片（E-10）只为消费方取未来节目单；不进归档窗口、不影响 coverage / corrections
+                "futureDays": future_out,
                 "generatedAt": as_of.isoformat(timespec="seconds"), "timezone": "Asia/Shanghai",
                 "upstreamGeneratedAt": site_manifest.get("generatedAt"),
                 "sources": sorted(by_source),

@@ -67,10 +67,11 @@ FALLBACK_STEPS = [
               "--feed kuke31-xmltv --feed gdtv-cn --feed hebtv-cn --feed sxrtv-cn --feed ximalaya-radio --force-fetch", True),
     ("crosscheck", "scripts/crosscheck_kuke31.py", False),
     ("build", "scripts/build_unified.py", False),
+    ("search", "scripts/build_search_index.py", False),
     ("quality", "scripts/check_quality.py", False),
     ("xmltv", "scripts/export_xmltv.py", False),
 ]
-MERGE_STEPS = ("crosscheck", "build")
+MERGE_STEPS = ("crosscheck", "build", "search")   # search：build 之后生成 site/all.json（随 bundle 分发）
 QUALITY_STEPS = ("quality",)
 EXPORT_STEPS = ("xmltv", "xmltv-dtd")   # dist/guide.xml 不进归档：导出与它的 DTD 校验默认不跑，--export-xmltv 开启
 
@@ -409,7 +410,8 @@ def rule_source_rows(paths: P.Paths, D: str, feeds: list[str], since: datetime |
                 m = {}
             if since is not None:
                 try:
-                    fresh = datetime.fromisoformat(str(m.get("generatedAt"))) >= since
+                    # meta.generatedAt 由 exec_rules 截断到秒；since 带微秒，同一秒内写出会被误判为旧产物
+                    fresh = datetime.fromisoformat(str(m.get("generatedAt"))) >= since.replace(microsecond=0)
                 except ValueError:
                     fresh = False
             for k_src, k_dst in (("requests", "requests"), ("hit", "hit"), ("stale", "stale"), ("error", "error"),

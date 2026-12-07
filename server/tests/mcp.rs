@@ -1,4 +1,6 @@
 //! MCP（Streamable HTTP）集成测试：initialize / tools/list / 每个工具的 tools/call / 错误路径。
+//! 默认编译（`mcp` feature 开启）；`--no-default-features` 时整份测试跳过。
+#![cfg(feature = "mcp")]
 mod common;
 
 use common::*;

@@ -14,6 +14,7 @@ import os
 import socket
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -516,6 +517,8 @@ class TestMainEndToEnd(RepoCase):
         # 第一轮：正常，留下旧产物；第二轮：cntv 返回 0 但写出空产物 → 回滚旧产物、记 stale、流程继续
         self.assertEqual(self.run_main(["--date", D, "--no-out", "--skip-publish"]), 0, self.out.getvalue())
         old = (self.repo / "tmp" / "cntv-tv.json").read_text(encoding="utf-8")
+        # meta.generatedAt 截断到秒：隔开一秒，第二轮才一定能判出「旧产物」
+        time.sleep(1.1)
         rc = self.run_main(["--date", D, "--no-cache", "--no-out", "--skip-publish"], FAKE_CNTV="empty", FAKE_RULES_FAIL_FEED="feed-a")
         self.assertEqual(rc, 0, self.out.getvalue())
         self.assertEqual((self.repo / "tmp" / "cntv-tv.json").read_text(encoding="utf-8"), old)   # 旧产物保留

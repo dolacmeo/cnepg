@@ -468,7 +468,10 @@ async fn problem_json_for_unknown_routes_methods_and_reserved_mcp() {
 
     // /mcp 现由 MCP Streamable HTTP 接管（见 tests/mcp.rs）；GET 不带会话 → 405 problem+json
     let (status, _, _) = get_text(&s.url("/mcp")).await;
+    #[cfg(feature = "mcp")]
     assert_eq!(status, 405, "GET /mcp：无状态模式没有独立 SSE 流");
+    #[cfg(not(feature = "mcp"))]
+    assert_eq!(status, 404, "mcp feature 关闭时 /mcp 不存在");
 
     let (status, _, idx) = get_json(&s.url("/")).await;
     assert_eq!(status, 200);
@@ -477,7 +480,7 @@ async fn problem_json_for_unknown_routes_methods_and_reserved_mcp() {
 
 #[tokio::test]
 async fn external_search_index_registers_registry_channels() {
-    // 当前真实 bundle 不含 site/all.json：用 CNEPG_SEARCH_INDEX 指向外部 all.json 也能登记全库频道与拼音
+    // bundle 之外的全库索引：用 CNEPG_SEARCH_INDEX 指向同一份 all.json 也能登记全库频道与拼音
     let mut cfg = test_config(Default::default(), vec![], vec![]);
     cfg.search_index = Some(fixture("bundle-2026-12-05").join("site").join("all.json"));
     let s = start_with(cfg, None, false).await;

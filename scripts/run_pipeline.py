@@ -34,6 +34,7 @@ STEPS = [
     ("rules",         "scripts/exec_rules.py --feed rthk-hk --feed tvb-hk --feed mytvsuper-hk --feed pts-tw --feed cts-tw --feed kuke31-xmltv --feed gdtv-cn --feed hebtv-cn --feed sxrtv-cn --feed ximalaya-radio --force-fetch", True),
     ("crosscheck",    "scripts/crosscheck_kuke31.py",           False),
     ("build",         "scripts/build_unified.py",              False),  # 用 tmp/ 产物出片；仅对未缓存的 cnrtv 页按需抓取
+    ("search",        "scripts/build_search_index.py",         False),  # 搜索索引 site/all.json（随 bundle 与 a 分支的 s.json 分发）
     ("quality",       "scripts/check_quality.py",              False),
     ("xmltv",         "scripts/export_xmltv.py",               False),
     ("xmltv-dtd",     "scripts/validate_xmltv.py dist/guide.xml --dtd", False),  # 官方 DTD 校验（不联网抓取；--skip-fetch 时也跑；离线且无 DTD 缓存时自动跳过）

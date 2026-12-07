@@ -1,0 +1,1 @@
+{"schema":"cnepg/channel/v1","id":"cctv2.cn","number":"0000000002","name":"CCTV-2 财经","aliases":["CCTV2","央视二套"],"mediaType":"tv","level":"province","status":"active","province":"中央","gb":"000000","logo":null,"frequencies":[],"days":[{"date":"2026-12-05","count":2,"source":"cntv-zh"}]}

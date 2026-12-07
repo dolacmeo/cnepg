@@ -18,7 +18,7 @@
 
 **合并**：同一频道同一天多源有数据时按 `priority`（数字小者优先）合并；官方源优先于商业与社区源；补位的档带 `padded` 标记；不插值、不补造节目。
 
-**分发面**：对外归档包含哪些源由 `epg/window.json` 的 `faces.publishableTiers` 决定，当前公开归档包含全部已收集的源；`coverage.json` 与 `manifest.json` 按源标注层级，消费方可据此筛选。
+**分发面**：对外归档包含哪些源由 `epg/window.json` 的 `faces.publishableTiers` 决定，当前公开归档包含全部已收集的源；`coverage.json` 的 `faces.sourceTier` 与 `faces.sourceLicense` 按源标注层级与许可原文（`sources.tsv` 的 `license` 列），服务端经 `GET /v1/sources`、`GET /v1/coverage` 下发，消费方可据此筛选。
 
 **红线**：
 
@@ -29,7 +29,8 @@
 
 ## 3. 许可注意事项
 
-- `license` 字段写明许可或版权备注；未声明的写 `null`，不得臆造。
+- `license` 字段写明许可或版权备注；未声明的写 `null`，不得臆造。该字段原文透传到 `coverage.json.faces.sourceLicense` 与接口，服务端不做许可判定，由消费方按需过滤。
+- `sources.tsv` 里 `license` 为 `-` 的源不会出现在 `faces.sourceLicense` 中（`-` 表示表内空值）。
 - 商业源与未声明许可的社区源，节目单版权归原权利人；对外分发时在 `DISCLAIMER.md` 声明并保留通知删除通道。
 - 每个源登记 `probe`（探测记录说明；探测输出只在本机保留，不入库）与 `note`，便于核对来源与变更原因。
 - 台标、节目简介等附带内容的权利归原权利人，本仓库只做识别用途的整理。
@@ -50,7 +51,7 @@
 | `coverage` | string | 覆盖情况（频道数、档数等） |
 | `priority` | 整数 | 合并优先级，数字小者优先 |
 | `status` | `pilot` / `candidate` / `pending` / `reference` / `rejected` / `excluded` | `pilot` 参与合并；`candidate` 已验证待启用；`pending` 就绪未启用或受限；`reference` 只作参考不抓取；`rejected` 已否决；`excluded` 停用 |
-| `license` | string / `null` | 许可 / 版权备注 |
+| `license` | string / `null` | 许可 / 版权备注；生成 `rules/sources.tsv` 的 `license` 列，并随 bundle 的 `coverage.json` 的 `faces.sourceLicense` 下发（`/v1/sources`、`/v1/coverage`） |
 | `probe` | string / `null` | 探测记录文件名或分组名 |
 | `note` | string | 人工备注 |
 | `runtime.cors` | boolean / `null` | 上游是否允许浏览器跨域直连；`null` = 未探测（见 `corsNote`） |

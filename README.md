@@ -14,8 +14,9 @@ rules/（源登记 sources/*.yaml · 抓取规则 rules/*.yaml · JSON Schema ·
         │
         ▼
 collector/cli.py（采集器）fetch → merge → quality（A1–A9 硬断言）→ bundle → corrections → publish
+        │   出片：site/（契约分片 d/ · ch/ · index.json · all.json 搜索索引）
         │   dist/bundle/<D>/  内部布局：manifest.json · coverage.json · checksums.json · corrections.json
-        │                       guide-d0|d1.xml.gz · guide-<gb>.xml.gz · site/（契约分片）
+        │                       guide-d0|d1.xml.gz · guide-<gb>.xml.gz · site/（窗口内分片）
         ▼
 scripts/publish_bundle_branch.py   转成对外布局，推送到 a 分支 ──▶ jsDelivr  cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/
         │  push
@@ -28,6 +29,8 @@ server/ ingest                      从本地目录 / 挂载卷 / 归档包 URL 
         ▼
 store（SQLite）+ cache（LRU、ETag）──▶ REST /v1（OpenAPI 3.1）· MCP /mcp（6 个工具）
 ```
+
+服务端既可以起进程（镜像 / 程序包），也可以把 `cnepg_server` 当库嵌入：构造 `Config` → `build_context` → `ingest::ingest_all` → 读 `store` 或挂 `build_router`，MCP 是可选 feature（见 [server/README.md](server/README.md) §10）。
 
 ## 快速开始
 
@@ -49,7 +52,7 @@ docker run -d --name cnepg-server -p 127.0.0.1:8080:8080 -v cnepg-data:/data \
 curl -s http://127.0.0.1:8080/v1/health
 ```
 
-不用 Docker 时可直接运行日版 Release 附带的程序包，见下文「独立运行程序包」。全部环境变量见 [server/README.md](server/README.md)。
+不用 Docker 时可直接运行日版 Release 附带的程序包，见下文「独立运行程序包」。全部环境变量见 [server/README.md](server/README.md)；把服务端嵌进自己的进程时见该文档 §10。
 
 ### 采集器
 
@@ -83,7 +86,7 @@ Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`。全部参数、退
 |---|---|---|---|---|
 | 最新 | `latest`（名称「最新节目单」） | 当天（D） | 长期；每天覆盖同名资产，地址不变 | `e.xml.gz`、`e.xml`、`a.json`，以及当日的 `server-data-<yyyymmdd>.tar.gz` 与程序包 |
 | 日 | `d<yyyymmdd>` | 当日（窗口 D-1 + D） | 最近 7 个 | `e.xml.gz`（当日）、`e.xml`、`e-1.xml.gz`（前一日）、`coverage.json`、`manifest.json`、`corrections.json`、`checksums.json`、`site-<yyyymmdd>.tar.gz`（对外布局：`c/`、`d/`、`a.json`、`s.json`）、`server-data-<yyyymmdd>.tar.gz`（内部布局）、`cnepg-server-<os>-<arch>.zip`、`rules.zip` |
-| 周 | `w<yyyymmdd>`，日期为该周周一 | 周一至周日 | 最近 4 个 | `e-<起>-<止>.xml.gz`、`s-<起>-<止>.tar.gz`、`coverage.json`、`manifest.json`、`checksums.json` |
+| 周 | `w<yyyymmdd>`，日期为该周周一 | 周一至周日 | 最近 4 个 | `e-<起>-<止>.xml.gz`、`s-<起>-<止>.tar.gz`、`server-data-<起>-<止>.tar.gz`（内部布局，各日版原样并入）、`coverage.json`、`manifest.json`、`checksums.json` |
 | 月 | `m<yyyymmdd>`，日期为当月 1 日 | 1 日至月末 | 最近 12 个 | 同周版 |
 | 年 | `y<yyyymmdd>`，日期为当年 1 月 1 日 | 1 月 1 日至 12 月 31 日 | 长期 | `e-<起>-<止>.xml.gz`、`index.json`（该年 12 个月版 Release 的标签、资产名与 sha256）、`checksums.json`；不打包全年明细 |
 
@@ -96,6 +99,8 @@ Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`。全部参数、退
 - https://cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/a.json
 
 周 / 月 / 年版由 `scripts/build_period_release.py` 从周期内的日版合并而成：每个日期取覆盖它的最新日版（优先 `d<次日>`），同频道同日整日取自同一份日版，按「日期 → 频道 → 开始时间」排列，合并结果经 XMLTV DTD 校验；周期内缺少日版时照常生成，并在 `manifest.json` 的 `missingDays` 标注。日版过期后，节目单仍可从周 / 月 / 年版的 `e-*.xml.gz` 取得。
+
+周 / 月版另附 `server-data-<起>-<止>.tar.gz`（内部布局）：把周期内各日版的 `server-data-<yyyymmdd>.tar.gz` 原样并入一个归档，顶层目录各为 `<D>/`。解压到同一父目录后 `CNEPG_BUNDLE_DIRS` 指向父目录，服务端即可逐日发现并入库，用于冷启动与迁移。
 
 ### `a` 分支与 jsDelivr
 
@@ -112,7 +117,7 @@ Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`。全部参数、退
 | `d/<date>/<id>.json` | 单频道单日节目单，字段见 [docs/data-contract.md](docs/data-contract.md) |
 | `coverage.json` · `manifest.json` · `corrections.json` · `checksums.json` | 覆盖率 · 元数据（D、窗口、来源）· 修正记录 · 分支文件校验和 |
 
-内部布局（`dist/bundle/<D>/`：`guide-d0.xml.gz`、`site/ch`、`site/d` 等）是服务端读取的格式，随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布；推送 `a` 分支时由 `scripts/publish_bundle_branch.py` 转换成上表的对外布局。
+内部布局（`dist/bundle/<D>/`：`guide-d0.xml.gz`、`site/ch`、`site/d` 等）是服务端读取的格式，随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布；`site/d` 除窗口 D-1 与 D 外还带 D+1 … D+6 的未来日分片（E-10，`manifest.futureDays` 列出日期，不进归档窗口与 coverage）。周 / 月版另以 `server-data-<起>-<止>.tar.gz` 提供多日的内部布局（各日版原样并入）。推送 `a` 分支时由 `scripts/publish_bundle_branch.py` 转换成上表的对外布局。
 
 ## 独立运行程序包
 
@@ -135,6 +140,8 @@ curl -s http://127.0.0.1:8080/v1/health        # 200 即就绪；接口文档 /o
 
 没有程序包时可从源码构建（`cargo build --release`，见 [server/README.md](server/README.md)）。
 
+周 / 月版 Release 另附 `server-data-<起>-<止>.tar.gz`（多日内部布局，顶层目录各为 `<D>/`）：把它解压到同一父目录，`CNEPG_BUNDLE_DIRS` 指向该父目录即可一次载入历史（服务端按目录逐日发现 bundle）。
+
 ## 接口与 MCP
 
 REST 前缀 `/v1`，JSON 字段与数据契约一致，时间 ISO 8601 带 `+08:00`，错误为 RFC 9457 问题格式；全部 `/v1/*` 响应带 `ETag` / `Cache-Control`。
@@ -145,7 +152,7 @@ REST 前缀 `/v1`，JSON 字段与数据契约一致，时间 ISO 8601 带 `+08:
 | `GET /v1/channels` · `GET /v1/channels/{id}` | 频道列表（按 mediaType / level / gb / hasProgrammes 筛选，cursor 分页）· 频道详情 |
 | `GET /v1/channels/{id}/programs?date=` | 单频道单日节目单 |
 | `GET /v1/now-next` · `GET /v1/search?q=` | 全库正在播出 / 下一档 · 名称 / 别名 / 台号 / 拼音首字母检索 |
-| `GET /v1/sources` · `GET /v1/coverage` | 源登记与各源覆盖、最近成败 · 覆盖率 |
+| `GET /v1/sources` · `GET /v1/coverage` | 源登记与各源覆盖、最近成败（含 `tier` / `license`）· 覆盖率（含 `faces.sourceTier` / `sourceLicense`） |
 | `GET /v1/xmltv?date=&gb=` · `GET /v1/bundles` | XMLTV 导出（可 gzip）· 已入库 bundle 与校验结果 |
 | `GET /openapi.json` · `GET /openapi.yaml` · `POST /mcp` | OpenAPI 3.1 文档 · MCP（Streamable HTTP，无状态） |
 
@@ -160,17 +167,18 @@ MCP 工具与 REST 一一对应，共 6 个：`search_channels`、`get_channel`�
 | 路径 | 说明 |
 |---|---|
 | `collector/` | 采集器：`cli.py` 一条命令跑完 fetch → merge → quality → bundle → corrections → publish；`paths.py` 集中定义路径；`Dockerfile`；离线单测 |
-| `server/` | Rust 服务端：`src/`（api、mcp、store、ingest、cache 等）、`openapi.yaml` / `openapi.json`、`Dockerfile`、`docker-compose.yml`、集成测试 `tests/` |
+| `server/` | Rust 服务端：`src/`（api、mcp、store、ingest、cache 等）、`openapi.yaml` / `openapi.json`、`Dockerfile`、`docker-compose.yml`、集成测试 `tests/`；同 crate 的 `cnepg_server` 库可进程内嵌入（见 [server/README.md](server/README.md) §10） |
 | `rules/` | 源与规则（纯数据）：源登记 `sources/<feed>.yaml`、抓取规则 `rules/<feed>.yaml`、JSON Schema `schema/`、映射表 `upstream-*.tsv`、频道对齐表 `cnrtv-channel-map.tsv`；可用 `CNEPG_RULES_DIR` 改根目录 |
 | `scripts/` | Python 规则引擎与管线（采集器的实现）：`run_pipeline.py`、`exec_rules.py`、`build_unified.py`、`check_quality.py`、`build_bundle.py`、`apply_corrections.py`、`publish_bundle_branch.py`、`archive_release.py`、`release_tags.py`、`build_period_release.py`、`daily_run.py`、`adapters/` |
 | `epg/` | 运行配置：窗口契约 `window.json`（含分发面的 `publishableTiers`）、运行参数 `ops.json`；按省覆盖账目与未覆盖清单 |
 | `docs/` | 架构、管线、数据契约、来源策略、MCP、采集设计、资源额度 |
 | `data/` | 规则源原始抓取 `raw/<feed>/`、同档冲突台账 `conflicts/`、源间对拍 `crosscheck/`；源探测输出 `probe/` 只在本机保留，不入库 |
 | `dist/` `site/` `tmp/` `logs/` | 生成物与缓存（不入库）：`dist/bundle/<D>/` 归档单元、运行摘要 `tmp/collector/`、运行日志 |
+| `requirements.txt` | 可选 Python 依赖（pyyaml / jsonschema / lxml / pypinyin / boto3）；脚本只用标准库，缺失时自动降级 |
 
 ## 数据来源与许可
 
-每个源在 `rules/sources/<feed>.yaml` 登记，`channel_tier` 分为官方 `official`、商业 `commercial`、社区 `community` 三层。收集面不设门槛；分发面按 `epg/window.json` 的 `publishableTiers` 决定，当前公开归档包含全部已收集的源。
+每个源在 `rules/sources/<feed>.yaml` 登记，`channel_tier` 分为官方 `official`、商业 `commercial`、社区 `community` 三层，`license` 记录许可或版权备注。收集面不设门槛；分发面按 `epg/window.json` 的 `publishableTiers` 决定，当前公开归档包含全部已收集的源。每源的 `license` 原文随 bundle 的 `coverage.json.faces.sourceLicense` 下发，经 `GET /v1/sources` 与 `GET /v1/coverage` 暴露，消费方按需过滤。
 
 - 商业源与未声明许可的社区源，其节目单版权归原权利人，见 [DISCLAIMER.md](DISCLAIMER.md)。
 - 红线：不含任何直播源、播放地址、m3u、鉴权参数，`scripts/scan_redline.py` 在 CI 中扫描；不插值、不补造节目，由次优先源补位的档逐档标 `padded`。

@@ -7,7 +7,7 @@ use crate::api::{dto, handlers};
 #[openapi(
     info(
         title = "cnepg server API",
-        version = "0.1.0",
+        version = "0.2.0",
         description = "cnepg 可部署服务端的 REST 接口。只消费归一化 bundle（cnepg/programmes/v1、cnepg/channel/v1、cnepg/search/v1、cnepg/bundle/v1），字段名与 docs/data-contract.md v1.1 一致。频道另带 logoCdn（cnrtinfos 公开产物地址，按标签锁定）。时间一律 ISO 8601 带 +08:00；错误用 RFC 9457 problem+json；列表用 cursor 分页。MCP 工具见 docs/mcp.md。",
         license(name = "MIT")
     ),

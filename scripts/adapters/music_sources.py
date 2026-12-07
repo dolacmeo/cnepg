@@ -12,6 +12,8 @@ import time
 import urllib.parse
 import urllib.request
 
+import http_client as H
+
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
@@ -181,3 +183,33 @@ PROVIDERS = {
     "qqmusic": qqmusic,
     "kugou": kugou,
 }
+
+# 契约 v2 的 sources[].license / cover.license 取值（取值表与出处见 docs/scraping.md §3.1）
+PROVIDER_LICENSE = {
+    "musicbrainz": "cc0-1.0",   # MetaBrainz 核心数据 CC0
+    "itunes": "source-terms",    # Apple 目录条款；本工具只取封面地址与元数据
+    "netease": "source-terms",
+    "deezer": "source-terms",
+    "douban-music": "source-terms",
+    "qqmusic": "source-terms",
+    "kugou": "source-terms",
+}
+
+COVER_ART_ARCHIVE = "https://coverartarchive.org"
+
+
+def license_of(provider: str) -> str:
+    """源 → license 取值；未登记的源记 none-declared（不臆测许可）。"""
+    return PROVIDER_LICENSE.get(provider, "none-declared")
+
+
+def coverart(release_group_id: str, *, size: int = 500) -> str | None:
+    """Cover Art Archive 的前封面地址（按 release-group）；不存在时返回 None。
+
+    只用于 MusicBrainz 命中的专辑（其 provider_id 是 release-group id）。一次 HEAD 探测、
+    按 1 req/s 限速；图片版权归原权利人，license 记 owner-copyright。
+    """
+    if not release_group_id:
+        return None
+    url = f"{COVER_ART_ARCHIVE}/release-group/{release_group_id}/front-{int(size)}"
+    return url if H.url_ok(url, min_gap=1.0) else None

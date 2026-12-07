@@ -367,7 +367,7 @@ def main(argv: list[str] | None = None) -> int:
             reports.append({"feed_id": feed, "today": today.isoformat(), "raw": ["-"], "compared": 0, "rule_programmes": 0,
                             "adapter_programmes": 0, "diffs": [{"kind": "raw-missing", "channel": "*", "n": 1}],
                             "whitelisted": 0, "unexplained": 1, "notes": [f"规则错误：{exc}"]})
-    print(f"D 推断：{' '.join(f'{r['feed_id']}={r['today']}' for r in reports)}")
+    print("D 推断：" + " ".join(f"{r['feed_id']}={r['today']}" for r in reports))
     print(render(reports))
     for r in reports:
         for n in r.get("notes", [])[:8]:

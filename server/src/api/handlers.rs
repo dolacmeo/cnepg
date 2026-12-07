@@ -375,6 +375,7 @@ pub async fn sources(State(ctx): State<AppCtx>) -> Result<Json<SourcesResponse>,
             .map(|r| SourceItem {
                 id: r.id.clone(),
                 tier: r.tier.clone(),
+                license: r.license.clone(),
                 publishable: r.publishable,
                 channels: r.channels,
                 programmes: r.programmes,
@@ -419,7 +420,11 @@ pub async fn coverage(State(ctx): State<AppCtx>) -> Result<Json<CoverageResponse
         stripped_padded: cov.stripped_padded,
         by_source_channels: cov.by_source_channels,
         by_source_programmes: cov.by_source_programmes,
-        faces: cov.faces.map(|f| Faces { publishable_tiers: f.publishable_tiers, source_tier: f.source_tier }),
+        faces: cov.faces.map(|f| Faces {
+            publishable_tiers: f.publishable_tiers,
+            source_tier: f.source_tier,
+            source_license: f.source_license,
+        }),
         collection_only: cov.collection_only,
         uncovered: cov.uncovered,
     }))
@@ -553,4 +558,3 @@ pub async fn index() -> Json<serde_json::Value> {
         "mcp": "/mcp（MCP Streamable HTTP，见 docs/mcp.md）"
     }))
 }
-
