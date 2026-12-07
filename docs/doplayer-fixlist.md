@@ -157,7 +157,7 @@ E-1 与 E-8 已移除（见该节）。
 | E-4 | 已满足 | 周 / 月版追加 `server-data-<起>-<止>.tar.gz`；尚无已发布的周 / 月版带该资产 |
 | E-5 | 已满足 | `/v1/sources` 与 `/v1/coverage` 下发 `tier`、`license`、`publishable`；`publishableTiers` 未改（仍是待决策） |
 | E-6 | 已满足 | 生成端已补齐，bundle 符合契约；根 `site/` 已随 12-07 重建，`index.json` 含 window/coverage/gb/logoCdn/now/next，`ch/` 含 status/frequencies/days[].source |
-| E-7 | 部分满足 | 搜索索引已随 bundle 分发；12-07 的 bundle 里 `desc` 命中 32 个分片（rthk 等），`category`、`rating` 仍 0 命中，属上游未提供 |
+| E-7 | 部分满足 | 搜索索引已随 bundle 分发；12-07 的 bundle 里 `desc` 命中 32 个分片 / 519 档（tvb-hk、mytvsuper-hk 等），`category`、`rating` 仍 0 命中，属上游未提供 |
 | E-8 | 不适用 | 无本地 XMLTV 源 |
 | E-9 | 已满足 | `cnepg_server` 0.2.0；`mcp` 为可选 feature；`server/README.md §10` 写了进程内用法。维护者记录 `cargo check --no-default-features` 与 `cargo test --lib` 均通过 |
 
@@ -173,6 +173,22 @@ E-1 与 E-8 已移除（见该节）。
 
 - `epg/window.json` 的 `fetchDays` 已改为 `min: 1`，与「上游只给 1 天就只采 1 天」一致。
 - E-1 此前按「上游只有今日节目单」移除；实测部分源有 3–7 天，故以 E-10 的可选形式恢复。
+
+### 6.3 第二轮核验（2026-12-07 晚）
+
+已提交 db8c7c1（crate 0.2.1），工作区干净。
+
+| 条目 | 结论 | 缺口 |
+|---|---|---|
+| E-10 未来日分片 | 部分满足 | 本地 bundle `2026-12-07` 已有 12-08 至 12-13 的未来日分片，1319/1321 个频道有数据；`index.json` 的 `window` 与 `archiveWindow` 未变，契约升 v1.3。a 分支与日版 Release 的 `server-data` 还不含未来日，需要重推 a 分支并重新发布；v0.2.1 未打标签 |
+| E-11 批量刮削健壮性 | 已满足 | 缺列、未知 `kind` 返回退出码 2；`kind` 过白名单。docstring 称「多余列都拒绝」，实现只判列数不足 |
+| E-12 Config 演进安全 | 已满足 | 已加 `impl Default for Config`，README 示例改用 `..Config::default()` |
+| E-13 测试夹具 | 已满足 | `server/tests/fixtures/*/site/` 已入库，`.gitignore` 加了例外 |
+| E-14 文档勘误 | 已满足 | `--year` 已删；`--json` 摘要说明已与代码一致 |
+| E-6 根 site/ | 已满足 | 已按新生成端重跑（15:54）；仍被 gitignore |
+| E-7 可选字段 | 部分满足 | `desc` 已有 519 条（tvb-hk、mytvsuper-hk）；`category` 与 `rating` 仍为 0 |
+
+未来日覆盖远超预期（此前以为只有少数频道），主要来自 cnrtv-cn 与 tvmao-zh 两个源。`epg/window.json:22` 与 `:35` 的文字仍与 E-10 的实现矛盾，需同步。
 
 ## 7. 实施记录（2026-12-07）
 

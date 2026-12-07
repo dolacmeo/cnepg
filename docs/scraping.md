@@ -196,7 +196,7 @@ python scripts/scrape_music.py --batch queries.tsv --json
 |---|---|---|---|
 | `--kind` | `track` / `album` / `artist`（默认 track） | `movie` / `tv` / `anime`（默认 movie） | 查询类型，同时决定产物子目录 |
 | `--q` | ✓ | ✓ | 查询词；与 `--batch` 可同时给 |
-| `--batch FILE` | ✓ | ✓ | TSV，每行 `kind<TAB>query` |
+| `--batch FILE` | ✓ | ✓ | TSV，每行 `kind<TAB>query`；多余列忽略，缺列、空列或未知 `kind` 视为参数错误（退出码 2） |
 | `--limit N` | ✓ | ✓ | 每个源最多取几条候选（默认 5） |
 | `--artist NAME` | ✓ | — | 用艺人名压制同名翻唱 |
 | `--contract v1\|v2` | ✓ | — | 音乐输出契约，默认 v2；v1 保留一个发布周期 |

@@ -197,7 +197,7 @@ def write_doc(doc: dict, out_root: Path, kind: str, query: str) -> Path:
 def read_batch(path: str, allowed: set[str] | None = None) -> list[tuple[str, str]]:
     """读 TSV（kind<TAB>query）。畸形行、未知 kind 一律抛 ValueError（由 main 转成退出码 2）。
 
-    kind 会拼进输出目录，因此必须过白名单；缺列、空列、多余列都拒绝，避免滑到别的路径或半截 job。
+    kind 会拼进输出目录，因此必须过白名单；缺列、空列、未知 kind 都拒绝（多余列忽略），避免滑到别的路径或半截 job。
     """
     kinds = allowed or set(KINDS)
     jobs = []
