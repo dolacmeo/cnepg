@@ -410,7 +410,8 @@ def rule_source_rows(paths: P.Paths, D: str, feeds: list[str], since: datetime |
                 m = {}
             if since is not None:
                 try:
-                    fresh = datetime.fromisoformat(str(m.get("generatedAt"))) >= since
+                    # meta.generatedAt 由 exec_rules 截断到秒；since 带微秒，同一秒内写出会被误判为旧产物
+                    fresh = datetime.fromisoformat(str(m.get("generatedAt"))) >= since.replace(microsecond=0)
                 except ValueError:
                     fresh = False
             for k_src, k_dst in (("requests", "requests"), ("hit", "hit"), ("stale", "stale"), ("error", "error"),

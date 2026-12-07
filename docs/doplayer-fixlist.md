@@ -163,7 +163,7 @@ E-1 与 E-8 已移除（见该节）。
 ### 6.1 顺带发现（未在本清单范围内改动）
 
 - `.gitignore` 的 `site/` 规则把 `server/tests/fixtures/*/site/` 一起忽略了：fixture 的 `checksums.json` 引用了这些文件，但它们从未入库，干净检出上 `cargo test` 的集成测试（`tests/api.rs`、`tests/mcp.rs`、`tests/backup.rs`）会因 checksum 缺文件而全部失败。本次验证改用真实 bundle 起服务端跑端到端；建议后续给 fixture 加 `.gitignore` 例外并重新提交（或把 fixture 改为测试时生成）。
-- `collector/test_cli.py` 的 `test_full_run_without_publish_token` 与 `test_unreachable_source_keeps_old_artifact_and_continues` 在本仓库 HEAD 上即失败（`feed-a` 记 `stale` / `consecutiveFailures` 2），与本次改动无关。
+- `collector/test_cli.py` 的 `test_full_run_without_publish_token` 与 `test_unreachable_source_keeps_old_artifact_and_continues` 在本仓库 HEAD 上即失败（`feed-a` 记 `stale` / `consecutiveFailures` 2），与本次改动无关；已在本轮后续提交修复（`rule_source_rows` 把 `since` 截断到秒再与 `meta.generatedAt` 比较，用例两轮之间隔开一秒）。
 
 ### 6.2 同步更新的文档
 

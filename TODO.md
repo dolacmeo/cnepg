@@ -26,7 +26,6 @@
 ## 测试与仓库卫生
 
 - `.gitignore` 的 `site/` 规则把 `server/tests/fixtures/*/site/` 一并忽略：fixture 的 `checksums.json` 引用的文件从未入库，干净检出上 `cargo test` 的集成测试（`tests/api.rs`、`tests/mcp.rs`、`tests/backup.rs`）会失败。需要加 `.gitignore` 例外后重新提交，或改为测试时生成 fixture。
-- `collector/test_cli.py` 的 `test_full_run_without_publish_token` 与 `test_unreachable_source_keeps_old_artifact_and_continues` 在本仓库 HEAD 上即失败（`feed-a` 记 `stale`、`consecutiveFailures` 为 2），尚未修复。
 
 ## 可选的后续
 
