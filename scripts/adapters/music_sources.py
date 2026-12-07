@@ -182,7 +182,9 @@ PROVIDERS = {
     "douban-music": douban_music,
     "qqmusic": qqmusic,
     "kugou": kugou,
-}# 契约 v2 的 sources[].license / cover.license 取值（取值表与出处见 docs/scraping.md §3.1）
+}
+
+# 契约 v2 的 sources[].license / cover.license 取值（取值表与出处见 docs/scraping.md §3.1）
 PROVIDER_LICENSE = {
     "musicbrainz": "cc0-1.0",   # MetaBrainz 核心数据 CC0
     "itunes": "source-terms",    # Apple 目录条款；本工具只取封面地址与元数据
@@ -191,7 +193,9 @@ PROVIDER_LICENSE = {
     "douban-music": "source-terms",
     "qqmusic": "source-terms",
     "kugou": "source-terms",
-}COVER_ART_ARCHIVE = "https://coverartarchive.org"
+}
+
+COVER_ART_ARCHIVE = "https://coverartarchive.org"
 
 
 def license_of(provider: str) -> str:
