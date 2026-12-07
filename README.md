@@ -117,7 +117,7 @@ Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`。全部参数、退
 | `d/<date>/<id>.json` | 单频道单日节目单，字段见 [docs/data-contract.md](docs/data-contract.md) |
 | `coverage.json` · `manifest.json` · `corrections.json` · `checksums.json` | 覆盖率 · 元数据（D、窗口、来源）· 修正记录 · 分支文件校验和 |
 
-内部布局（`dist/bundle/<D>/`：`guide-d0.xml.gz`、`site/ch`、`site/d` 等）是服务端读取的格式，随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布；周 / 月版另以 `server-data-<起>-<止>.tar.gz` 提供多日的内部布局（各日版原样并入）。推送 `a` 分支时由 `scripts/publish_bundle_branch.py` 转换成上表的对外布局。
+内部布局（`dist/bundle/<D>/`：`guide-d0.xml.gz`、`site/ch`、`site/d` 等）是服务端读取的格式，随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布；`site/d` 除窗口 D-1 与 D 外还带 D+1 … D+6 的未来日分片（E-10，`manifest.futureDays` 列出日期，不进归档窗口与 coverage）。周 / 月版另以 `server-data-<起>-<止>.tar.gz` 提供多日的内部布局（各日版原样并入）。推送 `a` 分支时由 `scripts/publish_bundle_branch.py` 转换成上表的对外布局。
 
 ## 独立运行程序包
 

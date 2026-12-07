@@ -1,6 +1,7 @@
-# 数据契约（v1.2）
+# 数据契约（v1.3）
 
 > 版本记录
+> - **v1.3（2026-12-07）**：bundle 可带未来日分片（E-10）：`site/d/` 可出现 D+1…D+6，`ch/<id>.json` 的 `days` 条目可带可选 `future: true`，`manifest.json` 增可选 `futureDays`；归档窗口、`coverage.json`、`corrections.json` 与 `index.json` 的 `window` 不变。只增可选内容，schema 标识仍为 `v1`。
 > - **v1.2（2026-12-07）**：根目录 `site/`（`scripts/build_unified.py`）补齐 §4 / §6 的契约字段，与 bundle 内的 `site/`（`scripts/build_bundle.py`）同构；新增 §10 `coverage.json`（`cnepg/coverage/v1`）说明与可选字段 `faces.sourceLicense`。本版只**新增可选字段**，消费方忽略未知字段即不受影响，因此 schema 标识仍为 `v1`；破坏性变更仍按 §9 末的规则升 `cnepg/…/v2`。
 > - **v1.1**：新增 `logoCdn`（台标绝对地址，按 `CNRTINFOS_REF` 锁定）。
 
@@ -45,12 +46,15 @@ site/（或 bundle 内的 site/）
   "generatedAt": "<ISO 8601，+08:00>",
   "timezone": "Asia/Shanghai",
   "days": ["<YYYY-MM-DD>", "..."],
+  "futureDays": ["<YYYY-MM-DD>", "..."],
   "coverage": { "channelsWithProgrammes": 0, "bySource": { "<feed>": 0 } },
   "merge": { "ruleSources": { "<feed>": { "priority": 0, "publishable": true, "fillOnly": false, "inOutput": 0 } } }
 }
 ```
 
 `coverage.channelsWithProgrammes` 是有节目单的频道数，必须与 `index.json` 的频道数和 `ch/` 文件数一致（质量门 A8）。全库频道数（规范频道）与有节目单的频道数分开呈现，见 `coverage.json`。
+
+`futureDays`（可选，v1.3）是本 bundle 额外带的未来日（D+1 … D+6，见 §5 的未来日分片）；它**不进**归档窗口，也不影响 `coverage` 与 `corrections`。老消费方忽略该字段即可。
 
 ## 4. `index.json`
 
@@ -93,6 +97,7 @@ site/（或 bundle 内的 site/）
 | `now` / `next` | object / null | 是 | 当前 / 下一档；无节目单为 `null` |
 
 - `window`：bundle 锚定的 D 与两天窗口；`days` 只列窗口内有分片的日期。根 `site/` 的 `window.D` 是生成当日、`window.days` 是全部有分片的日期。
+- bundle 可以额外带未来日分片（§5），但 `index.json` 的 `days` / `window` 与各频道 `now` / `next` 仍只按归档窗口计算——未来日只出现在 `site/d/` 与 `ch/<id>.json` 的 `days`（`future: true`）。
 - 每个频道的可用日期不放在 `index.json`（避免与 `ch/` 重复），见 §6 的 `days`。
 - `coverage.registryChannels`（全库频道数）与 `channelsWithProgrammes`（有节目单的频道数）必须分开呈现。
 - `now` / `next` 由生成端按 `generatedAt` 计算，消费方不重算；`generatedAt` 距当前超过 6 小时，消费方可据此提示数据可能过期。
@@ -119,6 +124,7 @@ site/（或 bundle 内的 site/）
 - `source` 是合并后该日的主源 id。
 - 可选字段 `desc` / `category` / `rating`：有则带上，无则省略，不写 `null`；合并层（`scripts/merge_sources.py`）逐档透传，主源与补位档都一样。
 - 由次优先源补位的档带 `padded: "<feed>"`（补位来源的 id）；补不上的缺口保留为缺口。
+- **未来日分片（v1.3，E-10）**：bundle 的 `site/d/` 除窗口两天外，还可含 D+1 … D+6 的日期（有上游前瞻数据的源才有，见 `manifest.futureDays`）。这些分片只用于前瞻展示，不进 `coverage.json` / `corrections.json`，不改变 `window`；同一频道也可在 `ch/<id>.json` 的 `days` 里看到对应条目（带 `future: true`）。
 
 ## 6. `ch/<id>.json`
 
@@ -144,7 +150,7 @@ site/（或 bundle 内的 site/）
 }
 ```
 
-`days` 是「哪天有数据」的索引，`source` 标明每日的主源；消费方据此决定是否请求 `d/` 分片。`frequencies` 仅广播有值，沿用 cnrtinfos 的结构（`band` / `value` / `city`）。
+`days` 是「哪天有数据」的索引，`source` 标明每日的主源；消费方据此决定是否请求 `d/` 分片。`frequencies` 仅广播有值，沿用 cnrtinfos 的结构（`band` / `value` / `city`）。v1.3 起，D+1 … D+6 的未来日条目带可选 `future: true`（与 `manifest.futureDays` 对应），归档窗口内的条目不带该字段。
 
 ## 7. `all.json`（搜索索引）
 

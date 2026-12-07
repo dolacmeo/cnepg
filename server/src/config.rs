@@ -41,29 +41,54 @@ pub struct Config {
     pub backup_keep_days: u64,
 }
 
+impl Default for Config {
+    /// 文档中列出的默认值（与 `from_env()` 未设置变量时一致）。
+    ///
+    /// 嵌入方应当用 `Config { bundle_dirs: …, ..Config::default() }` 只写要改的字段：
+    /// 这样后续新增字段不会在编译期破坏调用方（E-12）。
+    fn default() -> Self {
+        Self {
+            listen: "127.0.0.1:8080".parse().expect("默认监听地址是合法 SocketAddr"),
+            data_dir: PathBuf::from("./data"),
+            bundle_dirs: Vec::new(),
+            bundle_urls: Vec::new(),
+            refresh_secs: 3600,
+            cache_ttl_secs: 300,
+            now_next_ttl_secs: 15,
+            programmes_ttl_secs: 3600,
+            cache_capacity: 1024,
+            search_index: None,
+            mcp_allowed_hosts: Vec::new(),
+            backup_bundles: true,
+            backup_keep_days: 0,
+        }
+    }
+}
+
 impl Config {
-    /// 从环境变量读取；非法值返回带变量名的错误。
+    /// 从环境变量读取；非法值返回带变量名的错误。未设置的变量取 [`Config::default`] 的值。
     pub fn from_env() -> Result<Self> {
+        let d = Self::default();
         Ok(Self {
             listen: env::var("CNEPG_LISTEN")
-                .unwrap_or_else(|_| "127.0.0.1:8080".into())
+                .unwrap_or_else(|_| d.listen.to_string())
                 .parse()
                 .context("CNEPG_LISTEN 应为 ip:port，例如 127.0.0.1:8080")?,
-            data_dir: PathBuf::from(env::var("CNEPG_DATA_DIR").unwrap_or_else(|_| "./data".into())),
+            data_dir: PathBuf::from(env::var("CNEPG_DATA_DIR").unwrap_or_else(|_| d.data_dir.display().to_string())),
             bundle_dirs: split_list(&env::var("CNEPG_BUNDLE_DIRS").unwrap_or_default(), true)
                 .into_iter()
                 .map(PathBuf::from)
                 .collect(),
             bundle_urls: split_list(&env::var("CNEPG_BUNDLE_URLS").unwrap_or_default(), false),
-            refresh_secs: env_u64("CNEPG_REFRESH_SECS", 3600)?,
-            cache_ttl_secs: env_u64("CNEPG_CACHE_TTL_SECS", 300)?,
-            now_next_ttl_secs: env_u64("CNEPG_NOW_NEXT_TTL_SECS", 15)?,
-            programmes_ttl_secs: env_u64("CNEPG_PROGRAMMES_TTL_SECS", 3600)?,
-            cache_capacity: env_u64("CNEPG_CACHE_CAPACITY", 1024)?,
+            refresh_secs: env_u64("CNEPG_REFRESH_SECS", d.refresh_secs)?,
+            cache_ttl_secs: env_u64("CNEPG_CACHE_TTL_SECS", d.cache_ttl_secs)?,
+            now_next_ttl_secs: env_u64("CNEPG_NOW_NEXT_TTL_SECS", d.now_next_ttl_secs)?,
+            programmes_ttl_secs: env_u64("CNEPG_PROGRAMMES_TTL_SECS", d.programmes_ttl_secs)?,
+            cache_capacity: env_u64("CNEPG_CACHE_CAPACITY", d.cache_capacity)?,
             search_index: env::var("CNEPG_SEARCH_INDEX").ok().filter(|s| !s.trim().is_empty()).map(PathBuf::from),
             mcp_allowed_hosts: split_list(&env::var("CNEPG_MCP_ALLOWED_HOSTS").unwrap_or_default(), false),
-            backup_bundles: env_bool("CNEPG_BACKUP_BUNDLES", true)?,
-            backup_keep_days: env_u64("CNEPG_BACKUP_KEEP_DAYS", 0)?,
+            backup_bundles: env_bool("CNEPG_BACKUP_BUNDLES", d.backup_bundles)?,
+            backup_keep_days: env_u64("CNEPG_BACKUP_KEEP_DAYS", d.backup_keep_days)?,
         })
     }
 
@@ -136,7 +161,39 @@ fn flush(out: &mut Vec<String>, cur: &mut String) {
 
 #[cfg(test)]
 mod tests {
-    use super::split_list;
+    use std::path::PathBuf;
+
+    use super::{split_list, Config};
+
+    #[test]
+    fn defaults_match_documented_values() {
+        let d = Config::default();
+        assert_eq!(d.listen.to_string(), "127.0.0.1:8080");
+        assert_eq!(d.data_dir, PathBuf::from("./data"));
+        assert!(d.bundle_dirs.is_empty() && d.bundle_urls.is_empty());
+        assert_eq!(d.refresh_secs, 3600);
+        assert_eq!(d.cache_ttl_secs, 300);
+        assert_eq!(d.now_next_ttl_secs, 15);
+        assert_eq!(d.programmes_ttl_secs, 3600);
+        assert_eq!(d.cache_capacity, 1024);
+        assert!(d.search_index.is_none() && d.mcp_allowed_hosts.is_empty());
+        assert!(d.backup_bundles);
+        assert_eq!(d.backup_keep_days, 0);
+    }
+
+    #[test]
+    fn sparse_literal_keeps_new_fields_compatible() {
+        // 嵌入方的写法：只写要改的字段，其余取默认值（新增字段不会破坏编译）
+        let c = Config {
+            bundle_dirs: vec![PathBuf::from("/b")],
+            refresh_secs: 0,
+            ..Config::default()
+        };
+        assert_eq!(c.bundle_dirs, vec![PathBuf::from("/b")]);
+        assert_eq!(c.refresh_secs, 0);
+        assert_eq!(c.cache_ttl_secs, 300);
+        assert!(c.backup_bundles);
+    }
 
     #[test]
     fn colon_separated_with_drive_letters() {

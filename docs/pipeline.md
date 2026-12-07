@@ -91,6 +91,8 @@ python scripts/check_quality.py [--site site] [--report-only]
 周 / 月版另以 `server-data-<起>-<止>.tar.gz` 追加内部布局包：把周期内各日版的那份包原样并入一个归档（顶层目录各为 `<D>/`，
 同一路径以后发布的日版为准），解压到同一父目录后 `CNEPG_BUNDLE_DIRS` 指向父目录即可逐日载入历史，用于冷启动与迁移。
 
+bundle 的 `site/d/` 除窗口 D-1 与 D 外，还会带 D+1 … D+6 的未来日分片（E-10）：`build_bundle.py` 从根 `site/` 里存在分片的未来日期取，只写公开面、且只限窗口里已有数据的频道；`manifest.json` 的 `futureDays` 列出这些日期，`ch/<id>.json` 的 `days` 条目带 `future: true`。这些分片**不进** `coverage.json`、`corrections.json`，也不改 `window`（归档语义仍是 D-1 + D）。
+
 | 路径 | 内容 |
 |---|---|
 | `manifest.json` | 窗口、来源、覆盖、分发面、版本 |
@@ -99,7 +101,7 @@ python scripts/check_quality.py [--site site] [--report-only]
 | `corrections.json`（及 `corrections-v<n>.json`、`manifest-v<n>.json`） | 相对上一版归档的差异；修正版本 append-only |
 | `guide-d0.xml.gz` · `guide-d1.xml.gz` | 当日 / 前一日 XMLTV |
 | `guide-<gb>.xml.gz` | 按省（市）XMLTV 子集 |
-| `site/index.json` · `site/ch/` · `site/d/<date>/<id>.json` | 契约分片（见 [data-contract.md](data-contract.md)） |
+| `site/index.json` · `site/ch/` · `site/d/<date>/<id>.json` | 契约分片（见 [data-contract.md](data-contract.md)）；`site/d/` 可含 D+1 … D+6 的未来日（E-10） |
 | `site/all.json` | 搜索索引 `cnepg/search/v1`（管线第 12 步生成；随 bundle 分发，服务端 `/v1/search` 直接使用） |
 | `conflicts-d0.tsv` · `release.json` | 当日冲突台账 · 归档信息 |
 
@@ -119,7 +121,7 @@ python scripts/check_quality.py [--site site] [--report-only]
 | `a.json` | `site/index.json` |
 | `s.json` | `site/all.json` |
 | `c/<id>.json` | `site/ch/<id>.json` |
-| `d/<date>/<id>.json` | `site/d/<date>/<id>.json` |
+| `d/<date>/<id>.json` | `site/d/<date>/<id>.json`（含未来日分片，见上） |
 | `coverage.json` · `manifest.json` · `corrections.json` | 同名文件 |
 | `checksums.json` | 按对外布局重新计算：除本文件外每个文件的 sha256 |
 

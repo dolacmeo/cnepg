@@ -9,6 +9,7 @@
 - 资产必须经 `uploads.github.com` 上传；`api.github.com` 对资产上传返回 404。
 - 每个 Release 附带 `checksums.json`；日 / 周 / 月版分别保留最近 7 / 4 / 12 个，年版与 `latest` 长期保留（`scripts/release_tags.py`）。
 - 周 / 月版附带 `server-data-<起>-<止>.tar.gz`（内部布局，把各日版的那份包并集去重）：月版体积约等于一个月的分片总量，仍远低于 2 GB 单文件上限，但会明显增加周期发布的资产体积与上传时间。
+- 日版 bundle 自 v0.2.1 起带 D+1 … D+6 的未来日分片（E-10），`server-data-<yyyymmdd>.tar.gz` 约为原来的 2–3 倍（2026-12-07 实测 1.69 MB → 4.18 MB，文件数 3,175 → 10,703）；周期版会按日版并集同步增大，仍在单文件上限内。
 - 避免把 Release 当作 CDN 使用：面向公众的访问经 jsDelivr 或由服务端接入，Release 只作归档源。
 
 ## jsDelivr（`a` 分支加速）

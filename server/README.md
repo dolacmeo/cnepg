@@ -151,6 +151,7 @@ compose 改用发布镜像：把 [docker-compose.yml](docker-compose.yml) 里的
 - **长期备份**（`CNEPG_BACKUP_BUNDLES`，默认开）：校验通过的 bundle 完整复制到 `<data_dir>/bundles/<D>/`，复制后逐文件复核 sha256；目标已存在且 `checksums.json` 一致 → 跳过（并复核既有副本）；不一致或既有副本复核失败 → **拒绝并不覆盖**（append-only），只记录到 `bundles` 表。没有 DELETE 接口，备份不可变；可选 `CNEPG_BACKUP_KEEP_DAYS` 按天数清理旧备份。`GET /v1/bundles` 返回 `backupStatus`（disabled / copied / exists / conflict / failed）、`backedUp`、`backupPath`、`backupVerifiedAt`、`backupDetail`。挂载目录移走后仍可从备份目录重新接入（`CNEPG_BUNDLE_DIRS=<data_dir>/bundles`）。
 - 表：`bundles`、`channels`、`channel_days`、`programmes`、`sources`（`tier` / `license` / `publishable` / 覆盖数）、`coverage`、`meta`；迁移用 `PRAGMA user_version` + `schema_migrations`（只加列 / 加表，不改语义）。
 - 源许可：`coverage.json.faces.sourceLicense` 入库时写入 `sources.license`（迁移 4），`GET /v1/sources` 与 `GET /v1/coverage` 原样下发；老 bundle 没有该字段时该列为 `NULL`。
+- 未来日分片：bundle 可在 `site/d/` 带 D+1 … D+6（E-10，`manifest.futureDays`）。入库按 `d/<date>` 照常写入，查询按日期透明；`coverage` 与 `corrections` 不含这些日期。
 
 ## 9. MCP
 
@@ -179,21 +180,11 @@ use cnepg_server::{build_context, build_router, config::Config, ingest, store::C
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    // 1) 直接构造 Config（字段全部 pub，无 TOML），或 Config::from_env() 读环境变量
+    // 1) 构造 Config：只写要改的字段，其余取 Config::default()（或 Config::from_env() 读环境变量）
     let cfg = Config {
-        listen: "127.0.0.1:8080".parse()?,
-        data_dir: "./data".into(),
         bundle_dirs: vec!["./data/2026-12-07".into()],   // 内部布局目录（含 manifest.json）或其父目录
-        bundle_urls: vec![],
         refresh_secs: 0,                                 // 0 = 不后台刷新，由嵌入方决定何时再 ingest
-        cache_ttl_secs: 300,
-        now_next_ttl_secs: 15,
-        programmes_ttl_secs: 3600,
-        cache_capacity: 1024,
-        search_index: None,
-        mcp_allowed_hosts: vec![],
-        backup_bundles: true,
-        backup_keep_days: 0,
+        ..Config::default()                              // 新增字段不会破坏嵌入方（E-12）
     };
     // 2) 打开 SQLite（自动迁移）与 LRU 缓存；不触发 ingest
     let ctx = build_context(cfg, Clock::default()).await?;
@@ -215,5 +206,6 @@ async fn main() -> anyhow::Result<()> {
 - `build_router` 返回的 `axum::Router` 已 `with_state`，可直接 `merge` / `nest` 进宿主应用；宿主必须与 `cnepg-server` 使用同一个 axum **0.8** 版本，否则 `Router` 类型不兼容。
 - `ingest_all` 只读 bundle 目录；`CNEPG_BACKUP_BUNDLES`（默认开）会把校验通过的 bundle 复制到 `<data_dir>/bundles/<D>/`。`ingest::ingest_bundle(&ctx, &dir, force)` 可只入库单个目录，`ingest::discover_bundle_dirs(&root)` 可自己发现 `<root>/<D>/`（周期版 `server-data-<起>-<止>.tar.gz` 解压后就是这种结构）。
 - 升级库版本后 `store::Store::open` 会按 `PRAGMA user_version` + `schema_migrations` 自动迁移（只加列 / 加表，不改语义）。
+- `Config` 实现了 `Default`（默认值即 §3 表格里的取值）；嵌入方请用 `Config { 要改的字段…, ..Config::default() }` 构造，crate 新增字段不会在编译期破坏调用方（`from_env()` 的未设置项同样取 `Default`）。
 - 公开入口：`Config`、`Clock`、`AppCtx`（`cfg` / `store` / `cache` / `clock`）、`build_context`、`build_router`、`openapi_doc`、`ingest::{ingest_all, ingest_bundle, discover_bundle_dirs, IngestReport, BundleLine, Outcome}`、`store::{Store, ChannelFilter}`。`api` / `model` / `search` 等模块也 `pub`，但只承诺上述入口的稳定性；crate 版本号随这些入口的变更递增。
 - `mcp` feature 打开时才有 `cnepg_server::mcp` 与 `POST /mcp`；关掉后 crate 不再依赖 rmcp，编译体积与依赖面都更小。

@@ -14,7 +14,7 @@
 ## 2. 数据流
 
 ```
-查询（--kind、--q，可选 --artist / --year）
+查询（--kind、--q，可选 --artist）
    │
    ▼
 各源适配器（music_sources.py / video_sources.py）──▶ 归一化候选记录 {provider, id, title, artists, album, year, cover, …}
@@ -203,7 +203,7 @@ python scripts/scrape_music.py --batch queries.tsv --json
 | `--enrich-top N` | ✓ | — | v2 只对排序前 N 条补歌词 / 封面（默认 3；0 = 不补，但仍输出 v2 形状） |
 | `--no-enrich` | ✓ | — | 完全不做网络补全（只用搜索结果） |
 | `--out DIR` | ✓ | ✓ | 产物根目录，默认 `dist/scrape` |
-| `--json` | ✓ | ✓ | stdout **只**输出一份 JSON 运行报告；逐条摘要改走 stderr |
+| `--json` | ✓ | ✓ | stdout **只**输出一份 JSON 运行报告；逐条摘要不打印（错误信息仍写 stderr） |
 | `--quiet` | ✓ | ✓ | 不打印逐条摘要（错误仍写 stderr / 报告） |
 
 ### 5.3 产物与工作目录

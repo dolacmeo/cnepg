@@ -28,6 +28,7 @@ import video_sources as S  # noqa: E402
 
 TZ = timezone(timedelta(hours=8))
 OUT = ROOT / "dist" / "scrape"
+KINDS = ("movie", "tv", "anime")
 BREAKER = CORE.Breaker(threshold=2, cooldown=180)
 FIELDS = ("title", "titleVariants", "year", "cover", "summary", "sources", "confidence", "score")
 
@@ -120,13 +121,20 @@ def write_doc(doc: dict, out_root: Path, kind: str, query: str) -> Path:
     return path
 
 
-def read_batch(path: str) -> list[tuple[str, str]]:
+def read_batch(path: str, allowed: set[str] | None = None) -> list[tuple[str, str]]:
+    """读 TSV（kind<TAB>query）。畸形行、未知 kind 一律抛 ValueError（由 main 转成退出码 2）。"""
+    kinds = allowed or set(KINDS)
     jobs = []
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
+    for lineno, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
-        parts = line.split("\t")
-        jobs.append((parts[0], parts[1]))
+        parts = [p.strip() for p in line.split("\t")]
+        if len(parts) < 2 or not parts[0] or not parts[1]:
+            raise ValueError(f"{path}:{lineno}: 需要 kind<TAB>query，收到 {line!r}")
+        kind = parts[0]
+        if kind not in kinds:
+            raise ValueError(f"{path}:{lineno}: kind {kind!r} 不在 {sorted(kinds)}")
+        jobs.append((kind, parts[1]))
     return jobs
 
 
@@ -145,9 +153,9 @@ def main() -> int:
         jobs.append((args.kind, args.q))
     if args.batch:
         try:
-            jobs += read_batch(args.batch)
-        except OSError as exc:
-            print(f"--batch 读取失败：{exc}", file=sys.stderr)
+            jobs += read_batch(args.batch, set(KINDS))
+        except (OSError, ValueError) as exc:
+            print(f"--batch 无法使用：{exc}", file=sys.stderr)
             return 2
     if not jobs:
         ap.error("需要 --q 或 --batch")

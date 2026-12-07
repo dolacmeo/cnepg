@@ -24,14 +24,8 @@ pub fn test_config(data_dir: PathBuf, bundle_dirs: Vec<PathBuf>, bundle_urls: Ve
         bundle_dirs,
         bundle_urls,
         refresh_secs: 0,
-        cache_ttl_secs: 300,
-        now_next_ttl_secs: 15,
-        programmes_ttl_secs: 3600,
         cache_capacity: 64,
-        search_index: None,
-        mcp_allowed_hosts: vec![],
-        backup_bundles: true,
-        backup_keep_days: 0,
+        ..Config::default()
     }
 }
 

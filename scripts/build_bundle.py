@@ -26,7 +26,7 @@ import json
 import shutil
 import sys
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +57,34 @@ def gz(data: bytes) -> bytes:
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+FUTURE_DAYS = 6  # D+1 … D+6：与 rthk-hk 的 T+6、kuke31 的 7 天对齐
+
+
+def future_day_list(d: date, site_dir: Path, limit: int = FUTURE_DAYS) -> list[str]:
+    """D+1 … D+limit 中根 site/ 实际有分片的日期（升序）；只收窗口之后的连续日。"""
+    out = []
+    for k in range(1, limit + 1):
+        day = (d + timedelta(days=k)).isoformat()
+        if (site_dir / "d" / day).is_dir():
+            out.append(day)
+    return out
+
+
+def load_day(site_dir: Path, day: str) -> tuple[dict, dict]:
+    """读取某日全部分片 → ({cid: programmes}, {cid: source})；空分片不计。"""
+    per: dict = {}
+    src: dict = {}
+    ddir = site_dir / "d" / day
+    if not ddir.exists():
+        return per, src
+    for p in sorted(ddir.glob("*.json")):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        if doc.get("programmes"):
+            per[doc["id"]] = doc["programmes"]
+            src[doc["id"]] = doc.get("source", "")
+    return per, src
 
 
 def xmltv_time(iso: str) -> str:
@@ -140,14 +168,15 @@ def main() -> int:
     per_day = {day: {} for day in days.values()}
     src_of = {day: {} for day in days.values()}
     for day in days.values():
-        ddir = SITE / "d" / day
-        if not ddir.exists():
-            continue
-        for p in sorted(ddir.glob("*.json")):
-            doc = json.loads(p.read_text(encoding="utf-8"))
-            if doc.get("programmes"):
-                per_day[day][doc["id"]] = doc["programmes"]
-                src_of[day][doc["id"]] = doc.get("source", "")
+        per_day[day], src_of[day] = load_day(SITE, day)
+
+    # 未来日分片（E-10）：D+1 … D+6 有分片就带进 bundle 的 site/d/，只增文件；
+    # manifest.window、coverage、corrections 与 index.json 的 window 都不变（归档语义仍是 D-1 + D）。
+    future = future_day_list(D, SITE)
+    fut_per = {day: {} for day in future}
+    fut_src = {day: {} for day in future}
+    for day in future:
+        fut_per[day], fut_src[day] = load_day(SITE, day)
 
     def is_pub(src: str) -> bool:
         return tier_of.get(src, "community-unlicensed") in publish_tiers
@@ -184,6 +213,25 @@ def main() -> int:
             rel = "site/d/" + day + "/" + cid + ".json"
             (written if is_pub(src) else coll)[rel] = jdump(payload)
 
+    # 未来日分片：只写公开面、且在窗口里已有频道的分片（与 ch/ 的频道集合对齐）；
+    # 不计入 coverage / corrections，ch.days 里带 future: true 方便消费方区分。
+    fut_counts: dict[str, dict] = {}
+    for day in future:
+        for cid, progs in fut_per[day].items():
+            src = fut_src[day][cid]
+            if cid not in pub_ids or not is_pub(src):
+                continue
+            kept = [p for p in progs if not p.get("padded") or is_pub(p["padded"])]
+            if not kept:
+                continue
+            fut_counts.setdefault(cid, {})[day] = len(kept)
+            written["site/d/" + day + "/" + cid + ".json"] = jdump(
+                {"schema": "cnepg/programmes/v1", "id": cid, "date": day, "timezone": "Asia/Shanghai",
+                 "source": src, "programmes": kept})
+
+    # 实际写出的未来日（有些日期只在非公开面/窗口外频道有分片，就没写文件）
+    future_out = sorted({day for days in fut_counts.values() for day in days})
+
     channels_out = []
     for cid in sorted(pub_ids):
         meta = registry.get(cid, {})
@@ -191,6 +239,10 @@ def main() -> int:
         for day in days.values():
             if day in pub_days.get(cid, {}):
                 days_list.append({"date": day, "count": pub_days[cid][day], "source": src_of[day][cid]})
+        for day in future:
+            if day in fut_counts.get(cid, {}):
+                days_list.append({"date": day, "count": fut_counts[cid][day],
+                                  "source": fut_src[day][cid], "future": True})
         base = channel_fields(meta)  # 与根 site/ 同一套字段拼装（scripts/site_common.py）
         ch = {"schema": "cnepg/channel/v1", "id": cid, **base,
               "aliases": meta.get("aliases", []), "status": meta.get("status"),
@@ -260,6 +312,8 @@ def main() -> int:
                    **({"normalized": True} if rel == "site/index.json" else {})} for rel, b in sorted(written.items())}
     written["checksums.json"] = jdump({"schema": "cnepg/checksums/v1", "D": D.isoformat(), "files": files})
     manifest = {"schema": "cnepg/bundle/v1", "D": D.isoformat(), "window": list(days.values()),
+                # 未来日分片（E-10）只为消费方取未来节目单；不进归档窗口、不影响 coverage / corrections
+                "futureDays": future_out,
                 "generatedAt": as_of.isoformat(timespec="seconds"), "timezone": "Asia/Shanghai",
                 "upstreamGeneratedAt": site_manifest.get("generatedAt"),
                 "sources": sorted(by_source),

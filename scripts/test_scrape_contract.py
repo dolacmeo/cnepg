@@ -177,7 +177,46 @@ class RunTests(unittest.TestCase):
         self.assertIsInstance(doc["items"][0]["cover"], str)
 
 
+    def _batch(self, text: str) -> str:
+        p = Path(tempfile.mkdtemp(prefix="cnepg-batch-")) / "q.tsv"
+        p.write_text(text, encoding="utf-8")
+        return str(p)
+
+    def test_batch_malformed_returns_2(self):
+        # 缺 TAB 的行必须报参数错误（2），不能抛 IndexError 变成 1
+        bad = self._batch("track\t晴天\n坏行没有制表符\n")
+        rc, out, err = self.run_main(["--batch", bad, "--out", str(self.tmp), "--json"])
+        self.assertEqual(rc, 2)
+        self.assertIn("需要 kind<TAB>query", err)
+        self.assertEqual(out.strip(), "", "参数错误时不输出 JSON 报告")
+
+    def test_batch_rejects_unknown_and_traversal_kind(self):
+        for line in ("../evil\tx\n", "movie\t流浪地球\n", "track\t\n"):
+            rc, _out, err = self.run_main(["--batch", self._batch(line), "--out", str(self.tmp), "--json"])
+            self.assertEqual(rc, 2, line)
+            self.assertTrue("kind" in err or "需要 kind" in err, err)
+        # 恶意 kind 没有写出任何文件
+        self.assertFalse(any((self.tmp / "music").rglob("*.json")))
+
+    def test_batch_valid_runs_both_kinds(self):
+        good = self._batch("track\t晴天\nalbum\t范特西\n")
+        rc, out, _ = self.run_main(["--batch", good, "--out", str(self.tmp), "--json", "--no-enrich"])
+        self.assertEqual(rc, 0)
+        report = json.loads(out)
+        self.assertEqual([j["kind"] for j in report["jobs"]], ["track", "album"])
+        self.assertTrue((self.tmp / "music" / "track" / "晴天.json").is_file())
+        self.assertTrue((self.tmp / "music" / "album" / "范特西.json").is_file())
+
+
 class VideoTests(unittest.TestCase):
+    def test_read_batch_whitelist(self):
+        p = Path(tempfile.mkdtemp(prefix="cnepg-batch-")) / "q.tsv"
+        p.write_text("anime\t葬送的芙莉莲\ntrack\t晴天\n", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            VIDEO.read_batch(str(p), {"movie", "tv", "anime"})
+        p.write_text("anime\t葬送的芙莉莲\n", encoding="utf-8")
+        self.assertEqual(VIDEO.read_batch(str(p), {"movie", "tv", "anime"}), [("anime", "葬送的芙莉莲")])
+
     def test_merge_and_doc(self):
         results = {"bangumi": [{"kind": "anime", "title": "葬送的芙莉莲", "year": 2023, "provider": "bangumi",
                                 "provider_id": "9", "cover": "https://img.example/f.jpg", "summary": "勇者一行"}]}
