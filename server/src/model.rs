@@ -1,7 +1,7 @@
 //! 数据契约类型（docs/data-contract.md v1.1）。字段名与 JSON 一一对应，未知字段忽略。
 use std::collections::HashMap;
 
-use rmcp::schemars::JsonSchema;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use utoipa::ToSchema;
@@ -214,6 +214,9 @@ pub struct CoverageFaces {
     pub publishable_tiers: Vec<String>,
     #[serde(default)]
     pub source_tier: HashMap<String, String>,
+    /// 各源自行声明的许可文本（`rules/sources.tsv` 的 license 列，源侧原文）；缺失时为空
+    #[serde(default)]
+    pub source_license: HashMap<String, String>,
 }
 
 /// `coverage.json`。

@@ -1,7 +1,9 @@
 # cnepg 路线一：可部署服务端（Rust）。只消费归一化 bundle（cnepg/* v1.1），不含源与规则。
 [package]
 name = "cnepg-server"
-version = "0.1.0"
+# 0.2.0：把 MCP 拆成可选 feature（嵌入方可不编译 rmcp）、新增 /v1/sources 的 license 字段，
+#         并补上进程内嵌入的公开约定（server/README.md §10）。
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
 description = "cnepg deployable EPG server: ingest normalized bundles into SQLite and serve REST/OpenAPI"
@@ -25,7 +27,7 @@ flate2 = { version = "1", default-features = false, features = ["rust_backend"] 
 hex = "0.4"
 moka = { version = "0.12", features = ["future"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "json"] }
-rmcp = { version = "3.12", features = ["server", "transport-streamable-http-server", "transport-worker"] }
+rmcp = { version = "3.12", optional = true, features = ["server", "transport-streamable-http-server", "transport-worker"] }
 rusqlite = { version = "0.32", features = ["bundled"] }
 schemars = "1"
 serde = { version = "1", features = ["derive"] }
@@ -37,6 +39,12 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync",
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 utoipa = { version = "5", features = ["yaml"] }
+
+[features]
+default = ["mcp"]
+# MCP（POST /mcp，rmcp 3.12）：嵌入方用 default-features = false 即可完全不编译它，
+# 其余模块（config / ingest / store / api）不依赖 rmcp。
+mcp = ["dep:rmcp"]
 
 [dev-dependencies]
 tempfile = "3"

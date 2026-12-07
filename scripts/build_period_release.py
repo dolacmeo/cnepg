@@ -7,7 +7,10 @@
             （周 → 周一，月 → 1 日，年 → 1 月 1 日）。
   数据来源：周期内每个日期 X 取「覆盖 X 的最新日版」——优先 d<X+1>（窗口 X、X+1），其次 d<X>；两者都没有 → 缺日，照常生成并在 manifest 标注。
   周、月：e-<起>-<止>.xml.gz（按日期、频道、开始时间合并；同频道同日以后发布的日版为准；validate_xmltv.py --dtd 校验）
-          + s-<起>-<止>.tar.gz（c/、a.json、s.json 取最新日；d/<date>/ 按日期去重、同日以后发布的日版为准）+ coverage/manifest/checksums.json
+          + s-<起>-<止>.tar.gz（c/、a.json、s.json 取最新日；d/<date>/ 按日期去重、同日以后发布的日版为准）
+          + server-data-<起>-<止>.tar.gz（内部布局：把各日版的 server-data-<yyyymmdd>.tar.gz 并入一个包，顶层目录各为 <D>/，
+            解压到同一父目录后 CNEPG_BUNDLE_DIRS 指向父目录即可一次载入历史；E-4）
+          + coverage/manifest/checksums.json
   年：    e-<起>-<止>.xml.gz + index.json（该年 12 个月版 Release 的标签、资产名与 sha256）+ checksums.json；不打包全年明细。
   --releases-dir DIR：离线模式——日版资产从 DIR/d<yyyymmdd>/（或 bundle-<YYYY-MM-DD>/）目录读取，不上传（冒烟 / 单测用）。
   --dry-run：正常下载、合并、校验，只不上传。
@@ -174,6 +177,64 @@ def merge_site(days: list[date], pick, out: Path) -> dict:
     return stats
 
 
+def merge_internal(days: list[date], pick, out: Path) -> dict:
+    """周期内部布局包：把各日版的 server-data-<yyyymmdd>.tar.gz 并入一个包，顶层目录各为 <D>/。
+
+    pick(day) 返回 (来源标签, 内部布局 tar 路径) 或 None（缺日 / 该日版没有内部布局包）。
+    同一路径在多份日版里重复时（窗口 D-1 + D 会让相邻两天都带同一份分片），后发布的日版覆盖先生成的——
+    与 e-*.xml.gz 的合并口径一致；合并后每个路径只出现一次。
+    解压到同一父目录后，服务端 CNEPG_BUNDLE_DIRS 指向该父目录即按 <D>/ 目录发现 bundle，逐日入库（冷启动与迁移用）。
+    """
+    stats = {"daysUsed": [], "bundles": 0, "files": 0, "bytes": 0, "skipped": [], "releases": []}
+    chosen: dict[str, tuple[str, Path]] = {}
+    tags: set[str] = set()
+    for day in days:
+        got = pick(day)
+        if not got:
+            stats["skipped"].append(day.isoformat())
+            continue
+        tag, path = got
+        tags.add(tag)
+        stats["daysUsed"].append(day.isoformat())
+        with tarfile.open(path, "r:gz") as src:
+            for m in src.getmembers():
+                if m.isfile():
+                    chosen[m.name] = (tag, path)          # 后发布的日版覆盖同路径旧条目
+    # 每个日版只打开一次，并把成员表缓存成 dict（大月 3 万+ 成员时不会退化成线性扫描）
+    handles: dict[str, tuple[tarfile.TarFile, dict[str, tarfile.TarInfo]]] = {}
+    try:
+        with tarfile.open(out, "w:gz", compresslevel=9) as dst:
+            for name in sorted(chosen):
+                tag, path = chosen[name]
+                entry = handles.get(tag)
+                if entry is None:
+                    tf = tarfile.open(path, "r:gz")
+                    entry = (tf, {m.name: m for m in tf.getmembers()})
+                    handles[tag] = entry
+                tf, members = entry
+                member = members.get(name)
+                if member is None:
+                    continue
+                fh = tf.extractfile(member)
+                if fh is None:
+                    continue
+                data = fh.read()
+                ti = tarfile.TarInfo(name)
+                ti.size = len(data)
+                ti.mtime = 0
+                ti.uid = ti.gid = 0
+                ti.uname = ti.gname = ""
+                dst.addfile(ti, io.BytesIO(data))
+                stats["files"] += 1
+                stats["bytes"] += len(data)
+    finally:
+        for tf, _members in handles.values():
+            tf.close()
+    stats["bundles"] = len(tags)
+    stats["releases"] = sorted(tags)
+    return stats
+
+
 def write_checksums(out: Path, names: list[str], extra: dict) -> None:
     files = {}
     for n in names:
@@ -306,6 +367,7 @@ def main() -> int:
     stats = merge_xmltv(days, pick_xml, xml_path)
     assets.append(xml_path)
     site_stats = None
+    internal_stats = None
     if kind in ("w", "m"):
         def pick_site(day: date):
             src = plan.get(day)
@@ -316,6 +378,25 @@ def main() -> int:
         site_name = f"s-{stem}.tar.gz"
         site_stats = merge_site(days, pick_site, out / site_name)
         assets.append(out / site_name)
+
+        # 内部布局包（E-4）：把各日版的 server-data-<yyyymmdd>.tar.gz 并入一个包，顶层目录各为 <D>/；
+        # 服务端解压到同一父目录后按目录发现并逐日入库，用于冷启动与迁移。
+        def pick_internal(day: date):
+            src = plan.get(day)
+            if not src:
+                return None
+            compact = _parse_daily_tag(src).strftime("%Y%m%d")
+            path = sources.fetch(src, f"server-data-{compact}.tar.gz", required=False)
+            return (src, path) if path else None
+        internal_name = f"server-data-{stem}.tar.gz"
+        internal_stats = merge_internal(days, pick_internal, out / internal_name)
+        if internal_stats["bundles"]:
+            internal_stats["asset"] = internal_name
+            assets.append(out / internal_name)
+        else:
+            internal_stats["asset"] = None
+            internal_stats["note"] = "周期内日版都没有 server-data-<yyyymmdd>.tar.gz（旧日版），未生成内部布局包"
+            (out / internal_name).unlink(missing_ok=True)
     # coverage / manifest：取最新可用日版的 coverage.json，附逐日覆盖
     latest_src = max((s for s in plan.values() if s), key=lambda t: _parse_daily_tag(t))
     coverage = json.loads(sources.fetch(latest_src, "coverage.json").read_bytes())
@@ -339,7 +420,7 @@ def main() -> int:
                 "dailyReleases": used_tags, "sources": sorted(sources_union),
                 "merge": {"rule": "每个日期取覆盖它的最新日版（优先 d<次日>）；同频道同日整日取自同一份日版；按日期→频道→开始时间排列",
                           "programmes": stats["programmes"], "channels": stats["channels"], "overlapsDropped": stats["overlapsDropped"]},
-                "site": site_stats}
+                "site": site_stats, "serverData": internal_stats}
     if kind == "y" and args.releases_dir is None:
         index = build_year_index(start.year, list_releases(token), token, cache)
         (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, sort_keys=True, indent=1) + "\n", encoding="utf-8")

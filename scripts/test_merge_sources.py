@@ -57,6 +57,21 @@ class MergeChannelTest(unittest.TestCase):
         self.assertEqual([(p["s"][11:16], p["e"][11:16], p["source"]) for p in pads],
                          [("08:00", "10:00", "tvmao-zh"), ("10:00", "12:00", "tvmao-zh"), ("14:00", "16:00", "tvmao-zh")])
 
+    def test_optional_fields_pass_through(self):
+        """desc / category / rating 是可选字段（契约 §5）：有则带上、无则省略，补位档同样保留。"""
+        primary = [P("08:00", "09:00", "A"),
+                   {**P("09:00", "10:00", "B"), "desc": "简介", "category": "新闻", "rating": "PG"},
+                   {**P("10:00", "11:00", "C"), "desc": ""}]
+        secondary = [{**P("11:00", "12:00", "D"), "desc": "补位简介", "category": "纪录"}]
+        progs, _, _ = M.merge_channel(DAY, {"cntv-zh": primary, "tvmao-zh": secondary}, PRI)
+        self.assertEqual(progs[1]["desc"], "简介")
+        self.assertEqual(progs[1]["category"], "新闻")
+        self.assertEqual(progs[1]["rating"], "PG")
+        self.assertNotIn("desc", progs[2], "空字符串不落盘")
+        self.assertEqual(progs[3]["padded"], "tvmao-zh")
+        self.assertEqual(progs[3]["desc"], "补位简介")
+        self.assertEqual(progs[3]["category"], "纪录")
+
     def test_same_start_conflict_recorded(self):
         per_source = {"cntv-zh": [P("08:00", "08:30", "新闻直播间")],
                       "tvmao-zh": [P("08:00", "08:30", "新闻"), P("09:00", "09:30", "B")]}

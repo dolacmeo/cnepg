@@ -6,7 +6,7 @@
 
 ```
 scripts/daily_run.py（计划任务 cnepg-daily-0330 / cnepg-daily-1130）
-  ├─ scripts/run_pipeline.py        抓取 → 对齐 → 合并出片 site/ → 质检 → 导出 XMLTV（§2 的步骤表）
+  ├─ scripts/run_pipeline.py        抓取 → 对齐 → 合并出片 site/（含搜索索引 all.json）→ 质检 → 导出 XMLTV（§2 的步骤表）
   ├─ scripts/check_quality.py       质量门（A1–A9 硬断言，非零即停）
   ├─ scripts/build_bundle.py        dist/bundle/<D>/（窗口 D-1 + D，幂等）
   ├─ scripts/apply_corrections.py   与前一日归档比对，追加修正版本（append-only）
@@ -14,7 +14,7 @@ scripts/daily_run.py（计划任务 cnepg-daily-0330 / cnepg-daily-1130）
   └─ scripts/archive_release.py     归档到 GitHub Release（日版、latest、旧标签改名、滚动清理）
 ```
 
-所有脚本在仓库根目录运行，Python 3.10+，只用标准库（有 pyyaml + jsonschema 时用完整实现，否则回退到标准库子集）；频道名录锚点仓库 cnrtinfos 默认在 `../cnrtinfos`，可用环境变量 `CNRTINFOS_PATH` 指定；本地没有检出时按
+所有脚本在仓库根目录运行，Python 3.10+，只用标准库（有 pyyaml + jsonschema 时用完整实现，否则回退到标准库子集）；可选依赖清单见 [requirements.txt](../requirements.txt)。频道名录锚点仓库 cnrtinfos 默认在 `../cnrtinfos`，可用环境变量 `CNRTINFOS_PATH` 指定；本地没有检出时按
 `CNRTINFOS_CDN@CNRTINFOS_REF`（默认 `https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206`）回落到公开产物，
 缓存落在 `tmp/cnrtinfos/<ref>/`（见 [collector/anchor.py](../collector/anchor.py)）。
 
@@ -42,10 +42,11 @@ python scripts/run_pipeline.py [--from N] [--only NAME] [--skip-fetch]
 | 8 | tvmao | `scripts/adapters/tvmao_tv.py` | 是 | 电视猫电视节目单 → `tmp/tvmao-tv.json` |
 | 9 | rules | `scripts/exec_rules.py --feed … --force-fetch` | 是 | 按 `rules/rules/<feed>.yaml` 抓取规则源（港澳台、部分省级台、社区 XMLTV 等）→ `data/raw/<feed>/<D>.json` |
 | 10 | crosscheck | `scripts/crosscheck_kuke31.py` | 否 | 社区 XMLTV 与适配器产物对拍，供合并时决定是否补位 |
-| 11 | build | `scripts/build_unified.py` | 按需 | 按档合并出片 `site/`（`d/`、`ch/`、`index.json`、`all.json`、`manifest.json`） |
-| 12 | quality | `scripts/check_quality.py` | 否 | 质量门 A1–A9 |
-| 13 | xmltv | `scripts/export_xmltv.py` | 否 | 导出 `dist/guide.xml` |
-| 14 | xmltv-dtd | `scripts/validate_xmltv.py dist/guide.xml --dtd` | 否 | 结构校验 + XMLTV 官方 DTD 校验 |
+| 11 | build | `scripts/build_unified.py` | 按需 | 按档合并出片 `site/`（`d/`、`ch/`、`index.json`、`manifest.json`；字段按 [data-contract.md](data-contract.md) §4 / §6） |
+| 12 | search | `scripts/build_search_index.py` | 否 | 搜索索引 `site/all.json`（随 bundle 与 `a` 分支的 `s.json` 分发） |
+| 13 | quality | `scripts/check_quality.py` | 否 | 质量门 A1–A9 |
+| 14 | xmltv | `scripts/export_xmltv.py` | 否 | 导出 `dist/guide.xml` |
+| 15 | xmltv-dtd | `scripts/validate_xmltv.py dist/guide.xml --dtd` | 否 | 结构校验 + XMLTV 官方 DTD 校验 |
 
 缓存：`tmp/cnrtv-cache/`、`tmp/tvmao-cache/`（TTL 见 `epg/ops.json`）与 `tmp/exec-cache/<feed>/`（规则源，TTL 见规则的 `runtime.cache_ttl`）。规则执行器在 `tmp/pipeline-state.json` 的 `ok` 不为 true 时视为管线仍在运行而不发请求（`--force-fetch` 越过，`--offline` 永不联网）。
 
@@ -58,6 +59,7 @@ python scripts/run_pipeline.py [--from N] [--only NAME] [--skip-fetch]
 - 同一起点多源标题不同时，`priority` 小者胜，并写一条到 `data/conflicts/<D>.tsv`。
 - `merge.fill_only` 的源只补位不作主源；`merge.crosscheck` 的源只在对拍报告通过的频道日补位。
 - 不插值、不补造节目。
+- 可选字段（`desc` / `category` / `rating`）随档保留：主源的档原样带出，补位的档也带上该源给出的值；空值不落盘、不写 `null`。
 
 优先级、是否可分发、是否只补位以 `rules/rules/<feed>.yaml` 的 `merge` 段为准。
 
@@ -85,20 +87,25 @@ python scripts/check_quality.py [--site site] [--report-only]
 
 ### 内部布局（`dist/bundle/<D>/`）
 
-服务端读取的格式，窗口为 D-1 + D；随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布。
+服务端读取的格式，窗口为 D-1 + D；随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布（顶层目录 `<D>/`）。
+周 / 月版另以 `server-data-<起>-<止>.tar.gz` 追加内部布局包：把周期内各日版的那份包原样并入一个归档（顶层目录各为 `<D>/`，
+同一路径以后发布的日版为准），解压到同一父目录后 `CNEPG_BUNDLE_DIRS` 指向父目录即可逐日载入历史，用于冷启动与迁移。
 
 | 路径 | 内容 |
 |---|---|
 | `manifest.json` | 窗口、来源、覆盖、分发面、版本 |
-| `coverage.json` | attempted / mapped / withData / bySource / uncovered |
+| `coverage.json` | attempted / withDataAnyFace / publishable / bySourceChannels / bySourceProgrammes / uncovered；`faces` 含 `publishableTiers`、`sourceTier`、`sourceLicense`（源侧许可原文） |
 | `checksums.json` | bundle 内全部文件的 sha256 |
 | `corrections.json`（及 `corrections-v<n>.json`、`manifest-v<n>.json`） | 相对上一版归档的差异；修正版本 append-only |
 | `guide-d0.xml.gz` · `guide-d1.xml.gz` | 当日 / 前一日 XMLTV |
 | `guide-<gb>.xml.gz` | 按省（市）XMLTV 子集 |
 | `site/index.json` · `site/ch/` · `site/d/<date>/<id>.json` | 契约分片（见 [data-contract.md](data-contract.md)） |
+| `site/all.json` | 搜索索引 `cnepg/search/v1`（管线第 12 步生成；随 bundle 分发，服务端 `/v1/search` 直接使用） |
 | `conflicts-d0.tsv` · `release.json` | 当日冲突台账 · 归档信息 |
 
 非分发面来源的分片只写入 `dist/collection/<D>/site/`，本地保留，不归档。
+
+幂等复核：`python scripts/build_bundle.py --date <D> --check` 会把 bundle 重建到临时目录并逐文件比对。比对时用已归档 bundle 的 `generatedAt` 作为 `now/next` 的判定时刻，因此跨时段跑也不会因为「此刻播的节目变了」而误报差异。
 
 ### 对外布局（`a` 分支与 Release 资产）
 
@@ -117,6 +124,8 @@ python scripts/check_quality.py [--site site] [--report-only]
 | `checksums.json` | 按对外布局重新计算：除本文件外每个文件的 sha256 |
 
 推送前先按内部布局的 `checksums.json` 复核源数据，不符则不推送。分支里同时保留 `.github/workflows/archive.yml` 与归档脚本，归档逻辑与推送的数据布局属于同一版本。
+
+`s.json`（`site/all.json`）由管线第 12 步生成，bundle 与 `a` 分支都带着它；服务端的 `CNEPG_SEARCH_INDEX` 只用于补「不含 `all.json` 的旧 bundle」或再叠加一份全库名录。
 
 ## 6. XMLTV 校验
 

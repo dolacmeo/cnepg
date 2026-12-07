@@ -45,6 +45,20 @@ def _norm_title(t) -> str:
     return " ".join(str(t or "").split())
 
 
+# 可选字段（docs/data-contract.md §5）：有则带上、无则省略，不写 null
+OPTIONAL_FIELDS = ("desc", "category", "rating")
+
+
+def _optional(row: dict) -> dict:
+    """逐档保留源记录里的可选字段（简介 / 分类 / 分级）；空值不落盘。"""
+    out = {}
+    for key in OPTIONAL_FIELDS:
+        val = row.get(key)
+        if val is not None and val != "":
+            out[key] = val
+    return out
+
+
 def _order(per_source, priority):
     """有数据的源按 priority 升序（数字小者先），同优先级按名字稳定排序。"""
     return sorted((s for s, rows in per_source.items() if rows), key=lambda s: (priority.get(s, LOWEST), s))
@@ -105,7 +119,7 @@ def merge_channel(day, per_source, priority, channel_id="", fill_only=None):
                 if src in fill_only or not rows:
                     continue
                 primary = src
-                merged = [{"s": r["s"], "e": r["e"], "title": r.get("title", "")} for r in rows]
+                merged = [{"s": r["s"], "e": r["e"], "title": r.get("title", ""), **_optional(r)} for r in rows]
                 starts = [r["s"] for r in merged]
                 continue
             for r in rows:
@@ -119,7 +133,7 @@ def merge_channel(day, per_source, priority, channel_id="", fill_only=None):
                     e = merged[j]["s"]  # 裁到下一档开始
                 if e <= s:
                     continue
-                merged.insert(j, {"s": s, "e": e, "title": r.get("title", ""), "padded": src})
+                merged.insert(j, {"s": s, "e": e, "title": r.get("title", ""), "padded": src, **_optional(r)})
                 starts.insert(j, s)
                 pads.append({"s": s, "e": e, "source": src})
     for r in merged:

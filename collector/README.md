@@ -36,12 +36,14 @@ python -m unittest discover -s collector -p "test_*.py"                   # 离�
 
 环境变量：`GITHUB_TOKEN`（发布 Release 用）、`CNEPG_REPO`（默认 `dolacmeo/cnepg`）、`CNRTINFOS_PATH`（频道名录锚点仓库，默认 `../cnrtinfos`）、`CNEPG_ROOT` / `CNEPG_RULES_DIR` / `CNEPG_CACHE_DIR` / `CNEPG_OUT_DIR`（见 `paths.py` 文件头）。
 
+依赖：采集器与管线脚本只用标准库即可运行（Python ≥ 3.10）；可选依赖（pyyaml / jsonschema / lxml / pypinyin / boto3）见仓库根的 [requirements.txt](../requirements.txt)，缺失时自动降级（规则解析与校验回退标准库子集、DTD 校验跳过、拼音首字母留空），并在输出里标明。CI 与采集器镜像统一用 3.12。
+
 ## 2. 阶段与脚本的对应
 
 | 阶段 | 调用的脚本（cwd = 仓库根） | 失败时 |
 |---|---|---|
 | fetch | `run_pipeline.py` 步骤表中 `crosscheck` 之前的步骤：`cnrtv_media_all.py`、`cnrtv_enumerate_regions.py`、`adapters/cnrtv_batch.py`、`align_channels.py`、`adapters/cntv_tv.py`、`adapters/cnr.py`、`adapters/csztv.py`、`adapters/tvmao_tv.py`、`exec_rules.py --feed … --force-fetch` | 记录后继续（见 §4） |
-| merge | `crosscheck_kuke31.py` → `build_unified.py`（合并出片 `site/`，含 `manifest.merge.ruleSources`） | 退出 3 |
+| merge | `crosscheck_kuke31.py` → `build_unified.py`（合并出片 `site/`，含 `manifest.merge.ruleSources`）→ `build_search_index.py`（搜索索引 `site/all.json`） | 退出 3 |
 | quality | `check_quality.py`（A1–A9 硬断言） | 退出 4，不打包、不发布 |
 | bundle | `build_bundle.py --date D` → `dist/bundle/<D>/`（窗口 D-1 + D；`checksums.json`、`coverage.json`、`guide-d*.xml.gz`、按省子集、`release.json`） | 退出 5 |
 | corrections | `apply_corrections.py --date D`（与前一日归档比对，append-only） | 退出 7 |

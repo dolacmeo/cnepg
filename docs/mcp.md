@@ -2,6 +2,8 @@
 
 服务端（`server/`，Rust，rmcp）在同一进程内提供 MCP，与 REST 共用同一套处理逻辑。REST 说明见 [server/README.md](../server/README.md)。
 
+MCP 由 Cargo feature `mcp` 提供（默认开启）：用 `--no-default-features` 构建时不会编译 rmcp，本节描述的 `/mcp` 端点也不存在（请求返回 404）。只做入库与查询的嵌入方可据此裁掉 MCP 的依赖面（见 [server/README.md](../server/README.md) §10）。
+
 ## 1. 端点与传输
 
 | 项 | 取值 |
@@ -23,8 +25,8 @@
 | `get_channel` | `id`（必填，如 `cctv1.cn`） | `GET /v1/channels/{id}` | `cnepg/channel/v1`：id、number、name、aliases、mediaType、level、status、province、gb、logo、frequencies、days[{date,count,source}] |
 | `get_programmes` | `id`（必填）、`date?`（YYYY-MM-DD，默认服务端当天 Asia/Shanghai） | `GET /v1/channels/{id}/programs?date=` | `cnepg/programmes/v1`：id、date、timezone、source、programmes[{s,e,title,desc?,category?,rating?,padded?}] |
 | `get_now_next` | `gb?`（6 位行政区划码）、`mediaType?` | `GET /v1/now-next` | `{ schema, timezone, time, generatedAt, total, items[{…, now, next}] }`；now 满足 s <= t < e，next 为 s > t 的第一档，t 为服务端当前时间 |
-| `list_sources` | 无 | `GET /v1/sources` | `{ schema, d, items[{id, tier, publishable, channels, programmes, lastStatus, lastD}] }` |
-| `get_coverage` | 无 | `GET /v1/coverage` | `coverage.json` 字段 + `rates`（相对 attempted 的比例） |
+| `list_sources` | 无 | `GET /v1/sources` | `{ schema, d, items[{id, tier, license, publishable, channels, programmes, lastStatus, lastD}] }`；`license` 是源侧许可原文，未登记为 `null` |
+| `get_coverage` | 无 | `GET /v1/coverage` | `coverage.json` 字段 + `rates`（相对 attempted 的比例）；`faces` 含 `publishableTiers` / `sourceTier` / `sourceLicense` |
 
 每个 `tools/call` 的结果都同时带 `content[0]`（`type: "text"`，正文为结构化内容的 JSON 文本）与 `structuredContent`（对象）；`tools/list` 为每个工具给出 `inputSchema` 与 `outputSchema`。
 

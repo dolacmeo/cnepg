@@ -10,8 +10,8 @@ rules/sources.tsv + rules/upstream-feeds.tsv 的 priority 列）。规则源数�
 
 产物：
   site/manifest.json                 版本、生成时间、覆盖度
-  site/index.json                    频道清单（id/台号/名称/省/层级/可用日期）
-  site/ch/<channel_id>.json          频道详情（可用日期与每日档数）
+  site/index.json                    频道清单（id/台号/名称/层级/省/gb/台标/now/next；契约 §4）
+  site/ch/<channel_id>.json          频道详情（别名、状态、频率、台标、可用日期 + 每日主源；契约 §6）
   site/d/<YYYY-MM-DD>/<channel_id>.json  单频道单日节目
 """
 from __future__ import annotations
@@ -34,6 +34,7 @@ from collector.paths import from_env as anchor_paths, resolve_rules_root  # noqa
 from merge_sources import format_conflicts_tsv, merge_channel, parse_priority, primary_source  # noqa: E402
 from crosscheck_kuke31 import FILLERS  # noqa: E402  社区源占位标题（与对拍脚本同一集合）
 from exec_rules import load_yaml  # noqa: E402  与执行器同一套 YAML 解析（pyyaml 或标准库回退）
+import site_common as COMMON  # noqa: E402  台标 / now-next / 频道公共字段（与 bundle 内 site/ 同一套）
 
 TZ = timezone(timedelta(hours=8))
 NOW = datetime.now(TZ)
@@ -258,6 +259,7 @@ def main():
         days = sorted({p["s"][:10] for rows in chan_src.values() for p in rows})
         chan_primary = min((s for s in chan_src if s not in fill_only), key=lambda s: (priority.get(s, 1 << 30), s))
         detail = []
+        published: list[dict] = []  # 该频道所有已出片的档，供 index.json 计算 now/next
         for day in days:
             # 按档合并：主源的档全保留，缺口由次优先源补（带 padded），同起点不同名记冲突；输出按 s 升序、无重叠
             rows, conflicts, pads = merge_channel(day, chan_src, priority, channel_id=cid, fill_only=fill_only)
@@ -286,7 +288,8 @@ def main():
                 merge_stats["paddedChannelDays"] += 1
             if source != chan_primary:
                 merge_stats["fillDays"] += 1
-            detail.append({"date": day, "count": len(rows)})
+            detail.append({"date": day, "count": len(rows), "source": source})
+            published.extend(rows)
             got = sum((datetime.fromisoformat(r["e"]) - datetime.fromisoformat(r["s"])).total_seconds()
                       for r in rows)
             quality["dayCount"] += 1
@@ -300,23 +303,19 @@ def main():
                     break
         if not detail:  # 只有补位源有数据的日子不出片，也就不出频道文件（A6/A8）
             continue
+        fields = COMMON.channel_fields(meta)  # number/name/mediaType/level/province/gb/logo/logoCdn
         ch = {
             "schema": "cnepg/channel/v1",
             "id": cid,
-            "number": meta.get("number"),
-            "name": meta.get("name"),
+            **fields,
             "aliases": meta.get("aliases", []),
-            "mediaType": meta.get("mediaType"),
-            "level": meta.get("level"),
-            "province": (meta.get("region") or {}).get("province"),
-            "gb": (meta.get("region") or {}).get("gb"),
+            "status": meta.get("status"),
+            "frequencies": meta.get("frequencies", []),
             "days": detail,
         }
         (OUT / "ch" / f"{cid}.json").write_text(json.dumps(ch, ensure_ascii=False), encoding="utf-8")
-        index.append({"id": cid, "number": meta.get("number"), "name": meta.get("name"),
-                      "mediaType": meta.get("mediaType"), "level": meta.get("level"),
-                      "province": (meta.get("region") or {}).get("province"),
-                      "days": [d["date"] for d in detail]})
+        nw, nx = COMMON.now_next(published, NOW)
+        index.append({"id": cid, **fields, "now": nw, "next": nx})
 
     # ① 同档冲突不静默：按 D 写固定表头的 TSV（没有冲突也写表头，留下当日审计痕迹）
     conflicts_path = ROOT / "data" / "conflicts" / f"{today.isoformat()}.tsv"
@@ -366,6 +365,8 @@ def main():
         "generatedAt": manifest["generatedAt"],
         "timezone": "Asia/Shanghai",
         "days": manifest["days"],
+        "window": {"D": today.isoformat(), "days": manifest["days"]},
+        "coverage": {"registryChannels": len(by_id), "channelsWithProgrammes": len(index)},
         "channels": sorted(index, key=lambda x: x["number"] or ""),
     }, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(manifest, ensure_ascii=False, indent=1))

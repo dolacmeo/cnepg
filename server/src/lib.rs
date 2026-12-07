@@ -8,6 +8,8 @@ pub mod config;
 pub mod cursor;
 pub mod error;
 pub mod ingest;
+/// MCP（POST /mcp）：仅 `mcp` feature（默认开启）编译；嵌入方 `default-features = false` 时不需要 rmcp。
+#[cfg(feature = "mcp")]
 pub mod mcp;
 pub mod model;
 pub mod remote;

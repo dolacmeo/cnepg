@@ -154,6 +154,13 @@ ALTER TABLE bundles ADD COLUMN backup_detail     TEXT;
     r#"
 ALTER TABLE channels ADD COLUMN logo_cdn TEXT;
 "#,
+),
+// 4：源许可文本 license（coverage.faces.sourceLicense，见 docs/data-contract.md §10）
+(
+    4,
+    r#"
+ALTER TABLE sources ADD COLUMN license TEXT;
+"#,
 )];
 
 /// SQL 参数（避免 `Box<dyn ToSql>` 的对象安全问题）。
@@ -279,6 +286,7 @@ pub struct SearchRow {
 pub struct SourceRow {
     pub id: String,
     pub tier: Option<String>,
+    pub license: Option<String>,
     pub publishable: bool,
     pub channels: Option<i64>,
     pub programmes: Option<i64>,
@@ -609,17 +617,18 @@ impl Store {
     /// 来源登记。
     pub async fn sources(&self) -> Result<Vec<SourceRow>> {
         self.with(|c| {
-            let mut stmt = c.prepare_cached("SELECT id, tier, publishable, channels, programmes, last_status, last_d FROM sources ORDER BY id")?;
+            let mut stmt = c.prepare_cached("SELECT id, tier, license, publishable, channels, programmes, last_status, last_d FROM sources ORDER BY id")?;
             let rows = stmt
                 .query_map([], |r| {
                     Ok(SourceRow {
                         id: r.get(0)?,
                         tier: r.get(1)?,
-                        publishable: r.get::<_, i64>(2)? != 0,
-                        channels: r.get(3)?,
-                        programmes: r.get(4)?,
-                        last_status: r.get(5)?,
-                        last_d: r.get(6)?,
+                        license: r.get(2)?,
+                        publishable: r.get::<_, i64>(3)? != 0,
+                        channels: r.get(4)?,
+                        programmes: r.get(5)?,
+                        last_status: r.get(6)?,
+                        last_d: r.get(7)?,
                     })
                 })?
                 .collect::<rusqlite::Result<Vec<_>>>()?;

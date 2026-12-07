@@ -8,6 +8,7 @@
 - 发布用 Actions 自带的 `GITHUB_TOKEN`（`permissions: contents: write`），不需要额外凭据。
 - 资产必须经 `uploads.github.com` 上传；`api.github.com` 对资产上传返回 404。
 - 每个 Release 附带 `checksums.json`；日 / 周 / 月版分别保留最近 7 / 4 / 12 个，年版与 `latest` 长期保留（`scripts/release_tags.py`）。
+- 周 / 月版附带 `server-data-<起>-<止>.tar.gz`（内部布局，把各日版的那份包并集去重）：月版体积约等于一个月的分片总量，仍远低于 2 GB 单文件上限，但会明显增加周期发布的资产体积与上传时间。
 - 避免把 Release 当作 CDN 使用：面向公众的访问经 jsDelivr 或由服务端接入，Release 只作归档源。
 
 ## jsDelivr（`a` 分支加速）
@@ -20,6 +21,7 @@
 
 - 公开仓库的托管 runner 免费；arm64 镜像在 runner 上由 QEMU 模拟构建，耗时明显长于 amd64，依赖层走 GHA 缓存（`type=gha`）。
 - `release-bin.yml` 的程序包 artifact 保留 90 天，归档时取最近一次成功构建的产物。
+- `release-weekly.yml` / `release-monthly.yml` 现在还要逐日读取日版的 `server-data-*.tar.gz` 并重新打包内部布局，单次运行时间较此前增加；仍应在工作流的 90 分钟超时内，放量后需复核。
 - `collect.yml` 的缓存与日志 artifact 保留 14 天。
 - 多数节目单上游只有国内网络可达，日常抓取在本机进行，Actions 只做归档与周期版合并。
 

@@ -811,15 +811,18 @@ fn write_bundle(conn: &Connection, lb: &LoadedBundle, ingested_at: &str) -> Resu
                 let channels = cov.by_source_channels.get(&id).copied();
                 let programmes = cov.by_source_programmes.get(&id).copied();
                 let tier = tiers.get(&id).cloned();
+                let license = cov.faces.as_ref().and_then(|f| f.source_license.get(&id)).cloned();
                 let publishable = manifest.publishable_sources.iter().any(|s| s == &id);
                 tx.execute(
-                    "INSERT INTO sources (id, tier, publishable, channels, programmes, last_status, last_d, updated_at)
-                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
-                     ON CONFLICT(id) DO UPDATE SET tier = excluded.tier, publishable = excluded.publishable, channels = excluded.channels,
+                    "INSERT INTO sources (id, tier, license, publishable, channels, programmes, last_status, last_d, updated_at)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                     ON CONFLICT(id) DO UPDATE SET tier = excluded.tier, license = COALESCE(excluded.license, sources.license),
+                       publishable = excluded.publishable, channels = excluded.channels,
                        programmes = excluded.programmes, last_status = excluded.last_status, last_d = excluded.last_d, updated_at = excluded.updated_at",
                     params![
                         id,
                         tier,
+                        license,
                         publishable as i64,
                         channels,
                         programmes,

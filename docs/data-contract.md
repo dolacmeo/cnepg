@@ -1,6 +1,10 @@
-# 数据契约（v1.1）
+# 数据契约（v1.2）
 
-本文定义采集器产出的分片 JSON 的全部文件、字段与生成规则。消费方是服务端（接入 bundle 内的 `site/`）与归档（Release 资产、`a` 分支文件）；两者都只消费分片 JSON，不解析 XMLTV，也不做二次建库。生成端为 `scripts/build_unified.py`（`site/`）、`scripts/build_search_index.py`（`all.json`）与 `scripts/build_bundle.py`（bundle 内的 `site/` 与清单文件）。
+> 版本记录
+> - **v1.2（2026-12-07）**：根目录 `site/`（`scripts/build_unified.py`）补齐 §4 / §6 的契约字段，与 bundle 内的 `site/`（`scripts/build_bundle.py`）同构；新增 §10 `coverage.json`（`cnepg/coverage/v1`）说明与可选字段 `faces.sourceLicense`。本版只**新增可选字段**，消费方忽略未知字段即不受影响，因此 schema 标识仍为 `v1`；破坏性变更仍按 §9 末的规则升 `cnepg/…/v2`。
+> - **v1.1**：新增 `logoCdn`（台标绝对地址，按 `CNRTINFOS_REF` 锁定）。
+
+本文定义采集器产出的分片 JSON 的全部文件、字段与生成规则。消费方是服务端（接入 bundle 内的 `site/`）与归档（Release 资产、`a` 分支文件）；两者都只消费分片 JSON，不解析 XMLTV，也不做二次建库。生成端为 `scripts/build_unified.py`（`site/`）、`scripts/build_search_index.py`（`all.json`）与 `scripts/build_bundle.py`（bundle 内的 `site/` 与清单文件）；两个 `site/` 生成端共用 `scripts/site_common.py` 拼装频道字段。
 
 | schema | 文件 |
 |---|---|
@@ -30,6 +34,8 @@ site/（或 bundle 内的 site/）
 - `<id>` 必须是 cnrtinfos 频道名录中存在的 `id`，形如 `cctv1.cn`。
 - `<YYYY-MM-DD>` 为 `Asia/Shanghai` 日期。
 - 文件一律 UTF-8、无 BOM、LF 换行；同一输入两次生成，除 `generatedAt` 外字节一致。
+
+两处 `site/` 同构：仓库根的 `site/` 是采集器的中间产物（`scripts/build_unified.py` 直接产出，随后由 `build_search_index.py` 补 `all.json`），bundle 内的 `site/` 是归档版本（`scripts/build_bundle.py` 按窗口裁剪并重算 `now` / `next`）。两者共用 `scripts/site_common.py` 拼装频道字段，因此 §4 / §6 的字段在两边一致；差别只在**范围**（根 `site/` 含全部已采日期，bundle 只含 D-1 与 D）与**分发面**（bundle 只含 publishable 源）。
 
 ## 3. `manifest.json`
 
@@ -86,7 +92,8 @@ site/（或 bundle 内的 site/）
 | `logoCdn` | string / null | 否 | 台标绝对地址（cnrtinfos 公开产物，按 `CNRTINFOS_REF` 锁定）；无台标或未启用回落为 `null` |
 | `now` / `next` | object / null | 是 | 当前 / 下一档；无节目单为 `null` |
 
-- `window`：bundle 锚定的 D 与两天窗口；`days` 只列窗口内有分片的日期。
+- `window`：bundle 锚定的 D 与两天窗口；`days` 只列窗口内有分片的日期。根 `site/` 的 `window.D` 是生成当日、`window.days` 是全部有分片的日期。
+- 每个频道的可用日期不放在 `index.json`（避免与 `ch/` 重复），见 §6 的 `days`。
 - `coverage.registryChannels`（全库频道数）与 `channelsWithProgrammes`（有节目单的频道数）必须分开呈现。
 - `now` / `next` 由生成端按 `generatedAt` 计算，消费方不重算；`generatedAt` 距当前超过 6 小时，消费方可据此提示数据可能过期。
 
@@ -110,7 +117,7 @@ site/（或 bundle 内的 site/）
 - `programmes` 按 `s` 升序，允许跨零点（`e` 可落到次日）；跨零点的档归起始日。
 - `title` 保留原始节目名，不做归一化。
 - `source` 是合并后该日的主源 id。
-- 可选字段 `desc` / `category` / `rating`：有则带上，无则省略，不写 `null`。
+- 可选字段 `desc` / `category` / `rating`：有则带上，无则省略，不写 `null`；合并层（`scripts/merge_sources.py`）逐档透传，主源与补位档都一样。
 - 由次优先源补位的档带 `padded: "<feed>"`（补位来源的 id）；补不上的缺口保留为缺口。
 
 ## 6. `ch/<id>.json`
@@ -179,3 +186,35 @@ site/（或 bundle 内的 site/）
 - 频道名录由 [collector/anchor.py](../collector/anchor.py) 取用：本地 `CNRTINFOS_PATH` 优先，缺失时按
   `CNRTINFOS_CDN@CNRTINFOS_REF` 拉 `min/cnrtinfos.json` 并缓存到 `tmp/cnrtinfos/<ref>/`。
 - 契约变更必须升版本号（`cnepg/…/v2`），消费方同时兼容当前与上一版一个发布周期。
+
+## 10. `coverage.json`（`cnepg/coverage/v1`）
+
+bundle 根目录的 `coverage.json` 与 `manifest.json` 一起归档，描述「本窗口尝试了哪些频道、各源出了多少」。服务端入库后经 `GET /v1/coverage` 下发。
+
+```json
+{
+  "D": "<YYYY-MM-DD>",
+  "window": ["<D-1>", "<D>"],
+  "attempted": 0, "withDataAnyFace": 0, "publishable": 0, "strippedPadded": 0,
+  "bySourceChannels": { "<feed>": 0 },
+  "bySourceProgrammes": { "<feed>": 0 },
+  "faces": {
+    "publishableTiers": ["official"],
+    "sourceTier": { "<feed>": "official" },
+    "sourceLicense": { "<feed>": "版权归 …" }
+  },
+  "uncovered": ["<id>"],
+  "collectionOnly": ["<id>"]
+}
+```
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `faces.publishableTiers` | string[] | 是 | 本 bundle 视为可公开分发的层级（`epg/window.json` 的 `faces.publishableTiers`） |
+| `faces.sourceTier` | object | 是 | 各源层级（`official` / `community-authorized` / `community-unlicensed` / `commercial`） |
+| `faces.sourceLicense` | object | 否 | 各源自行声明的许可原文（`rules/sources.tsv` 的 `license` 列）；未登记或为 `-` 的源不出现 |
+| `bySourceChannels` / `bySourceProgrammes` | object | 是 | 各源在本窗口出的频道数 / 档数 |
+| `uncovered` | string[] | 是 | 本窗口完全没有数据的规范频道 |
+| `collectionOnly` | string[] | 是 | 只有非 publishable 源有数据、因此只进收集面的频道 |
+
+`faces.sourceLicense` 是 v1.2 新增的可选字段：老 bundle 没有它时服务端按空表处理，`GET /v1/sources` 的 `license` 与 `GET /v1/coverage` 的 `faces.sourceLicense` 回落为 `null` / `{}`。`license` 只做原文透传，服务端不做许可判定。

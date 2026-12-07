@@ -1,7 +1,7 @@
 //! REST 响应模型。字段名与 docs/data-contract.md 一致（camelCase），并由 utoipa 生成 OpenAPI schema。
 use std::collections::HashMap;
 
-use rmcp::schemars::JsonSchema;
+use schemars::JsonSchema;
 use serde::Serialize;
 use utoipa::ToSchema;
 
@@ -144,6 +144,8 @@ pub struct SourceItem {
     pub id: String,
     /// 来源层级（coverage.faces.sourceTier）
     pub tier: Option<String>,
+    /// 该源的许可声明（coverage.faces.sourceLicense，源侧原文）；未登记时为 null
+    pub license: Option<String>,
     /// 是否进入公开面（manifest.publishableSources）
     pub publishable: bool,
     pub channels: Option<i64>,
@@ -168,6 +170,8 @@ pub struct SourcesResponse {
 pub struct Faces {
     pub publishable_tiers: Vec<String>,
     pub source_tier: HashMap<String, String>,
+    /// 各源许可（coverage.faces.sourceLicense）；未登记为空对象
+    pub source_license: HashMap<String, String>,
 }
 
 /// 覆盖率（相对 attempted 的比例，0–1）。

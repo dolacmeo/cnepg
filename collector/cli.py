@@ -67,10 +67,11 @@ FALLBACK_STEPS = [
               "--feed kuke31-xmltv --feed gdtv-cn --feed hebtv-cn --feed sxrtv-cn --feed ximalaya-radio --force-fetch", True),
     ("crosscheck", "scripts/crosscheck_kuke31.py", False),
     ("build", "scripts/build_unified.py", False),
+    ("search", "scripts/build_search_index.py", False),
     ("quality", "scripts/check_quality.py", False),
     ("xmltv", "scripts/export_xmltv.py", False),
 ]
-MERGE_STEPS = ("crosscheck", "build")
+MERGE_STEPS = ("crosscheck", "build", "search")   # search：build 之后生成 site/all.json（随 bundle 分发）
 QUALITY_STEPS = ("quality",)
 EXPORT_STEPS = ("xmltv", "xmltv-dtd")   # dist/guide.xml 不进归档：导出与它的 DTD 校验默认不跑，--export-xmltv 开启
 

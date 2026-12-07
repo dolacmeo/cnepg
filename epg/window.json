@@ -17,9 +17,9 @@
   },
   "fetchDays": {
     "mode": "upstream",
-    "min": 2,
+    "min": 1,
     "max": 7,
-    "rule": "采集天数随上游可得（3–7 天），不强求；上游只给 1 天就只采 1 天，不插值"
+    "rule": "采集天数随上游可得（1–7 天），不强求、不插值：上游只给 1 天就只采 1 天。归档仍只锚定 D-1 与 D（archiveWindow），多采到的日期不进 bundle"
   },
   "fullCoverage": {
     "registry": "cnrtinfos dist/cnrtinfos.json 的 channels 全集",

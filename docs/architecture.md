@@ -6,7 +6,7 @@
 
 | | 路线一：可部署服务端 | 路线二：自动化采集与归档 |
 |---|---|---|
-| 形态 | Rust 实现，打包为 Docker 镜像与三平台可运行程序包 | 命令行采集器 + Docker 镜像 + GitHub Actions 工作流 |
+| 形态 | Rust crate：二进制打包为 Docker 镜像与三平台可运行程序包；库 `cnepg_server` 也可进程内嵌入（MCP 为可选 feature） | 命令行采集器 + Docker 镜像 + GitHub Actions 工作流 |
 | 职责 | 接入、存储、缓存、长期备份；REST 接口、OpenAPI 文档与 MCP | 按源与规则抓取、合并、质检、打包，归档到 GitHub Release 并分发 |
 | 数据关系 | **只消费**归一化后的节目单数据（bundle），不直接抓源 | 产出 `cnepg/programmes/v1` 等契约分片与 bundle |
 | 源与规则 | 不含。源与规则是数据，不进服务端 | 源登记 `rules/sources/<feed>.yaml` 与抓取规则 `rules/rules/<feed>.yaml`；新增或替换一个源只改 YAML |
@@ -18,7 +18,7 @@
 ```
 cnepg/
   collector/            采集器：cli.py（fetch → merge → quality → bundle → corrections → publish）、paths.py、Dockerfile
-  server/               服务端（cargo workspace 成员）：src/{api,mcp,store,ingest,cache}、openapi.yaml、Dockerfile、docker-compose.yml、tests/
+  server/               服务端（cargo workspace 成员）：src/{api,mcp,store,ingest,cache}（`mcp` 为可选 feature）、openapi.yaml、Dockerfile、docker-compose.yml、tests/
   rules/                源与规则（纯数据）：sources/、rules/、schema/、upstream-*.tsv、cnrtv-channel-map.tsv
   scripts/              Python 规则引擎与管线（采集器的实现）、Release 归档脚本、探测与对拍脚本
   epg/                  运行配置：window.json（窗口与分发面）、ops.json（缓存、代理等运行参数）
@@ -48,6 +48,8 @@ store（SQLite）+ cache（LRU、ETag）──▶ REST /v1 · OpenAPI · MCP /mc
 ```
 
 抓取在本机进行（部分上游只有国内网络可达），GitHub Actions 只负责归档；采集器镜像也可以在能连通全部上游的环境里通过 `collect.yml` 运行。
+
+与本图相关的三处补充：① `build_unified.py` 出片后会跑 `build_search_index.py` 生成 `site/all.json`，搜索索引随 bundle 与 `a` 分支的 `s.json` 分发；② 根 `site/` 与 bundle 内的 `site/` 用 `scripts/site_common.py` 拼装同一套契约字段（见 [data-contract.md](data-contract.md) §2）；③ 服务端既可以起进程，也可以把 `cnepg_server` 当库嵌入（`build_context` → `ingest::ingest_all` → `store` / `build_router`，见 [server/README.md](../server/README.md) §10）。
 
 ## 3. 源与规则解耦
 
@@ -92,7 +94,7 @@ store（SQLite）+ cache（LRU、ETag）──▶ REST /v1 · OpenAPI · MCP /mc
 
 ## 4. 采集管线概览
 
-采集器一条命令跑完六个阶段：**fetch**（规则源经 `exec_rules.py`，适配器源经各自脚本）→ **merge**（按档合并，主源优先、次优先源补位并标 `padded`，冲突记台账）→ **quality**（A1–A9 硬断言，任一失败即停止）→ **bundle**（`dist/bundle/<D>/`，窗口 D-1 + D，幂等）→ **corrections**（与前一日归档比对，追加修正版本，append-only）→ **publish**（归档与分发）。
+采集器一条命令跑完六个阶段：**fetch**（规则源经 `exec_rules.py`，适配器源经各自脚本）→ **merge**（按档合并，主源优先、次优先源补位并标 `padded`，冲突记台账；`desc` / `category` / `rating` 等可选字段有则带上）→ **build**（出片 `site/`，随后 `build_search_index.py` 生成 `site/all.json`）→ **quality**（A1–A9 硬断言，任一失败即停止）→ **bundle**（`dist/bundle/<D>/`，窗口 D-1 + D，幂等）→ **corrections**（与前一日归档比对，追加修正版本，append-only）→ **publish**（归档与分发）。
 
 合并的原则：不插值、不补造节目；同一起点多源标题不同时记入 `data/conflicts/<D>.tsv`，不静默择一。步骤表、产物布局、质量门断言与调度见 [pipeline.md](pipeline.md)。
 
@@ -110,13 +112,15 @@ Release 标签由 `scripts/release_tags.py` 定义，日期一律 `yyyymmdd`（A
 
 日版由 `scripts/archive_release.py` 在每次归档时生成；周 / 月 / 年版由 `scripts/build_period_release.py` 从周期内的日版合并。每次归档后按类型滚动清理（`--prune`），`latest` 与年版不删。改名前的旧标签 `bundle-<D>`、`archive-<YYYY-MM>` 在归档时自动改名为 `d<yyyymmdd>`、`m<yyyymm01>`。
 
+日 / 周 / 月版都附带内部布局数据：日版是 `server-data-<yyyymmdd>.tar.gz`（顶层目录 `<D>/`），周 / 月版是 `server-data-<起>-<止>.tar.gz`（把周期内各日版的内部布局包原样并入，顶层目录各为 `<D>/`）。服务端把它解压到同一父目录后按目录逐日发现并入库，用于冷启动与迁移。
+
 本地保留：`dist/bundle` 保留 30 天、`site/` 保留 7 天、`dist/collection` 保留 7 天（`epg/ops.json`）。
 
 ## 6. 分发方式
 
 分发只用 **GitHub Release + jsDelivr**：
 
-- **GitHub Release**：每个 Release 带 `checksums.json`（除它本身外每个资产的 sha256）。单文件上限 2 GB，流量不计费；发布用 Actions 自带的 `GITHUB_TOKEN`，不需要额外凭据。资产上传必须经 `uploads.github.com`，`api.github.com` 对资产上传返回 404。
+- **GitHub Release**：每个 Release 带 `checksums.json`（除它本身外每个资产的 sha256）。单文件上限 2 GB，流量不计费；发布用 Actions 自带的 `GITHUB_TOKEN`，不需要额外凭据。资产上传必须经 `uploads.github.com`，`api.github.com` 对资产上传返回 404。日版与 `latest` 附带内部布局包 `server-data-<yyyymmdd>.tar.gz` 与程序包；周 / 月版附带 `server-data-<起>-<止>.tar.gz`（多日内部布局）。
 - **`a` 分支 + jsDelivr**：采集器把内部布局转换成对外布局（`e.xml.gz`、`e-1.xml.gz`、`p-<gb>.xml.gz`、`a.json`、`s.json`、`c/`、`d/`）后以单提交强制推送到 `a` 分支；访问地址 `https://cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/<路径>`。jsDelivr 缓存约 12 小时，单文件上限 20 MB，因此分支上只放单日、按省与按频道的文件，完整多日节目单走 Release。
 - **固定地址**：`releases/latest/download/e.xml.gz`、`releases/latest/download/e.xml`、`releases/latest/download/a.json` 与对应的 jsDelivr 地址始终指向最新一天。
 
@@ -124,16 +128,18 @@ Release 标签由 `scripts/release_tags.py` 定义，日期一律 `yyyymmdd`（A
 
 ## 7. 服务端
 
-服务端是一个 Rust 二进制（axum + tokio + rusqlite），随镜像、程序包发布，接口文档由 utoipa 生成到 `/openapi.json`。
+服务端是一个 Rust crate（axum + tokio + rusqlite）：同 crate 提供库 `cnepg_server` 与二进制 `cnepg-server`，随镜像、程序包发布，接口文档由 utoipa 生成到 `/openapi.json`。
+
+MCP 是可选 feature（默认开启）：`default-features = false` 时完全不编译 rmcp，`/mcp` 路由与 `cnepg_server::mcp` 一并消失，嵌入场景的依赖面随之变小（其余模块照旧）。进程内用法见 [server/README.md](../server/README.md) §10。
 
 | 组件 | 职责 |
 |---|---|
 | 接入（ingest） | 启动时与定时（`CNEPG_REFRESH_SECS`）从本地目录（`CNEPG_BUNDLE_DIRS`）或远端归档包（`CNEPG_BUNDLE_URLS`）拉取 bundle，按 `checksums.json` 逐文件核对字节数与 sha256，全部通过才入库；同一 bundle 已入库则跳过，`--reingest` 清空后全量重做 |
-| 存储（store） | SQLite 单文件 `cnepg.db`：`bundles`、`channels`、`channel_days`、`programmes`、`sources`、`coverage`、`meta` 表；迁移用 `PRAGMA user_version` + `schema_migrations` |
+| 存储（store） | SQLite 单文件 `cnepg.db`：`bundles`、`channels`、`channel_days`、`programmes`、`sources`（含 `tier` / `license` / `publishable`）、`coverage`、`meta` 表；迁移用 `PRAGMA user_version` + `schema_migrations`（只加列 / 加表） |
 | 缓存（cache） | 进程内 LRU（moka），`/v1/now-next` 走短 TTL 的热通道，其余走冷通道；所有 `/v1/*` 响应带 `ETag` / `Cache-Control`，任何 bundle 入库后整体失效 |
 | 长期备份 | 校验通过的 bundle 完整复制到 `<data_dir>/bundles/<D>/`（默认开启），append-only：目标已存在且校验和一致则跳过，不一致则拒绝覆盖；可按 `CNEPG_BACKUP_KEEP_DAYS` 清理 |
 | REST | `/v1` 前缀的频道、节目单、now/next、搜索、来源、覆盖、XMLTV、bundle 接口；cursor 分页；错误为 RFC 9457 问题格式 |
-| MCP | 同一进程内的 Streamable HTTP 端点 `/mcp`，无状态；工具与 REST 一一对应 |
+| MCP | 同一进程内的 Streamable HTTP 端点 `/mcp`（`mcp` feature，默认开启），无状态；工具与 REST 一一对应 |
 
 端点、环境变量与 Docker 用法见 [server/README.md](../server/README.md)，MCP 的参数、返回与错误模型见 [mcp.md](mcp.md)。
 
@@ -148,7 +154,11 @@ Release 标签由 `scripts/release_tags.py` 定义，日期一律 `yyyymmdd`（A
 | 对外分发 | Release + `a` 分支经 jsDelivr | 固定地址可用，无需自建 CDN |
 | 存储 | SQLite | 单文件、零运维，数据规模远在它的舒适区内 |
 | 源与规则 | YAML 数据 + JSON Schema，不写进代码 | 新增或替换源不需要改程序 |
-| 采集天数 | 随上游可得（3–7 天），不强求 | 不插值、不补造 |
+| 采集天数 | 随上游可得（1–7 天），不强求 | 不插值、不补造；归档仍只锚定 D-1 与 D |
+| 服务端形态 | 库 + 二进制，MCP 为可选 feature | 嵌入方（如只做入库与查询的应用）不必拉起进程，也不必编译 rmcp |
+| 音乐 / 影视元数据 | 独立于 EPG 线，查询式工具，产物只落本机 | 无权威名录可对齐，按标题聚类打分；不并入采集管线、不进 Release |
+| 音乐契约 v2 | 在 v1 上增歌词与封面来源 / 许可，v1 保留一个发布周期 | 消费方可按 `license` 判断可用性；不臆测许可，未声明即 `none-declared` |
+| 许可下发 | `coverage.json` 的 `faces.sourceLicense` 透传源侧原文，经 `/v1/sources`、`/v1/coverage` 暴露 | 只增字段，发布内容不变；是否收窄 `publishableTiers` 由维护者决定 |
 
 ## 9. 明确不做的事
 
@@ -157,3 +167,6 @@ Release 标签由 `scripts/release_tags.py` 定义，日期一律 `yyyymmdd`（A
 - 不造数据：不插值、不补造节目，补不上的缺口保留为缺口。
 - 不绕过登录、验证码、签名或 robots；需要这些的源登记为不可用。
 - 服务端不抓源、不含规则，只消费归一化数据。
+- 不提供未来节目单：上游只有今日节目单，归档窗口固定 D-1 与 D，需要更长保留的消费方自行每日同步并留存。
+- 不新增本地 XMLTV 源：IPTV 机顶盒相关内容在 IPTV 侧对齐，不进入本项目的采集与分发。
+- 刮削不并入采集管线，也不额外提供 HTTP 封装；需要调用时以子进程运行 `scripts/scrape_music.py` / `scrape_video.py`（CLI 契约见 [scraping.md](scraping.md) §5）。

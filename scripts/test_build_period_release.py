@@ -6,6 +6,7 @@ site tar 合并、清理规则、对外布局 → 内部布局还原。运行：
 """
 from __future__ import annotations
 
+import contextlib
 import gzip
 import io
 import json
@@ -232,6 +233,106 @@ class InternalLayoutTests(unittest.TestCase):
         sums = json.loads((back / "checksums.json").read_text(encoding="utf-8"))
         self.assertEqual(sums["schema"], "cnepg/checksums/v1")
         self.assertTrue(sums["files"]["site/index.json"]["normalized"])
+
+
+
+class InternalPackageTests(unittest.TestCase):
+    """周期内部布局包（E-4）：server-data-<起>-<止>.tar.gz 的合并与去重。"""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="cnepg-internal-"))
+
+    def _tar(self, path: Path, members: dict[str, str]) -> Path:
+        with tarfile.open(path, "w:gz") as tf:
+            for name, text in members.items():
+                data = text.encode("utf-8")
+                ti = tarfile.TarInfo(name)
+                ti.size = len(data)
+                tf.addfile(ti, io.BytesIO(data))
+        return path
+
+    def test_merge_internal_dedupes_and_prefers_later(self):
+        a = self._tar(self.tmp / "a.tar.gz", {"2026-12-01/site/d/2026-12-01/x.cn.json": "A",
+                                              "2026-12-01/site/index.json": "A-index"})
+        b = self._tar(self.tmp / "b.tar.gz", {"2026-12-02/site/d/2026-12-02/x.cn.json": "B",
+                                              "2026-12-01/site/index.json": "B-index"})
+        docs = {"d20261202": a, "d20261203": b}
+        plan = {date(2026, 12, 1): "d20261202", date(2026, 12, 2): "d20261203"}
+        out = self.tmp / "server-data-20261201-20261202.tar.gz"
+        stats = bpr.merge_internal([date(2026, 12, 1), date(2026, 12, 2)], lambda d: (plan[d], docs[plan[d]]), out)
+        got = {}
+        with tarfile.open(out) as tf:
+            members = tf.getmembers()
+            for m in members:
+                got[m.name] = tf.extractfile(m).read().decode("utf-8")
+        self.assertEqual(stats["bundles"], 2)
+        self.assertEqual(stats["files"], 3)
+        names = [m.name for m in members]
+        self.assertEqual(len(names), len(set(names)), "同一路径只出现一次")
+        self.assertEqual(got["2026-12-01/site/index.json"], "B-index", "后发布的日版覆盖同名文件")
+        self.assertEqual(got["2026-12-01/site/d/2026-12-01/x.cn.json"], "A")
+        self.assertEqual(got["2026-12-02/site/d/2026-12-02/x.cn.json"], "B")
+
+    def test_cli_offline_week_emits_internal_package(self):
+        releases = self.tmp / "releases"
+
+        def add_member(tf, name: str, payload: bytes) -> None:
+            ti = tarfile.TarInfo(name)
+            ti.size = len(payload)
+            tf.addfile(ti, io.BytesIO(payload))
+
+        def daily(compact: str, days: list[str]) -> Path:
+            d = releases / ("d" + compact)
+            d.mkdir(parents=True)
+            rows = ['<?xml version="1.0" encoding="UTF-8"?>', "<tv>"]
+            rows += ['  <programme start="%s090000 +0800" stop="%s100000 +0800" channel="x.cn"><title>t</title></programme>'
+                     % (day.replace("-", ""), day.replace("-", "")) for day in days]
+            rows += ["</tv>", ""]
+            (d / "e.xml.gz").write_bytes(gzip.compress("\n".join(rows).encode("utf-8")))
+            iso = "%s-%s-%s" % (compact[:4], compact[4:6], compact[6:])
+            (d / "coverage.json").write_text(json.dumps({"D": iso, "window": days, "attempted": 1,
+                                                         "withDataAnyFace": 1, "publishable": 1}), encoding="utf-8")
+            (d / "manifest.json").write_text(json.dumps({"schema": "cnepg/bundle/v1", "D": iso, "sources": ["x-zh"]}),
+                                             encoding="utf-8")
+            with tarfile.open(d / ("site-%s.tar.gz" % compact), "w:gz") as tf:
+                add_member(tf, "a.json", b"{}")
+                add_member(tf, "s.json", b"{}")
+                for day in days:
+                    add_member(tf, "d/%s/x.cn.json" % day, json.dumps({"id": "x.cn", "date": day}).encode("utf-8"))
+            with tarfile.open(d / ("server-data-%s.tar.gz" % compact), "w:gz") as tf:
+                for day in days:
+                    add_member(tf, "%s/site/index.json" % day, json.dumps({"channels": []}).encode("utf-8"))
+                    add_member(tf, "%s/site/d/%s/x.cn.json" % (day, day), json.dumps({"id": "x.cn"}).encode("utf-8"))
+                    add_member(tf, "%s/manifest.json" % day, json.dumps({"D": day}).encode("utf-8"))
+                    add_member(tf, "%s/checksums.json" % day, json.dumps({"files": {}}).encode("utf-8"))
+            return d
+
+        daily("20261202", ["2026-12-01", "2026-12-02"])
+        daily("20261201", ["2026-11-30", "2026-12-01"])
+        out = self.tmp / "out"
+        argv = ["build_period_release.py", "--kind", "week", "--date", "20261205",
+                "--out", str(out), "--releases-dir", str(releases), "--skip-validate"]
+        buf = io.StringIO()
+        old = sys.argv
+        sys.argv = argv
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = bpr.main()
+        finally:
+            sys.argv = old
+        self.assertEqual(rc, 0, buf.getvalue())
+        internal = out / "server-data-20261130-20261206.tar.gz"
+        self.assertTrue(internal.is_file(), "周版应附带内部布局包")
+        with tarfile.open(internal) as tf:
+            names = [m.name for m in tf.getmembers() if m.isfile()]
+        self.assertTrue(any(n.startswith("2026-12-02/site/index.json") for n in names))
+        self.assertTrue(any(n.startswith("2026-12-01/site/index.json") for n in names))
+        self.assertEqual(len(names), len(set(names)), "合并后同名条目去重")
+        manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["serverData"]["asset"], "server-data-20261130-20261206.tar.gz")
+        self.assertEqual(manifest["serverData"]["bundles"], 2)
+        sums = json.loads((out / "checksums.json").read_text(encoding="utf-8"))
+        self.assertIn("server-data-20261130-20261206.tar.gz", sums["files"])
 
 
 if __name__ == "__main__":

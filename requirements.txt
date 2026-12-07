@@ -1,0 +1,20 @@
+# cnepg 的可选 Python 依赖（脚本只用标准库，Python >= 3.10 即可运行；
+# CI 与采集器镜像统一用 3.12，见 .github/workflows/ci.yml 与 collector/Dockerfile）
+#
+# 核心脚本（采集管线、刮削、bundle 构建、归档）只用标准库：不装下列任何包也能跑，
+# 缺失时自动降级并在输出里标明（见 docs/scraping.md §5、docs/pipeline.md）。
+#
+# 安装：python -m pip install -r requirements.txt
+
+# 规则 YAML 解析与 JSON Schema 校验的真正实现（缺失时回退到标准库子集解析/校验器）
+pyyaml>=6.0
+jsonschema>=4.20
+
+# XMLTV 官方 DTD 校验（缺失时只做结构校验，跳过 DTD）
+lxml>=5.0
+
+# 搜索索引 site/all.json 的拼音首字母（缺失时该字段留空串，前端可用名称/别名兜底）
+pypinyin>=0.50
+
+# 仅发布用：把产物同步到 Cloudflare R2（scripts/publish_r2.py）
+boto3>=1.34
