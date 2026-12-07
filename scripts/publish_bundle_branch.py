@@ -32,6 +32,7 @@ import os
 import shutil
 import stat
 import subprocess
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -57,11 +58,17 @@ def git(cwd: Path, *args: str, check: bool = True, timeout: int | None = None) -
 
 
 def rmtree(path: Path) -> None:
-    """Windows 下 .git/objects 只读文件会让 rmtree 报拒绝访问：先去只读再删。"""
+    """Windows 下 .git/objects 只读文件会让 rmtree 报拒绝访问：先去只读再删。
+
+    `onexc` 是 Python 3.12 才有的参数；3.10 / 3.11 走 `onerror`（仓库声明支持 3.10+）。
+    """
     def onexc(fn, p, _exc):
         os.chmod(p, stat.S_IWRITE)
         fn(p)
-    shutil.rmtree(path, onexc=onexc)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=onexc)
+    else:
+        shutil.rmtree(path, onerror=lambda fn, p, _exc: onexc(fn, p, _exc))
 
 
 def _sha256(data: bytes) -> str:
