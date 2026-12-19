@@ -1,0 +1,188 @@
+name: archive
+
+# 路线二：数据分支 a → GitHub Release 自动归档。标签体系（scripts/release_tags.py，日期 yyyymmdd）：
+#   日版 d<yyyymmdd>（当日数据，保留 7 个）· 周版 w<周一> · 月版 m<1 日> · 年版 y<0101>（周/月/年由 release-*.yml 的 build_period_release.py 生成）
+#   · 最新 latest（e.xml.gz、e.xml、a.json，固定地址 releases/latest/download/<资产>）。日版还附带可运行程序包：
+#   cnepg-server-<os>-<arch>.zip（取最近一次 release-bin 的 artifact；没有则在本 job 内构建 Linux 版）+ rules.zip + server-data-<yyyymmdd>.tar.gz（内部布局）。
+# 海外 runner 连不上多数国内源，抓取在本机进行。日常链路：本机抓取（scripts/daily_run.py）
+# → scripts/publish_bundle_branch.py 把 dist/bundle/<D>/ 转成对外布局（e.xml.gz、e.xml、e-1.xml.gz、p-<gb>.xml.gz、a.json、s.json、c/、d/ …）
+# 强制推送到分支 a → 本工作流被 push 触发，检出 a 后用 scripts/archive_release.py 归档。旧标签 bundle-<D> / archive-<YYYY-MM> 在归档时自动改名。
+# 分支里必须保留本文件，否则 push 不触发。手动 workflow_dispatch 可对当前分支内容重新归档。
+# YAML 注意：${{ }} 只写在块式标量或块式映射的值里，不放进 {} 流式映射。
+
+on:
+  push:
+    branches: [a]
+  workflow_dispatch:
+
+permissions:
+  contents: write          # 发布 Release 需要（GITHUB_TOKEN 自带，无需用户另给 token）
+  actions: read            # 查找并下载最近一次 release-bin 的 artifact
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main (rules/, fallback scripts/)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Checkout a branch into bundle/
+        uses: actions/checkout@v4
+        with:
+          ref: a
+          path: bundle
+
+      - name: Read D from bundle/manifest.json; pick scripts/ (branch copy first, else main)
+        id: d
+        run: |
+          D=$(python -c "import json; print(json.load(open('bundle/manifest.json', encoding='utf-8'))['D'])")
+          echo "D=${D}" >> "$GITHUB_OUTPUT"
+          if [ -f bundle/scripts/archive_release.py ]; then S=bundle/scripts; else S=scripts; fi
+          echo "scripts=${S}" >> "$GITHUB_OUTPUT"
+          echo "D=${D} scripts=${S}"
+
+      # ---- 可运行程序包：优先复用最近一次 release-bin 的三平台产物；没有（首次、artifact 过期）则在本 job 构建 Linux x86_64 静态版 ----
+      - name: Locate latest successful release-bin run
+        id: bin
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          id=$(gh run list --workflow release-bin.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)
+          echo "run_id=${id}" >> "$GITHUB_OUTPUT"
+          echo "release-bin run: ${id:-none}"
+
+      - name: Download cnepg-server artifacts (linux / windows / macos)
+        if: steps.bin.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cnepg-server-*
+          merge-multiple: true
+          path: package
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.bin.outputs.run_id }}
+
+      - name: Install Rust (fallback build only)
+        if: steps.bin.outputs.run_id == ''
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+
+      - name: Cache cargo (fallback build only)
+        if: steps.bin.outputs.run_id == ''
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+
+      - name: Fallback — build Linux x86_64 (static musl) package
+        if: steps.bin.outputs.run_id == ''
+        working-directory: server
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
+          cargo build --release --target x86_64-unknown-linux-musl
+          mkdir -p ../package
+          python - <<'PY'
+          import pathlib, zipfile
+          src = pathlib.Path("target/x86_64-unknown-linux-musl/release/cnepg-server")
+          with zipfile.ZipFile("../package/cnepg-server-linux-x86_64.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+              zf.write(src, "cnepg-server")
+              zf.getinfo("cnepg-server").external_attr = (0o755 & 0xFFFF) << 16
+              zf.writestr("RUN.txt", "cnepg-server —— 可部署的 EPG 服务端。解压 server-data-<yyyymmdd>.tar.gz 得到 <D>/ 目录（内部布局），然后：\n  CNEPG_BUNDLE_DIRS=./<D> CNEPG_DATA_DIR=./data ./cnepg-server\n  curl -s http://127.0.0.1:8080/v1/health\n环境变量与接口见仓库 server/README.md。\n")
+          print("fallback package written")
+          PY
+          ls -la ../package
+
+      - name: Build rules.zip (sources, rules, schema, mapping tables)
+        run: |
+          python - <<'PY'
+          import pathlib, zipfile
+          root = pathlib.Path("rules")
+          out = pathlib.Path("package/rules.zip")
+          out.parent.mkdir(exist_ok=True)
+          with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
+              for p in sorted(root.rglob("*")):
+                  if p.is_file() and "__pycache__" not in p.parts:
+                      zf.write(p, "rules/" + p.relative_to(root).as_posix())
+              zf.writestr("rules/README.txt", "cnepg 规则包：sources/ 数据源登记、rules/ 抓取规则、schema/ JSON Schema、*.tsv 上游映射表。\n服务端 cnepg-server 不读取本包；它供采集器（collector）与人工核对使用。\n")
+          print("rules.zip", out.stat().st_size, "bytes")
+          PY
+
+      - name: Archive to GitHub Release (d<yyyymmdd>, latest, legacy rename, prune 7/4/12)
+        id: release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CNEPG_REPO: ${{ github.repository }}
+        run: |
+          set +e
+          python "${{ steps.d.outputs.scripts }}/archive_release.py" --bundle-dir bundle --date "${{ steps.d.outputs.D }}" --prune --package-dir package > archive-output.json 2> archive-error.log
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          exit ${rc}   # 2 bundle 缺失 / 1 请求失败：非零即 job 失败
+
+      - name: Write job summary (coverage, sources, release)
+        if: always()
+        env:
+          D: ${{ steps.d.outputs.D }}
+          RC: ${{ steps.release.outputs.rc }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          b = pathlib.Path("bundle")
+          def load(name):
+              try:
+                  return json.loads((b / name).read_text(encoding="utf-8"))
+              except (OSError, ValueError):
+                  return {}
+          man, cov = load("manifest.json"), load("coverage.json")
+          D = man.get("D") or os.environ.get("D", "?")
+          cov = cov or man.get("coverage") or {}
+          by_src = cov.get("bySourceChannels") or {}
+          sources = sorted(by_src or man.get("sources") or [])
+          rel = None
+          out = pathlib.Path("archive-output.json")
+          if out.exists():
+              for line in reversed(out.read_text(encoding="utf-8").splitlines()):
+                  if line.strip().startswith("{"):
+                      try:
+                          rel = json.loads(line)
+                      except ValueError:
+                          continue
+                      break
+          rc = os.environ.get("RC", "")
+          if rel and rel.get("release"):
+              release = rel["release"]
+          elif rel and rel.get("dry_run"):
+              release = "未发布（dry-run：缺 GITHUB_TOKEN）"
+          else:
+              release = f"未发布（归档步骤 rc={rc or '?'}，见上方日志）"
+          pruned = ", ".join(rel.get("pruned") or []) if rel and not rel.get("dry_run") else ""
+          legacy = "; ".join(f"{m.get('from')}→{m.get('to') or m.get('kept')} ({m.get('action')})" for m in rel.get("legacyMigration") or []) if rel and not rel.get("dry_run") else ""
+          lines = [
+              f"## cnepg archive {D}", "",
+              f"- Release 标签：**{rel.get('tag') if rel else '?'}** · {release}",
+              f"- 规范频道 attempted：**{cov.get('attempted', '—')}** · 有节目 withDataAnyFace：**{cov.get('withDataAnyFace', '—')}** · 公开面 publishable：**{cov.get('publishable', '—')}**",
+              f"- 来源数：**{len(sources)}**（{', '.join(sources) or '—'}）",
+              f"- 窗口：{', '.join(man.get('window') or []) or '—'} · generatedAt：{man.get('generatedAt', '—')}",
+              f"- 资产：{', '.join(rel.get('assets') or []) if rel else '—'}",
+              f"- 旧标签改名：{legacy or '无'}",
+              f"- 滚动清理（日 7 / 周 4 / 月 12）：{pruned or '无'}",
+              "",
+          ]
+          pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines), encoding="utf-8")
+          PY
+
+          if [ -s archive-error.log ]; then
+            {
+              echo "## 归档脚本错误输出（DNS: $(getent hosts uploads.github.com | head -1 || echo unresolvable)）"
+              echo '```'
+              tail -n 40 archive-error.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
