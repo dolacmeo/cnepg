@@ -125,13 +125,23 @@ def main(argv: list[str] | None = None) -> int:
         used.setdefault(chan["id"], uid)
         rows.append((uid, chan, kind, name))
     rows.sort(key=lambda r: (0 if r[0] in FIRST else 1, r[0]))
-    lines = [line for line in OUT.read_text(encoding="utf-8").splitlines() if line.startswith("#")] if OUT.exists() else []
-    if not lines:
-        lines = ["# cnepg 上游频道映射：kuke31-xmltv（社区 XMLTV kuke31/xmlgz all.xml.gz 的 <channel id>，数字串）。",
-                 "# 由 scripts/gen_kuke31_map.py 生成（勿手改；裁决表在该脚本 MANUAL / DROP / FIRST）。规则见 rules/rules/kuke31-xmltv.yaml。",
-                 "# name 为锚点频道名（港澳台为繁体），name_hans 为简体；local_id 为 cnrtinfos channel_id。evidence：name-exact / name-contain / manual。",
-                 "# 同一规范频道多行时规则 first_wins 取首行。本源许可未声明：只进收集面、只做补位，且仅限对拍一致率 ≥80% 的频道日（规则 merge.crosscheck）。",
-                 "# feed_id\tupstream_id\tname\tname_hans\tlocal_number\tlocal_id\tlocal_name\tmedia_type\tevidence\tnote"]
+    mapped = {str(r[0]) for r in rows}
+    unmapped = []
+    for ch in root.findall("channel"):
+        uid_s = ch.get("id", "")
+        uid = int(uid_s) if uid_s.isdigit() else None
+        if uid_s in mapped or uid in DROP:
+            continue
+        names = [re.sub(r"@\w+$", "", (d.text or "").strip()) for d in ch.findall("display-name")]
+        if names and names[0]:
+            unmapped.append(names[0])
+    lines = ["# cnepg 上游频道映射：kuke31-xmltv（社区 XMLTV kuke31/xmlgz all.xml.gz 的 <channel id>，数字串）。",
+             "# 由 scripts/gen_kuke31_map.py 生成（勿手改；裁决表在该脚本 MANUAL / DROP / FIRST）。规则见 rules/rules/kuke31-xmltv.yaml。",
+             "# name 为锚点频道名（港澳台为繁体），name_hans 为简体；local_id 为 cnrtinfos channel_id。evidence：name-exact / name-contain / manual。",
+             "# 同一规范频道多行时规则 first_wins 取首行。本源许可未声明：只进收集面、只做补位，且仅限对拍一致率 ≥80% 的频道日（规则 merge.crosscheck）。",
+             "# 未映射（上游有但锚点无对应规范频道，不造映射）：" + ("、".join(sorted(set(unmapped))) or "无"),
+             "# 已剔除的误匹配：" + ("；".join(f"{name}（{reason}）" for _, name, reason in dropped) or "无"),
+             "# feed_id\tupstream_id\tname\tname_hans\tlocal_number\tlocal_id\tlocal_name\tmedia_type\tevidence\tnote"]
     for uid, chan, kind, name in rows:
         note = f"自动匹配（display-name「{name}」繁→简归一后比对锚点 name/aliases）；上游档数={progs.get(str(uid), 0)}；省={(chan.get('region') or {}).get('province')}"
         if uid in FIRST:

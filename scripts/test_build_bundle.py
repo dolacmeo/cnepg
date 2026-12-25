@@ -69,7 +69,7 @@ class BuildBundleFutureTests(unittest.TestCase):
         BU.WINDOW = self.window
         BU.PATHS = self.tmp
         BU.A = SimpleNamespace(load_registry=lambda _p: {"channels": REGISTRY})
-        SC._PATHS = SimpleNamespace(logo_dir=self.tmp / "logos", cdn="", ref="20261206")
+        SC._PATHS = SimpleNamespace(logo_dir=self.tmp / "logos", cdn="", ref="20261225")
         SC._LOGO_NUMBERS = set()
         (self.tmp / "logos").mkdir()
         self.bundle = self.dist / "bundle" / D

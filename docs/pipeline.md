@@ -2,7 +2,10 @@
 
 本文说明从抓取到归档的步骤、数据流、质量门、产物布局与调度。采集器的命令行用法与 Docker 运行见 [collector/README.md](../collector/README.md)，整体设计见 [architecture.md](architecture.md)。
 
-## 1. 每日链路
+> **2026-12-25 起定时采集与公开分发已停用**：第 1 节的每日链路与第 7 节的调度入口均已移除，保留作历史说明；
+> 采集器仍可手工运行到 bundle，供本地服务端接入。
+
+## 1. 每日链路（已停用，存档）
 
 ```
 scripts/daily_run.py（计划任务 cnepg-daily-0330 / cnepg-daily-1130）
@@ -15,7 +18,7 @@ scripts/daily_run.py（计划任务 cnepg-daily-0330 / cnepg-daily-1130）
 ```
 
 所有脚本在仓库根目录运行，Python 3.10+，只用标准库（有 pyyaml + jsonschema 时用完整实现，否则回退到标准库子集）；可选依赖清单见 [requirements.txt](../requirements.txt)。频道名录锚点仓库 cnrtinfos 默认在 `../cnrtinfos`，可用环境变量 `CNRTINFOS_PATH` 指定；本地没有检出时按
-`CNRTINFOS_CDN@CNRTINFOS_REF`（默认 `https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206`）回落到公开产物，
+`CNRTINFOS_CDN@CNRTINFOS_REF`（默认 `https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261225`）回落到公开产物，
 缓存落在 `tmp/cnrtinfos/<ref>/`（见 [collector/anchor.py](../collector/anchor.py)）。
 
 退出码（采集器与 `daily_run.py` 一致）：**0** 成功；**2** 参数或预检失败；**3** 抓取或合并失败；**4** 质量门失败；**5** bundle 失败；**6** 归档失败（不阻断已推送的数据）；**7** 修正链路失败；**9** 数据分支推送失败（`daily_run.py`）。
@@ -137,18 +140,13 @@ bundle 的 `site/d/` 除窗口 D-1 与 D 外，还会带 D+1 … D+6 的未来�
 python scripts/validate_xmltv.py <file.xml|.xml.gz> [--dtd]
 ```
 
-## 7. 调度
+## 7. 调度（已停用）
 
-| 入口 | 时间 | 作用 |
-|---|---|---|
-| 计划任务 `cnepg-daily-0330` → `scripts/daily_run.py --slot 0330` | 每天 03:30（Asia/Shanghai） | 补全前一天（D-1）的节目单，生成 D-1 的修正版本 |
-| 计划任务 `cnepg-daily-1130` → `scripts/daily_run.py --slot 1130` | 每天 11:30 | 刷新当天（D）午后与晚间档 |
-| `.github/workflows/archive.yml` | `a` 分支有推送时；也可手动触发 | 创建日版与 `latest` Release、附带程序包、旧标签改名、滚动清理 |
-| `release-weekly.yml` / `release-monthly.yml` / `release-yearly.yml` | 北京时间每周一 00:10 / 每月 1 日 00:20 / 每年 1 月 1 日 00:30；也可手动指定日期 | 运行 `build_period_release.py` 合并周 / 月 / 年版 |
-| `release-bin.yml` | main 上 `server/**`、`rules/**` 变化时；也可手动触发 | 构建三平台 `cnepg-server` 程序包并保存 90 天 |
-| `collect.yml` | 仅手动触发 | 在 runner 上构建采集器镜像并运行完整采集（供能连通全部上游的环境使用） |
-| `ci.yml` | push 到 main、每日定时、手动 | 静态编译、单元测试、红线扫描，以及海外 runner 对各上游的连通性检查 |
+以下入口已于 2026-12-25 全部移除，不再运行：
 
-计划任务用 `scripts/register_schedule.ps1` 注册或注销（`-Unregister`）。Windows 下任务以 `pythonw.exe` 运行，避免控制台事件中断子进程。
+- 计划任务 `cnepg-daily-0330` / `cnepg-daily-1130` → `scripts/daily_run.py`（已删除；`register_schedule.ps1` 一并删除）。
+- `.github/workflows/archive.yml`（`a` 分支推送即归档）、`collect.yml`、`release-bin.yml`。
+- `release-weekly.yml` / `release-monthly.yml` / `release-yearly.yml`（周 / 月 / 年版打包）。
+- `ci.yml` 的每日兜底 cron 与上游连通性检查；CI 现在只在 push 到 main / 手动触发时跑静态编译、单元测试与红线扫描。
 
 窗口契约（运行时刻、归档窗口、采集天数、分发面、保留策略）集中在 `epg/window.json`，运行参数（缓存 TTL、代理、保留天数）集中在 `epg/ops.json`。

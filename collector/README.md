@@ -1,40 +1,39 @@
-# collector：自动化采集与归档的采集器
+# collector：采集器（本地采集与出片）
 
-一条命令完成 **fetch → merge → quality → bundle → corrections → publish**：按顺序调用仓库里的脚本（`scripts/run_pipeline.py` 的步骤表、`check_quality.py`、`build_bundle.py`、`apply_corrections.py`、`archive_release.py`），用 subprocess 在仓库根目录运行，不修改 `scripts/` 与 `epg/` 下的任何文件（`rules/` 里只有 `align` 步骤重写 `cnrtv-channel-map.tsv`）。整体设计见 [docs/architecture.md](../docs/architecture.md)，管线细节见 [docs/pipeline.md](../docs/pipeline.md)。
+一条命令完成 **fetch → merge → quality → bundle → corrections**：按顺序调用仓库里的脚本（`scripts/run_pipeline.py` 的步骤表、`check_quality.py`、`build_bundle.py`、`apply_corrections.py`），用 subprocess 在仓库根目录运行，不修改 `scripts/` 与 `epg/` 下的任何文件（`rules/` 里只有 `align` 步骤重写 `cnrtv-channel-map.tsv`）。整体设计见 [docs/architecture.md](../docs/architecture.md)，管线细节见 [docs/pipeline.md](../docs/pipeline.md)。
+
+> **2026-12-25 起公开分发已停用**：publish 阶段与 `archive_release.py` / `publish_bundle_branch.py` / `release_tags.py` / `build_period_release.py` / `daily_run.py` 均已移除，GitHub Release 与 `a` 分支链路不再存在；采集器只跑到 `dist/bundle/<D>/` 供本地服务端接入。
 
 | 文件 | 作用 |
 |---|---|
-| `collector/cli.py` | 采集器入口：编排六个阶段、统一日志、退出码、代理注入、不可达源保留旧产物、运行摘要 |
+| `collector/cli.py` | 采集器入口：编排五个阶段（fetch / merge / quality / bundle / corrections）、统一日志、退出码、代理注入、不可达源保留旧产物、运行摘要 |
 | `collector/paths.py` | 全部路径集中于此（仓库根、规则根、锚点仓库、缓存卷、产物卷）；规则根 `rules/`（`CNEPG_RULES_DIR`）只在这里定义一次，`scripts/` 经 `resolve_rules_root()` 共用 |
 | `collector/Dockerfile` | `python:3.12-slim` + playwright（chromium）+ pyyaml / jsonschema / pypinyin / pillow / lxml；入口 `python collector/cli.py` |
 | `collector/test_cli.py` | 离线单元测试（unittest，不联网） |
-| `.github/workflows/collect.yml` | 手动触发：构建镜像 → 运行采集器 → 质量门 → 发布 Release → 写 job summary |
+| `.github/workflows/` | 只保留 `ci.yml`（测试）与 `images.yml`（镜像）；`collect.yml` 与归档 / 周期发布工作流已移除 |
 
 ## 1. 直接运行（Python ≥ 3.10，仅标准库）
 
 ```bash
-python collector/cli.py                                  # D = 今天（Asia/Shanghai），全流程；没有 GITHUB_TOKEN 时发布步只打印计划
-python collector/cli.py --date <YYYY-MM-DD> --skip-fetch --skip-publish   # 只用已有 tmp/ 产物出片
-python collector/cli.py --proxy http://127.0.0.1:7897 --prune            # 代理端口可达才注入 HTTPS_PROXY/HTTP_PROXY
+python collector/cli.py                                  # D = 今天（Asia/Shanghai），全流程到本地 bundle
+python collector/cli.py --date <YYYY-MM-DD> --skip-fetch   # 只用已有 tmp/ 产物出片
+python collector/cli.py --proxy http://127.0.0.1:7897      # 代理端口可达才注入 HTTPS_PROXY/HTTP_PROXY
 python -m unittest discover -s collector -p "test_*.py"                   # 离线测试
 ```
 
 | 参数 | 说明 |
 |---|---|
-| `--date D` | D（YYYY-MM-DD），默认今天；作用于 bundle / corrections / publish 与运行摘要（抓取步总是取上游当前可得的数据） |
+| `--date D` | D（YYYY-MM-DD），默认今天；作用于 bundle / corrections 与运行摘要（抓取步总是取上游当前可得的数据） |
 | `--skip-fetch` | 跳过所有联网抓取步（cnrtv 枚举 / 解析、cntv、cnr、csztv、tvmao、exec_rules），只用已有 `tmp/` 与 `data/raw/` 出片；离线步 align 仍执行 |
-| `--skip-publish` | 不发布 Release |
-| `--prune` | 发布后把日版 release 滚动到只保留最近 7 天（`archive_release.py --prune`） |
-| `--skip-monthly` | 不往月封存追加 |
 | `--proxy URL` | 代理；默认取 `epg/ops.json` 的 `proxy`，传空串关闭。只有端口可达（TCP 2 秒内建连）才注入，否则记录后直连 |
 | `--rules-dir DIR` | 源与规则根目录（含 `rules/`、`sources/`、`schema/` 与 `upstream-*.tsv` 等映射表），默认 `rules/`。经 `CNEPG_RULES_DIR` 传给子进程，`scripts/` 下的脚本用 `collector/paths.py` 的 `resolve_rules_root()` 读同一变量 |
 | `--strict-fetch` | 任一抓取步失败即退出（默认：保留旧产物、记录后继续） |
 | `--export-xmltv` | 合并后再跑 `scripts/export_xmltv.py` 导出 `dist/guide.xml`（默认不跑：它不进归档） |
 | `--no-cache` / `--no-out` | 不与 `/cache` 同步、不复制到 `/out` |
 
-退出码（与 `scripts/daily_run.py` 一致）：**0** 成功；**2** 参数 / 预检失败；**3** 抓取或合并失败；**4** 质量门失败；**5** bundle 失败；**6** 发布失败；**7** 修正链路失败。
+退出码：**0** 成功；**2** 参数 / 预检失败；**3** 抓取或合并失败；**4** 质量门失败；**5** bundle 失败；**7** 修正链路失败。
 
-环境变量：`GITHUB_TOKEN`（发布 Release 用）、`CNEPG_REPO`（默认 `dolacmeo/cnepg`）、`CNRTINFOS_PATH`（频道名录锚点仓库，默认 `../cnrtinfos`）、`CNEPG_ROOT` / `CNEPG_RULES_DIR` / `CNEPG_CACHE_DIR` / `CNEPG_OUT_DIR`（见 `paths.py` 文件头）。
+环境变量：`CNRTINFOS_PATH`（频道名录锚点仓库，默认 `../cnrtinfos`）、`CNEPG_ROOT` / `CNEPG_RULES_DIR` / `CNEPG_CACHE_DIR` / `CNEPG_OUT_DIR`（见 `paths.py` 文件头）。
 
 依赖：采集器与管线脚本只用标准库即可运行（Python ≥ 3.10）；可选依赖（pyyaml / jsonschema / lxml / pypinyin / boto3）见仓库根的 [requirements.txt](../requirements.txt)，缺失时自动降级（规则解析与校验回退标准库子集、DTD 校验跳过、拼音首字母留空），并在输出里标明。CI 与采集器镜像统一用 3.12。
 
@@ -44,17 +43,16 @@ python -m unittest discover -s collector -p "test_*.py"                   # 离�
 |---|---|---|
 | fetch | `run_pipeline.py` 步骤表中 `crosscheck` 之前的步骤：`cnrtv_media_all.py`、`cnrtv_enumerate_regions.py`、`adapters/cnrtv_batch.py`、`align_channels.py`、`adapters/cntv_tv.py`、`adapters/cnr.py`、`adapters/csztv.py`、`adapters/tvmao_tv.py`、`exec_rules.py --feed … --force-fetch` | 记录后继续（见 §4） |
 | merge | `crosscheck_kuke31.py` → `build_unified.py`（合并出片 `site/`，含 `manifest.merge.ruleSources`）→ `build_search_index.py`（搜索索引 `site/all.json`） | 退出 3 |
-| quality | `check_quality.py`（A1–A9 硬断言） | 退出 4，不打包、不发布 |
+| quality | `check_quality.py`（A1–A9 硬断言） | 退出 4，不打包 |
 | bundle | `build_bundle.py --date D` → `dist/bundle/<D>/`（窗口 D-1 + D；`checksums.json`、`coverage.json`、`guide-d*.xml.gz`、按省子集、`release.json`） | 退出 5 |
-| corrections | `apply_corrections.py --date D`（与前一日归档比对，append-only） | 退出 7 |
-| publish | `archive_release.py --date D [--prune] [--skip-monthly]`（最新 `latest`、日版 `d<yyyymmdd>`；内部布局会先转成对外布局） | 退出 6 |
+| corrections | `apply_corrections.py --date D`（与前一日本地 bundle 比对，append-only） | 退出 7 |
 
 步骤表直接从 `scripts/run_pipeline.py` 读取（`STEPS`），新增源只改那边；读取失败时退回 `cli.py` 内的副本并在摘要里注明。
 
 ## 3. 日志、摘要与产物
 
 - 统一日志：`logs/collector-<D>.log`（采集器自己的行带 +08:00 时间戳；每个脚本的 stdout / stderr 原样追加）。
-- 运行摘要：`tmp/collector/summary-<D>.md`（给人看，GitHub Actions 直接追加进 job summary）与 `tmp/collector/run-<D>.json`（给程序读：每步状态 / 退出码 / 秒数、逐源成败、`coverage.json`、发布结果）。`tmp/` 已 gitignore。
+- 运行摘要：`tmp/collector/summary-<D>.md`（给人看，GitHub Actions 直接追加进 job summary）与 `tmp/collector/run-<D>.json`（给程序读：每步状态 / 退出码 / 秒数、逐源成败、`coverage.json`）。`tmp/` 已 gitignore。
 - 源成败状态：`tmp/collector/source-state.json` 记每个源的连续失败次数，≥2 次在摘要里标 🔴。缓存卷会带上它，跨次运行仍然有效。
 - 产物卷：启用了 `/out` 时，bundle 结束后把 `dist/bundle/<D>/`、`run-<D>.json`、`summary-<D>.md` 复制到 `/out`。
 
@@ -77,8 +75,7 @@ docker build -t cnepg-collector:local collector/
 docker run --rm \
   -v D:/Project/cnepg:/work -v D:/Project/cnrtinfos:/cnrtinfos:ro \
   -v cnepg-cache:/cache -v cnepg-out:/out \
-  -e GITHUB_TOKEN -e CNEPG_REPO=dolacmeo/cnepg \
-  cnepg-collector:local --date <YYYY-MM-DD> --prune
+  cnepg-collector:local --date <YYYY-MM-DD>
 ```
 
 - Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`：镜像里浏览器装在 `/ms-playwright`（`PLAYWRIGHT_BROWSERS_PATH`），非 root 也能用；以 root 跑时 chromium 无 `--no-sandbox` 会拒绝启动，渲染型源会记为失败，其余源不受影响。
@@ -86,14 +83,13 @@ docker run --rm \
 - 锚点仓库：脚本通过 `CNRTINFOS_PATH`（镜像内默认 `/cnrtinfos`）读频道名录 `dist/cnrtinfos.json`；
   本地没挂时按 `CNRTINFOS_CDN@CNRTINFOS_REF` 从 jsDelivr 取 `min/cnrtinfos.json`、`logos-*.json`
   （缓存 `tmp/cnrtinfos/<ref>/`），不再退出。两者都不可用才报错（退出 2）。
-  `CNRTINFOS_REF` 默认 `20261206`（日期标签不可变，别用 `latest`）；`CNRTINFOS_CDN` 置空 = 只用本地。
+  `CNRTINFOS_REF` 默认 `20261225`（2026-12-25 版，标签不可变，别用 `latest`）；`CNRTINFOS_CDN` 置空 = 只用本地。
 - 构建参数 `PIP_INDEX_URL`、`PLAYWRIGHT_DOWNLOAD_HOST`、`DEBIAN_MIRROR` 只在访问官方源很慢时使用；GitHub Actions 不传，用官方源。
 
-## 6. GitHub Actions
+## 6. GitHub Actions（已停用）
 
-- 日常链路：本机 `scripts/daily_run.py` → `scripts/publish_bundle_branch.py` 推送 `a` 分支（对外布局：`e.xml.gz`、`e.xml`、`e-1.xml.gz`、`p-<gb>.xml.gz`、`a.json`、`s.json`、`c/`、`d/`，分支里保留 `archive.yml`）→ `archive.yml` 被 push 触发，用 `archive_release.py --bundle-dir bundle` 归档到 Release。
-- `collect.yml`（`.github/workflows/collect.yml`）仅供手动触发（`workflow_dispatch`，可指定日期、是否滚动、是否只出片），供 runner 能连通全部上游的环境使用：检出 cnepg 与 cnrtinfos → 恢复缓存 → 构建 / 缓存镜像 → `docker run` 运行采集器（`GITHUB_TOKEN` 来自 `secrets.GITHUB_TOKEN`，`permissions: contents: write`）→ 把 `tmp/collector/summary-<D>.md` 写进 `$GITHUB_STEP_SUMMARY` → 上传日志与 bundle artifact（14 天）→ 保存缓存。任一非零退出码都会让 job 失败；不可达的源只在摘要里标红，不中断。
-- YAML 注意：`${{ }}` 只写在块式标量或块式映射的值里，不放进 `{}` 流式映射。
+- 原日常链路（`daily_run.py` → 推送 `a` 分支 → `archive.yml` 归档）与 `collect.yml` 手动采集工作流已于 2026-12-25 移除。
+- 现在只剩 `ci.yml`（push / 手动触发：静态编译、单测、红线扫描）与 `images.yml`（镜像）。
 
 ## 7. 镜像（GHCR / Docker Hub）
 
@@ -113,11 +109,9 @@ docker pull ghcr.io/dolacmeo/cnepg-collector:latest
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
   -v D:/Project/cnepg:/work -v D:/Project/cnrtinfos:/cnrtinfos:ro \
   -v cnepg-cache:/cache -v cnepg-out:/out \
-  -e GITHUB_TOKEN -e CNEPG_REPO=dolacmeo/cnepg \
-  ghcr.io/dolacmeo/cnepg-collector:latest --date <YYYY-MM-DD> --prune
+  ghcr.io/dolacmeo/cnepg-collector:latest --date <YYYY-MM-DD>
 ```
 
-`collect.yml` 仍用任务内构建的 `cnepg-collector:local`，不依赖发布镜像。
 
 ## 8. 规则根目录 `rules/`
 

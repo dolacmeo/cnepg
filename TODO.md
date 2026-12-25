@@ -4,12 +4,9 @@
 
 ## 定时运行与发布
 
-- 周 / 月 / 年版的首次定时运行验证：`release-weekly.yml`、`release-monthly.yml`、`release-yearly.yml` 尚未经历过一次完整的定时触发，需在首个周期结束后核对标签、资产与 `missingDays`。
-- 周 / 月版首次附带 `server-data-<起>-<止>.tar.gz` 的验证：核对体积、`manifest.serverData` 字段，以及「解压到同一父目录 → `CNEPG_BUNDLE_DIRS` 指向父目录」能否让服务端逐日发现并入库。注意日版自 E-10 起带 D+1 … D+6 未来日分片，单日 `server-data` 约为原来的 2–3 倍，周期版会相应增大。
-- Docker Hub 发布：在仓库 Secrets 配置 `DOCKERHUB_USERNAME` 与 `DOCKERHUB_TOKEN`，并确定命名空间。
-- 月版 Release 中改名前遗留文件的清理：旧标签 `archive-<YYYY-MM>` 改名为 `m<yyyymm01>` 后，Release 内改名前上传的资产需要确认已清除。
+- ~~周 / 月 / 年版定时运行验证~~：定时发布已下线（2026-12-25），相关 workflow 与脚本已移除。
+- Docker Hub 发布：在仓库 Secrets 配置 `DOCKERHUB_USERNAME` 与 `DOCKERHUB_TOKEN`，并确定命名空间（镜像发布仍保留）。
 - 采集器镜像 arm64 版本在 Actions 上的构建确认：QEMU 模拟构建耗时长，需以实际运行结果为准。
-- 按省份的节目单文件（`p-<gb>.xml.gz`）是否加入日版 Release：目前只在 `a` 分支。
 
 ## 音乐与影视元数据采集
 
@@ -20,7 +17,7 @@
 
 ## 契约与发布决策（待维护者）
 
-- `v0.2.1`（E-10 未来日分片、E-12 `Config::Default` 等）尚未打 tag / 发 Release；下次发布时由 `release-bin` 重新构建程序包，并把日版 `server-data` 按新体积（约 2–3 倍）核对一遍。
+- ~~`v0.2.1` 打 tag / 发 Release~~：公开分发已停用，`release-bin` 与 EPG Release 链路已移除；如需发布软件本身，另行走独立的 GitHub Release 流程。
 
 - `epg/window.json` 的 `faces.publishableTiers` 目前包含 `commercial` 与 `community-unlicensed`：是否移出属于发布策略变化，索引与接口（`/v1/sources`、`/v1/coverage`）已下发 `tier` / `license` 供消费方自行过滤。
 - 数据契约文档 v1.2 只新增可选字段（`faces.sourceLicense`），schema 标识仍为 `cnepg/…/v1`；若后续需要破坏性改动，按 `docs/data-contract.md` §9 末的规则升 `v2`。

@@ -5,8 +5,11 @@
   exact    规范化后与原频道名完全相同
   alias    命中别名
   synonym  同义归一后相同（新闻综合≈综合、蒙古语≈蒙语…）
-  review   仅地名+部分类别相符，需人工确认
+  review   仅地名+部分类别相符：新候选不写 channel_id，留待人工确认；沿用既有映射的行保留 id
   excluded 规范（cnrtinfos 名录）里没有这条频道
+
+匹配约束：语言必须相容（未标语言的台默认汉语，不与少数民族语言频道互配）；同分时优先沿用
+既有表里的映射，锚点扩表后不会因候选顺序变化而整片漂移。MANUAL 指向的频道若已不在锚点里会告警。
 """
 from __future__ import annotations
 
@@ -51,6 +54,7 @@ MANUAL = {
     "香港商业二台叱咤903": "crhk903.cn",
     "香港商业电台豁达864": "crhkam864.cn",
     # 新疆：三种语言台在 cnrtv 少「综合」二字
+    "乌鲁木齐维语综合广播": "wlmqwweygb.cn",   # 规范名「乌鲁木齐维吾尔语广播」，cnrtv 多「综合」
     "新疆蒙语广播": "xjmyzhgb.cn",
     "新疆哈萨克语广播": "xjhyzhgb-650000.cn",
     "新疆柯语广播": "xjkyzhgb.cn",
@@ -79,6 +83,70 @@ def canon(name):
     return s.lower(), langs, cats
 
 
+def langs_ok(st_langs, cand_langs):
+    """语言相容：未标语言的台默认汉语，不与少数民族语言频道互配；标了语言的台只认同语言。"""
+    if not st_langs:
+        return not cand_langs or cand_langs <= {"汉"}
+    if not cand_langs:
+        return st_langs <= {"汉"}
+    return st_langs == cand_langs
+
+
+def load_prev(path):
+    """既有对齐表里已确认的 eid → channel_id（沿用旧映射，避免锚点扩表后无谓漂移）。"""
+    prev = {}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+            cells = line.split("\t")
+            if len(cells) >= 4 and cells[3]:
+                prev[cells[0]] = cells[3]
+    return prev
+
+
+def index_of(channels):
+    """锚点广播频道 → 候选索引（每个 name / alias 一条，记录语言与类别归一结果）。"""
+    idx = []
+    for c in channels:
+        for raw in [c["name"], *(c.get("aliases") or [])]:
+            place, langs, cats = canon(raw)
+            idx.append({"id": c["id"], "name": c["name"], "raw": raw,
+                        "is_alias": raw != c["name"],
+                        "place": place, "langs": langs, "cats": cats})
+    return idx
+
+
+def best_candidate(st_name, idx, prev_id=None):
+    """台名 → (score, 是否沿用既有映射, evidence, 候选)；多候选同分时优先沿用 prev_id。"""
+    place, langs, cats = canon(st_name)
+    best = None
+    for cand in idx:
+        if cand["place"] != place:
+            continue
+        if not langs_ok(langs, cand["langs"]):
+            continue
+        if cand["cats"] == cats:
+            if cand["raw"] == st_name:
+                score = 4
+                ev = "alias" if cand["is_alias"] else "exact"
+            else:
+                score, ev = 3, "synonym"
+        elif cand["cats"] & cats and (cand["cats"] <= cats or cats <= cand["cats"]):
+            score, ev = 2, "synonym"
+        elif (cats == {"综合"} and cand["cats"] == {"新闻"}) or (
+                cats == {"新闻"} and cand["cats"] == {"综合"}):
+            # 旗舰台互换叫法：综合 ≈ 新闻（仅限两个集合恰好是这两者）
+            score, ev = 2, "synonym"
+        elif cand["cats"] & cats:
+            score, ev = 1, "review"
+        else:
+            continue
+        # 锚点扩表后同日多候选：同分时优先沿用既有映射，避免无谓漂移
+        rank = (score, 1 if cand["id"] == prev_id else 0)
+        if best is None or rank > (best[0], best[1]):
+            best = (score, rank[1], ev, cand)
+    return best
+
+
 def main():
     pages = json.loads(PAGES.read_text(encoding="utf-8"))
     stations = {}
@@ -97,12 +165,8 @@ def main():
     big = ANCHOR.load_registry(anchor_paths())   # 本地锚点优先；缺失时按 CNRTINFOS_REF 从 CDN 回落
     radio = [c for c in big["channels"] if c.get("mediaType") == "radio"]
     prov_of = {c["id"]: (c.get("region") or {}).get("province", "") for c in radio}
-    idx = []
-    for c in radio:
-        for raw in [c["name"], *(c.get("aliases") or [])]:
-            place, langs, cats = canon(raw)
-            idx.append({"id": c["id"], "name": c["name"], "raw": raw,
-                        "place": place, "langs": langs, "cats": cats})
+    idx = index_of(radio)
+    prev = load_prev(OUT)
     rows = []
     for st in stations.values():
         manual = MANUAL.get(st["name"])
@@ -112,34 +176,17 @@ def main():
                 rows.append([st["eid"], st["name"], st["broadcaster"], m["id"], m["name"],
                              "manual", "5", prov_of.get(m["id"], "")])
                 continue
-        place, langs, cats = canon(st["name"])
-        best = None
-        for cand in idx:
-            if cand["place"] != place:
-                continue
-            if cand["langs"] and langs and cand["langs"] != langs:
-                continue
-            if cand["cats"] == cats:
-                score = 4 if cand["raw"] == st["name"] else 3
-                ev = "exact" if score == 4 else "synonym"
-            elif cand["cats"] & cats and (cand["cats"] <= cats or cats <= cand["cats"]):
-                score, ev = 2, "synonym"
-            elif (cats == {"综合"} and cand["cats"] == {"新闻"}) or (
-                    cats == {"新闻"} and cand["cats"] == {"综合"}):
-                # 旗舰台互换叫法：综合 ≈ 新闻（仅限两个集合恰好是这两者）
-                score, ev = 2, "synonym"
-            elif cand["cats"] & cats:
-                score, ev = 1, "review"
-            else:
-                continue
-            if ev == "review" and best is not None and best[0] >= 2:
-                continue
-            if best is None or score > best[0]:
-                best = (score, ev, cand)
+            print(f"align: MANUAL 指向的频道已不在锚点里：{st['name']} → {manual}", file=sys.stderr)
+        best = best_candidate(st["name"], idx, prev.get(st["eid"]))
         if best:
-            cand = best[2]
-            rows.append([st["eid"], st["name"], st["broadcaster"], cand["id"], cand["name"],
-                         best[1], str(best[0]), prov_of.get(cand["id"], "")])
+            score, keep, ev, cand = best
+            if ev == "review" and not keep:
+                # 仅地名 + 部分类别相符：不写入 channel_id，交人工确认（build_unified 也不采信 review）
+                rows.append([st["eid"], st["name"], st["broadcaster"], "", cand["name"],
+                             "review", str(score), ""])
+            else:
+                rows.append([st["eid"], st["name"], st["broadcaster"], cand["id"], cand["name"],
+                             ev, str(score), prov_of.get(cand["id"], "")])
         else:
             rows.append([st["eid"], st["name"], st["broadcaster"], "", "", "excluded", "0", ""])
     header = ["cnrtv_eid", "cnrtv_name", "broadcaster", "channel_id", "channel_name",
@@ -148,7 +195,7 @@ def main():
                    encoding="utf-8")
     c = Counter(r[5] for r in rows)
     print("cnrtv stations:", len(rows), dict(c))
-    confirmed = [r for r in rows if r[5] in ("exact", "synonym", "manual")]
+    confirmed = [r for r in rows if r[3] and r[5] in ("exact", "alias", "synonym", "manual")]
     review = [r for r in rows if r[5] == "review"]
     print("confirmed:", len(confirmed), "| review candidates:", len(review))
     print("registry covered (confirmed):", len({r[3] for r in confirmed}), "/", len(radio))

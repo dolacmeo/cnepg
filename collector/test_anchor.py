@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE.parent))
 import anchor as A  # noqa: E402
 import paths as P  # noqa: E402
 
-REF = "20261206"
+REF = "20261225"
 REGISTRY = {"schema": "cnrtinfos/v1", "channels": [{"id": "cctv1.cn", "number": "0000000001", "name": "CCTV-1 综合"}]}
 LOGOS = {"schema": "cnrtinfos/logos/v1", "logos": {"0000000001": {"id": "cctv1.cn", "x256": "images/channels/x256/0000000001.png"}},
          "missing": ["0000000009"]}

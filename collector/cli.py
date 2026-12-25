@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cnepg 采集器：一条命令完成 fetch → merge → quality → bundle → corrections → publish。
+"""cnepg 采集器：一条命令完成 fetch → merge → quality → bundle → corrections（本地归档单元，不发布）。
 
 按顺序调用仓库里已有的脚本（subprocess，cwd = 仓库根），不改动它们：
   fetch        scripts/run_pipeline.py 步骤表中 crosscheck 之前的步骤：
@@ -8,7 +8,8 @@
   quality      scripts/check_quality.py（硬断言，任一失败 → 退出码 4）
   bundle       scripts/build_bundle.py --date D → dist/bundle/<D>/（窗口 D-1 + D，含 checksums / coverage）
   corrections  scripts/apply_corrections.py --date D（昨日回扑，append-only）
-  publish      scripts/archive_release.py --date D [--prune]（GitHub Release：日版 d<yyyymmdd>、最新 latest；周/月/年版由 release-*.yml 生成）
+
+2026-12-25 起公开分发已停用：不再调用 archive_release / publish_bundle_branch，GitHub Release 与 a 分支链路已移除。
 
 步骤表直接从 scripts/run_pipeline.py 读取（STEPS），新增源只改那边；读取失败时退回本文件内的副本。
 不可达的源：抓取步失败或产物为空时，回滚到抓取前的旧产物（来自 /cache 缓存卷或上一次运行），记入摘要后继续，
@@ -18,11 +19,10 @@
 
 用法：
   python collector/cli.py                                   # D = 今天（Asia/Shanghai），全流程
-  python collector/cli.py --date YYYY-MM-DD --skip-fetch --skip-publish
-  python collector/cli.py --proxy http://127.0.0.1:7897 --prune
-退出码（与 scripts/daily_run.py 一致）：0 成功；2 参数/预检失败；3 抓取或合并失败；4 质量门失败；
-5 bundle 失败；6 发布失败；7 修正链路失败。
-环境变量：GITHUB_TOKEN（发布）、CNEPG_REPO（默认 dolacmeo/cnepg）、CNRTINFOS_PATH、CNEPG_*（见 paths.py）。
+  python collector/cli.py --date YYYY-MM-DD --skip-fetch
+  python collector/cli.py --proxy http://127.0.0.1:7897
+退出码：0 成功；2 参数/预检失败；3 抓取或合并失败；4 质量门失败；5 bundle 失败；7 修正链路失败。
+环境变量：CNRTINFOS_PATH、CNEPG_*（见 paths.py）。
 """
 from __future__ import annotations
 
@@ -48,10 +48,9 @@ EXIT_USAGE = 2
 EXIT_FETCH = 3
 EXIT_QUALITY = 4
 EXIT_BUNDLE = 5
-EXIT_PUBLISH = 6
 EXIT_CORRECTIONS = 7
 STAGE_EXIT = {"fetch": EXIT_FETCH, "merge": EXIT_FETCH, "quality": EXIT_QUALITY,
-              "bundle": EXIT_BUNDLE, "corrections": EXIT_CORRECTIONS, "publish": EXIT_PUBLISH}
+              "bundle": EXIT_BUNDLE, "corrections": EXIT_CORRECTIONS}
 
 # scripts/run_pipeline.py 的步骤表副本：读取失败时使用（顺序与联网标记须与那边一致）
 FALLBACK_STEPS = [
@@ -100,12 +99,9 @@ def today_str(now: datetime | None = None) -> str:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    ap = argparse.ArgumentParser(prog="collector/cli.py", description="cnepg 采集器：fetch → merge → quality → bundle → corrections → publish")
-    ap.add_argument("--date", help="D（YYYY-MM-DD），默认今天（Asia/Shanghai）；作用于 bundle / corrections / publish 与运行摘要")
+    ap = argparse.ArgumentParser(prog="collector/cli.py", description="cnepg 采集器：fetch → merge → quality → bundle → corrections")
+    ap.add_argument("--date", help="D（YYYY-MM-DD），默认今天（Asia/Shanghai）；作用于 bundle / corrections 与运行摘要")
     ap.add_argument("--skip-fetch", action="store_true", help="跳过所有联网抓取步，只用已有 tmp/ 与 data/raw/ 产物出片")
-    ap.add_argument("--skip-publish", action="store_true", help="不发布 Release")
-    ap.add_argument("--prune", action="store_true", help="发布后把日版 release 滚动到只保留最近 7 天（月封存不删）")
-    ap.add_argument("--skip-monthly", action="store_true", help="兼容参数：月版改由 release-monthly.yml 的 build_period_release.py 生成，不再逐日追加")
     ap.add_argument("--proxy", default=None,
                     help="HTTP(S) 代理，如 http://127.0.0.1:7897；默认取 ops.json 的 proxy，传空串关闭。端口可达才注入 HTTPS_PROXY/HTTP_PROXY")
     ap.add_argument("--rules-dir", default=None, help="源与规则根目录（含 rules/ sources/ schema/ 与 upstream-*.tsv 等映射表），默认 rules/（环境变量 CNEPG_RULES_DIR）")
@@ -162,16 +158,10 @@ def build_plan(steps: list[tuple], args: argparse.Namespace, D: str) -> list[dic
             reason = "export-xmltv-off"
         plan.append({"phase": phase, "name": name, "script": script, "is_fetch": is_fetch,
                      "artifact": ARTIFACTS.get(name), "source": SOURCE_OF_STEP.get(name), "skip": reason})
-    extra = [
-        ("bundle", f"scripts/build_bundle.py --date {D}"),
-        ("corrections", f"scripts/apply_corrections.py --date {D}"),
-        ("publish", f"scripts/archive_release.py --date {D}"
-                    + (" --prune" if args.prune else "") + (" --skip-monthly" if args.skip_monthly else "")),
-    ]
-    reasons = {"publish": "skip-publish" if args.skip_publish else None}
-    for name, script in extra:
+    for name, script in (("bundle", f"scripts/build_bundle.py --date {D}"),
+                         ("corrections", f"scripts/apply_corrections.py --date {D}")):
         plan.append({"phase": name, "name": name, "script": script, "is_fetch": False,
-                     "artifact": None, "source": None, "skip": reasons.get(name)})
+                     "artifact": None, "source": None, "skip": None})
     return plan
 
 
@@ -190,7 +180,7 @@ def rule_feeds(plan: list[dict]) -> list[str]:
 
 # ---------- 代理 ----------
 def proxy_reachable(url: str, timeout: float = 2.0) -> bool:
-    """只做 TCP 连通判断（与 scripts/daily_run.py 一致）：能建连即视为可达。"""
+    """只做 TCP 连通判断：能建连即视为可达。"""
     try:
         u = urlparse(url)
         if not u.hostname:
@@ -227,7 +217,6 @@ def build_env(base: dict | None, proxy: dict, rules_root: Path | None) -> dict:
         env.pop(k, None)
     if proxy.get("injected"):
         env["HTTPS_PROXY"] = env["HTTP_PROXY"] = proxy["url"]
-    env.setdefault(P.ENV_REPO, P.DEFAULT_REPO)
     env["PYTHONIOENCODING"] = "utf-8"
     if rules_root is not None:
         env[P.ENV_RULES_DIR] = str(rules_root)
@@ -345,7 +334,7 @@ def execute(plan: list[dict], paths: P.Paths, log: Log, env: dict, strict_fetch:
         log.section(f"{item['phase']} / {item['name']}")
         backup = backup_artifact(paths, item["name"]) if item["phase"] == "fetch" and item["artifact"] else None
         res["cmd"] = [sys.executable, *item["script"].split()]
-        r = run_cmd(res["cmd"], paths.root, log, env, capture=(item["phase"] == "publish"))
+        r = run_cmd(res["cmd"], paths.root, log, env)
         res.update(rc=r["rc"], secs=r["secs"], status="ok" if r["rc"] == 0 else "failed", note="")
         if item["phase"] == "fetch" and item["artifact"]:
             ok, detail = artifact_ok(artifact_path(paths, item["artifact"]))
@@ -360,13 +349,6 @@ def execute(plan: list[dict], paths: P.Paths, log: Log, env: dict, strict_fetch:
             elif backup is not None and same_text_modulo_eol(backup, artifact_path(paths, item["artifact"])):
                 restore_artifact(paths, item["name"], backup)      # 内容没变：保留原文件字节（Windows 下 CRLF 不被改成 LF）
                 res["note"] = "unchanged; kept original bytes"
-        if item["phase"] == "publish" and r["stdout"]:
-            for line in reversed([l for l in r["stdout"].splitlines() if l.strip()]):
-                try:
-                    res["output"] = json.loads(line)
-                    break
-                except ValueError:
-                    continue
         log(f"       {res['status']}" + (f" rc={res['rc']}" if res["rc"] else "") + f" ({r['secs']}s)" + (f" — {res['note']}" if res["note"] else ""))
         results.append(res)
         if res["status"] == "failed" and (item["phase"] != "fetch" or strict_fetch):
@@ -512,7 +494,7 @@ def render_markdown(run: dict) -> str:
         by_ch = cov.get("bySourceChannels") or {}
         if by_ch:
             lines += ["| 来源 | 入片频道数 |", "|---|---|"] + [f"| {k} | {v} |" for k, v in by_ch.items()] + [""]
-    elif run["stage"] in ("bundle", "corrections", "publish", "ok"):
+    elif run["stage"] in ("bundle", "corrections", "ok"):
         lines += ["### 覆盖", "", "（未找到 coverage.json）", ""]
     lines += ["### 各源成败", "", "| 源 | 类型 | 状态 | 入片档数 | 频道 | 请求 hit/stale/err/offline/breaker | 连续失败 | 备注 |",
               "|---|---|---|---|---|---|---|---|"]
@@ -627,12 +609,9 @@ def main(argv: list[str] | None = None) -> int:
     D = args.date or today_str()
     started = datetime.now(TZ)
     log = Log(paths.log_file(D))
-    log(f"collector start D={D} root={paths.root} rules={paths.rules_root} repo={os.environ.get(P.ENV_REPO, P.DEFAULT_REPO)}"
-        f" token={'set' if os.environ.get(P.ENV_TOKEN) else 'missing'}")
+    log(f"collector start D={D} root={paths.root} rules={paths.rules_root}")
     proxy = resolve_proxy(args.proxy, paths.ops_json)
     log(f"proxy: {_proxy_text(proxy)}")
-    if not args.skip_publish and not os.environ.get(P.ENV_TOKEN):
-        log("warn: 未设置 GITHUB_TOKEN，archive_release.py 只会打印发布计划（dry-run）")
     env = build_env(None, proxy, paths.rules_root)
     steps, steps_source = load_steps(paths.scripts)
     log(f"steps: {len(steps)} from {steps_source}")
@@ -657,11 +636,10 @@ def main(argv: list[str] | None = None) -> int:
             coverage = json.loads(cov_p.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             coverage = {}
-    release = next((r.get("output") for r in results if r["name"] == "publish" and r.get("output")), None)
     run = {"schema": "cnepg/collector-run/v1", "D": D, "startedAt": started.isoformat(timespec="seconds"),
            "finishedAt": finished.isoformat(timespec="seconds"), "durationSec": round((finished - started).total_seconds(), 1),
            "rc": rc, "stage": stage, "stepsSource": steps_source, "proxy": proxy, "rulesRoot": str(paths.rules_root),
-           "steps": results, "sources": sources, "coverage": coverage, "release": release,
+           "steps": results, "sources": sources, "coverage": coverage,
            "log": paths.log_file(D).relative_to(paths.root).as_posix()}
     paths.state_dir.mkdir(parents=True, exist_ok=True)
     paths.run_json(D).write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -73,7 +73,7 @@ site/（或 bundle 内的 site/）
       "id": "cctv1.cn", "number": "0000000001", "name": "CCTV-1 综合",
       "mediaType": "tv", "level": "central", "province": "中央", "gb": "000000",
       "logo": "/logos/x256/0000000001.webp",
-      "logoCdn": "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206/images/channels/x256/0000000001.webp",
+      "logoCdn": "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261225/images/channels/x256/0000000001.webp",
       "now":  { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "新闻联播" },
       "next": { "s": "<ISO 8601>", "e": "<ISO 8601>", "title": "天气预报" }
     },
@@ -141,7 +141,7 @@ site/（或 bundle 内的 site/）
   "province": "中央",
   "gb": "000000",
   "logo": "/logos/x256/0000000001.webp",
-  "logoCdn": "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206/images/channels/x256/0000000001.webp",
+  "logoCdn": "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261225/images/channels/x256/0000000001.webp",
   "frequencies": [],
   "days": [
     { "date": "<YYYY-MM-DD>", "count": 34, "source": "cntv-zh" },

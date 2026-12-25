@@ -28,7 +28,7 @@ class SiteContractTests(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp(prefix="cnepg-site-"))
         # 台标：不打桩会去 CDN 取 logos-*.json；这里固定为空表 + 空的本地目录
         self._orig = (SC._PATHS, SC._LOGO_NUMBERS)
-        SC._PATHS = SimpleNamespace(logo_dir=self.tmp / "logos", cdn="", ref="20261206")
+        SC._PATHS = SimpleNamespace(logo_dir=self.tmp / "logos", cdn="", ref="20261225")
         SC._LOGO_NUMBERS = set()
         (self.tmp / "logos").mkdir(parents=True, exist_ok=True)
         self._orig_out = BU.OUT

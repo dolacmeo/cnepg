@@ -112,7 +112,7 @@ if name == "build_bundle":
     (b / "checksums.json").write_text("{}", encoding="utf-8")
     print(json.dumps({"bundle": str(b), "D": D}))
 else:
-    print(json.dumps({"step": name, "D": D, "dry_run": name == "archive_release"}))
+    print(json.dumps({"step": name, "D": D}))
 '''
 
 
@@ -125,7 +125,7 @@ def make_fake_repo(base: Path) -> Path:
     (repo / "scripts" / "run_pipeline.py").write_text(FAKE_RUN_PIPELINE, encoding="utf-8")
     (repo / "scripts" / "fake_step.py").write_text(FAKE_STEP, encoding="utf-8")
     (repo / "scripts" / "fake_rules.py").write_text(FAKE_RULES, encoding="utf-8")
-    for n in ("build_bundle.py", "apply_corrections.py", "archive_release.py"):
+    for n in ("build_bundle.py", "apply_corrections.py"):
         (repo / "scripts" / n).write_text(FAKE_TAIL, encoding="utf-8")
     anchor = base / "cnrtinfos"
     (anchor / "dist").mkdir(parents=True)
@@ -163,15 +163,15 @@ class TestArgs(unittest.TestCase):
     def test_defaults(self):
         a = cli.parse_args([])
         self.assertIsNone(a.date)
-        for flag in ("skip_fetch", "skip_publish", "prune", "skip_monthly", "strict_fetch", "export_xmltv", "no_cache", "no_out"):
+        for flag in ("skip_fetch", "strict_fetch", "export_xmltv", "no_cache", "no_out"):
             self.assertFalse(getattr(a, flag), flag)
         self.assertIsNone(a.proxy)
         self.assertIsNone(a.rules_dir)
 
     def test_flags_and_date(self):
-        a = cli.parse_args(["--date", D, "--skip-fetch", "--skip-publish", "--prune", "--proxy", "http://127.0.0.1:7897",
+        a = cli.parse_args(["--date", D, "--skip-fetch", "--proxy", "http://127.0.0.1:7897",
                             "--rules-dir", "rules", "--strict-fetch"])
-        self.assertEqual((a.date, a.skip_fetch, a.skip_publish, a.prune, a.strict_fetch), (D, True, True, True, True))
+        self.assertEqual((a.date, a.skip_fetch, a.strict_fetch), (D, True, True))
         self.assertEqual(a.proxy, "http://127.0.0.1:7897")
         self.assertEqual(a.rules_dir, "rules")
         self.assertEqual(cli.parse_args(["--proxy", ""]).proxy, "")
@@ -204,40 +204,37 @@ class TestPlan(RepoCase):
         args = cli.parse_args(["--date", D])
         plan = cli.build_plan(steps, args, D)
         names = [(p["phase"], p["name"]) for p in plan]
-        self.assertEqual(names[-3:], [("bundle", "bundle"), ("corrections", "corrections"), ("publish", "publish")])
+        self.assertEqual(names[-2:], [("bundle", "bundle"), ("corrections", "corrections")])
         phases = [p["phase"] for p in plan]
-        self.assertEqual(phases, sorted(phases, key=["fetch", "merge", "quality", "export", "bundle", "corrections", "publish"].index))
+        self.assertEqual(phases, sorted(phases, key=["fetch", "merge", "quality", "export", "bundle", "corrections"].index))
         self.assertEqual([n for ph, n in names if ph == "merge"], ["crosscheck", "build"])
-        self.assertEqual(names[-1][0], "publish")
-        self.assertIn("--date " + D, plan[-3]["script"])
-        self.assertNotIn("--prune", plan[-1]["script"])
+        self.assertEqual(names[-1][0], "corrections")
+        self.assertIn("--date " + D, plan[-2]["script"])
         self.assertFalse(any(p["skip"] for p in plan))
 
     def test_plan_skips(self):
         steps, _ = cli.load_steps(self.repo / "scripts")
-        plan = cli.build_plan(steps, cli.parse_args(["--date", D, "--skip-fetch", "--skip-publish", "--prune"]), D)
+        plan = cli.build_plan(steps, cli.parse_args(["--date", D, "--skip-fetch"]), D)
         by = {p["name"]: p for p in plan}
         self.assertEqual(by["cnrtv_media"]["skip"], "skip-fetch")
         self.assertEqual(by["cntv"]["skip"], "skip-fetch")
         self.assertEqual(by["rules"]["skip"], "skip-fetch")
         self.assertIsNone(by["align"]["skip"])          # 离线步不跳
         self.assertIsNone(by["build"]["skip"])
-        self.assertEqual(by["publish"]["skip"], "skip-publish")
-        self.assertIn("--prune", by["publish"]["script"])
         # xmltv 默认不跑；--export-xmltv 才跑
         fb = cli.build_plan(cli.FALLBACK_STEPS, cli.parse_args([]), D)
-        self.assertEqual(fb[-4]["skip"], "export-xmltv-off")
+        self.assertEqual(fb[-3]["skip"], "export-xmltv-off")
         fb2 = cli.build_plan(cli.FALLBACK_STEPS, cli.parse_args(["--export-xmltv"]), D)
-        self.assertIsNone(fb2[-4]["skip"])
+        self.assertIsNone(fb2[-3]["skip"])
         self.assertEqual(cli.rule_feeds(fb), ["rthk-hk", "tvb-hk", "mytvsuper-hk", "pts-tw", "cts-tw", "kuke31-xmltv",
                                               "gdtv-cn", "hebtv-cn", "sxrtv-cn", "ximalaya-radio"])
 
 
 class TestExitCodes(unittest.TestCase):
-    def test_stage_exit_matches_daily_run(self):
-        self.assertEqual((cli.EXIT_OK, cli.EXIT_USAGE, cli.EXIT_FETCH, cli.EXIT_QUALITY, cli.EXIT_BUNDLE, cli.EXIT_PUBLISH, cli.EXIT_CORRECTIONS),
-                         (0, 2, 3, 4, 5, 6, 7))
-        self.assertEqual(cli.STAGE_EXIT, {"fetch": 3, "merge": 3, "quality": 4, "bundle": 5, "corrections": 7, "publish": 6})
+    def test_stage_exit_codes(self):
+        self.assertEqual((cli.EXIT_OK, cli.EXIT_USAGE, cli.EXIT_FETCH, cli.EXIT_QUALITY, cli.EXIT_BUNDLE, cli.EXIT_CORRECTIONS),
+                         (0, 2, 3, 4, 5, 7))
+        self.assertEqual(cli.STAGE_EXIT, {"fetch": 3, "merge": 3, "quality": 4, "bundle": 5, "corrections": 7})
 
     def test_execute_stops_at_merge_failure(self):
         with tempfile.TemporaryDirectory() as t:
@@ -292,7 +289,6 @@ class TestProxy(unittest.TestCase):
         env = cli.build_env(base, {"injected": True, "url": "http://127.0.0.1:7897"}, None)
         self.assertEqual((env["HTTPS_PROXY"], env["HTTP_PROXY"]), ("http://127.0.0.1:7897",) * 2)
         self.assertNotIn("http_proxy", env)
-        self.assertEqual(env[P.ENV_REPO], P.DEFAULT_REPO)
         env = cli.build_env(base, {"injected": False}, Path("/r"))
         self.assertNotIn("HTTPS_PROXY", env)
         self.assertEqual(env[P.ENV_RULES_DIR], str(Path("/r")))
@@ -468,20 +464,19 @@ class TestCacheAndOut(unittest.TestCase):
 
 
 class TestMainEndToEnd(RepoCase):
-    def test_full_run_without_publish_token(self):
+    def test_full_run_local_bundle(self):
         rc = self.run_main(["--date", D])
         self.assertEqual(rc, 0, self.out.getvalue())
         run = json.loads((self.repo / "tmp" / "collector" / f"run-{D}.json").read_text(encoding="utf-8"))
         self.assertEqual(run["rc"], 0)
         self.assertEqual(run["stage"], "ok")
-        self.assertEqual([s["name"] for s in run["steps"]][-3:], ["bundle", "corrections", "publish"])
+        self.assertEqual([s["name"] for s in run["steps"]][-2:], ["bundle", "corrections"])
         self.assertEqual({s["status"] for s in run["steps"]}, {"ok"})
         srcs = {s["id"]: s for s in run["sources"]}
         self.assertEqual(srcs["cntv-zh"]["status"], "ok")
         self.assertEqual(srcs["feed-a"]["status"], "ok")
         self.assertEqual(srcs["feed-b"]["inOutput"], 7)
         self.assertEqual(run["coverage"]["attempted"], 10)
-        self.assertTrue(run["release"]["dry_run"])                     # 没有 GITHUB_TOKEN → archive_release 只打印计划
         self.assertTrue((self.repo / "tmp" / "collector" / f"summary-{D}.md").exists())
         self.assertTrue((self.repo / "logs" / f"collector-{D}.log").exists())
         self.assertTrue((self.base / "out" / "bundle" / D / "manifest.json").exists())
@@ -489,14 +484,13 @@ class TestMainEndToEnd(RepoCase):
         self.assertIn('"ok": true', self.out.getvalue())
         self.assertIn("--date " + D, (self.repo / "logs" / f"collector-{D}.log").read_text(encoding="utf-8"))
 
-    def test_skip_fetch_and_skip_publish(self):
-        rc = self.run_main(["--date", D, "--skip-fetch", "--skip-publish", "--no-cache", "--no-out"])
+    def test_skip_fetch(self):
+        rc = self.run_main(["--date", D, "--skip-fetch", "--no-cache", "--no-out"])
         self.assertEqual(rc, 0, self.out.getvalue())
         run = json.loads((self.repo / "tmp" / "collector" / f"run-{D}.json").read_text(encoding="utf-8"))
         st = {s["name"]: s["status"] for s in run["steps"]}
         self.assertEqual((st["cnrtv_media"], st["cntv"], st["rules"]), ("skipped",) * 3)
         self.assertEqual(st["align"], "ok")
-        self.assertEqual(st["publish"], "skipped")
         self.assertFalse((self.base / "cache").exists())
         self.assertFalse((self.base / "out").exists())
         self.assertFalse((self.repo / "tmp" / "cntv-tv.json").exists())
@@ -515,11 +509,11 @@ class TestMainEndToEnd(RepoCase):
 
     def test_unreachable_source_keeps_old_artifact_and_continues(self):
         # 第一轮：正常，留下旧产物；第二轮：cntv 返回 0 但写出空产物 → 回滚旧产物、记 stale、流程继续
-        self.assertEqual(self.run_main(["--date", D, "--no-out", "--skip-publish"]), 0, self.out.getvalue())
+        self.assertEqual(self.run_main(["--date", D, "--no-out"]), 0, self.out.getvalue())
         old = (self.repo / "tmp" / "cntv-tv.json").read_text(encoding="utf-8")
         # meta.generatedAt 截断到秒：隔开一秒，第二轮才一定能判出「旧产物」
         time.sleep(1.1)
-        rc = self.run_main(["--date", D, "--no-cache", "--no-out", "--skip-publish"], FAKE_CNTV="empty", FAKE_RULES_FAIL_FEED="feed-a")
+        rc = self.run_main(["--date", D, "--no-cache", "--no-out"], FAKE_CNTV="empty", FAKE_RULES_FAIL_FEED="feed-a")
         self.assertEqual(rc, 0, self.out.getvalue())
         self.assertEqual((self.repo / "tmp" / "cntv-tv.json").read_text(encoding="utf-8"), old)   # 旧产物保留
         run = json.loads((self.repo / "tmp" / "collector" / f"run-{D}.json").read_text(encoding="utf-8"))
@@ -535,7 +529,7 @@ class TestMainEndToEnd(RepoCase):
         self.assertIn("| feed-a | rule | stale |", (self.repo / "tmp" / "collector" / f"summary-{D}.md").read_text(encoding="utf-8"))
 
     def test_strict_fetch_stops_with_3(self):
-        rc = self.run_main(["--date", D, "--no-cache", "--no-out", "--skip-publish", "--strict-fetch"], FAKE_RULES_FAIL_FEED="feed-a")
+        rc = self.run_main(["--date", D, "--no-cache", "--no-out", "--strict-fetch"], FAKE_RULES_FAIL_FEED="feed-a")
         self.assertEqual(rc, 3)
         run = json.loads((self.repo / "tmp" / "collector" / f"run-{D}.json").read_text(encoding="utf-8"))
         self.assertEqual(run["stage"], "fetch")

@@ -53,12 +53,12 @@ tvmao-zh	program/CCTVPAYFEE-CCTVFXZL	发现之旅	0000000922	cndfilmdiscoverycha
 tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE33	早期教育	0000000923	cetvearlyeducation.cn	早期教育	tv	name	自动匹配
 tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE37	书画频道	0000000925	sh.cn	书画	tv	name-norm	自动匹配
 tvmao-zh	program/BAMC-ZHTCTV	中华特产	0000000927	chinesespecialitychannel.cn	中华特产	tv	name	自动匹配
-tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE17	法律服务	0000000932	flfw.cn	法律服务	tv	name	自动匹配
-tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE24	留学世界	0000000933	lxsj.cn	留学世界	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE17	法律服务	6100000900	flfw.cn	法律服务	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE24	留学世界	3300000901	lxsj.cn	留学世界	tv	name	自动匹配
 tvmao-zh	program/CCTVPAYFEE-CCTVPAYFEE25	青年学苑	0000000934	qnxy.cn	青年学苑	tv	name	自动匹配
-tvmao-zh	program/CCTVPAYFEE-DANGJIAO	全国党教	0000000935	qgdj.cn	全国党教	tv	name	自动匹配
-tvmao-zh	program/CCTVPAYFEE-PHOTOGRAPHY-CHANNEL	摄影频道	0000000936	sypd.cn	摄影频道	tv	name	自动匹配
-tvmao-zh	program/CCTVPAYFEE-YOUERJIAOYU	幼儿教育	0000000937	yejy.cn	幼儿教育	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-DANGJIAO	全国党教	0000000037	qgdj.cn	全国党教	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-PHOTOGRAPHY-CHANNEL	摄影频道	5200000901	sypd.cn	摄影频道	tv	name	自动匹配
+tvmao-zh	program/CCTVPAYFEE-YOUERJIAOYU	幼儿教育	3200000901	yejy.cn	幼儿教育	tv	name	自动匹配
 tvmao-zh	program_satellite/BTV1	北京卫视	1100000001	beijingsatellitetv.cn	北京卫视	tv	name	自动匹配
 tvmao-zh	program/BTV-BTV2	北京文艺频道	1100000002	brtvartschannel.cn	北京文艺频道	tv	name	自动匹配
 tvmao-zh	program/BTV-BTV3	北京体育休闲频道	1100000003	bjtyxxpd.cn	北京体育休闲频道	tv	name	自动匹配
@@ -638,7 +638,7 @@ tvmao-zh	program/SCGYTV-SCGYTV1	广元综合频道	5108000001	gyzhpd.cn	广元�
 tvmao-zh	program/SUININGTV-UININGTV1	遂宁综合频道	5109000001	snzhpd.cn	遂宁综合频道	tv	name	自动匹配
 tvmao-zh	program/LESHANTV-LESHANTV1	乐山新闻综合	5111000001	lsxwzhpd-511100.cn	乐山新闻综合频道	tv	name-norm	自动匹配
 tvmao-zh	program/SCNCTV-SCNCTV1	南充综合频道	5113000001	nczhpd.cn	南充综合频道	tv	name	自动匹配
-tvmao-zh	program/MSTV-MSTV1	眉山综合频道	5114000001	mszhpdpd.cn	眉山综合频道）频道	tv	contain	自动匹配 0.853（需复核）
+tvmao-zh	program/MSTV-MSTV1	眉山综合频道	5114000001	mszhpdpd.cn	眉山综合频道	tv	contain	自动匹配 0.853（需复核）
 tvmao-zh	program/SCYBTV-SCYBTV1	宜宾新闻综合频道	5115000001	ybxwzhpd.cn	宜宾新闻综合频道	tv	name	自动匹配
 tvmao-zh	program/YAANTV-YAANTV1	雅安新闻综合频道	5118000001	yaxwzhpd.cn	雅安新闻综合频道	tv	name	自动匹配
 tvmao-zh	program/YAANTV-YAANTV3	雅安文化生活频道	5118000002	yawhshpd.cn	雅安文化生活频道	tv	name	自动匹配

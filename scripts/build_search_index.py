@@ -5,7 +5,7 @@
   facets  = mediaType|level|gb
   aliases = 空格连接
   pinyin  = 拼音首字母（无拼音库时留空串，前端用名称/别名的首字母兜底）
-目标 <400KB；覆盖 cnrtinfos 全部 2,124 条，无论有无节目。
+目标 <500KB；覆盖 cnrtinfos 全部 4,540 条（2026-12-25 版），无论有无节目。
 """
 from __future__ import annotations
 

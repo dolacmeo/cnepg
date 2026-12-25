@@ -48,7 +48,7 @@ CNEPG_BUNDLE_DIRS=../dist/bundle CNEPG_DATA_DIR=./data ./target/release/cnepg-se
 | CNEPG_LISTEN | 127.0.0.1:8080 | 监听地址 |
 | CNEPG_DATA_DIR | ./data | SQLite（`cnepg.db`）与远端下载目录（`downloads/`） |
 | CNEPG_BUNDLE_DIRS | （空） | 本地 bundle 目录，冒号分隔；每项可以是 bundle 目录本身（含 manifest.json）或其父目录 |
-| CNEPG_BUNDLE_URLS | （空） | 远端 bundle 归档（`.tar.gz` / `.tgz` / `.tar`）URL，`;` 分隔；下载解压到 `<data>/downloads/` 后接入。可用任一日版 Release 的 `server-data-<yyyymmdd>.tar.gz` |
+| CNEPG_BUNDLE_URLS | （空） | 远端 bundle 归档（`.tar.gz` / `.tgz` / `.tar`）URL，`;` 分隔；下载解压到 `<data>/downloads/` 后接入。公开 Release 已下线，需自行托管或指向本机手工产出的 `server-data-<yyyymmdd>.tar.gz` |
 | CNEPG_REFRESH_SECS | 3600 | 周期性重新扫描 / 拉取的间隔；0 关闭 |
 | CNEPG_CACHE_TTL_SECS | 300 | 列表类接口的服务端缓存 TTL 与 `max-age` |
 | CNEPG_NOW_NEXT_TTL_SECS | 15 | `/v1/now-next` 的服务端缓存 TTL 与 `max-age` |
@@ -204,7 +204,7 @@ async fn main() -> anyhow::Result<()> {
 要点：
 
 - `build_router` 返回的 `axum::Router` 已 `with_state`，可直接 `merge` / `nest` 进宿主应用；宿主必须与 `cnepg-server` 使用同一个 axum **0.8** 版本，否则 `Router` 类型不兼容。
-- `ingest_all` 只读 bundle 目录；`CNEPG_BACKUP_BUNDLES`（默认开）会把校验通过的 bundle 复制到 `<data_dir>/bundles/<D>/`。`ingest::ingest_bundle(&ctx, &dir, force)` 可只入库单个目录，`ingest::discover_bundle_dirs(&root)` 可自己发现 `<root>/<D>/`（周期版 `server-data-<起>-<止>.tar.gz` 解压后就是这种结构）。
+- `ingest_all` 只读 bundle 目录；`CNEPG_BACKUP_BUNDLES`（默认开）会把校验通过的 bundle 复制到 `<data_dir>/bundles/<D>/`。`ingest::ingest_bundle(&ctx, &dir, force)` 可只入库单个目录，`ingest::discover_bundle_dirs(&root)` 可自己发现 `<root>/<D>/`（把多日 `server-data` 归档解压到同一父目录就是这种结构）。
 - 升级库版本后 `store::Store::open` 会按 `PRAGMA user_version` + `schema_migrations` 自动迁移（只加列 / 加表，不改语义）。
 - `Config` 实现了 `Default`（默认值即 §3 表格里的取值）；嵌入方请用 `Config { 要改的字段…, ..Config::default() }` 构造，crate 新增字段不会在编译期破坏调用方（`from_env()` 的未设置项同样取 `Default`）。
 - 公开入口：`Config`、`Clock`、`AppCtx`（`cfg` / `store` / `cache` / `clock`）、`build_context`、`build_router`、`openapi_doc`、`ingest::{ingest_all, ingest_bundle, discover_bundle_dirs, IngestReport, BundleLine, Outcome}`、`store::{Store, ChannelFilter}`。`api` / `model` / `search` 等模块也 `pub`，但只承诺上述入口的稳定性；crate 版本号随这些入口的变更递增。

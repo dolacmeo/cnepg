@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """cnrtinfos 锚点的取用：本地检出优先，缺失时按 `CNRTINFOS_REF` 从 `CNRTINFOS_CDN` 取。
 
-为什么要这一层：cnrtinfos 从 20261206 起把 `dist/` 与 `images/` 作为自包含产物按日期标签发布到
-jsDelivr（`@<ref>/full|min/`），所以「频道名录」不再只能来自一份本地检出。取用时遵守三条：
+为什么要这一层：cnrtinfos 从 20261206 起把 `dist/` 与 `images/` 作为自包含产物按不可变标签发布到
+jsDelivr（`@<ref>/full|min/`；早期标签为日期，当前 Release `20261225` 为内容哈希），所以「频道名录」
+不再只能来自一份本地检出。取用时遵守三条：
 
   1. `CNRTINFOS_PATH`（本地检出）永远优先——离线、可审计，采集与构建的默认路径不变；
   2. 本地缺失才走 CDN，并落盘到 `<仓库根>/tmp/cnrtinfos/<ref>/`（tmp/ 已 gitignore），带 TTL 复用；
-  3. 地址一律用**标签**拼，不读产物里的 `version.json.base`——那份文件在日期标签上仍指向 `@latest`，
+  3. 地址一律用**不可变标签**拼，不读产物里的 `version.json.base`——那份文件在标签上仍指向 `@latest`，
      照它拼会随发布漂移（20261206 实测如此）。
 
 环境变量（都可用 `Paths` 字段覆盖，见 paths.py）：
   CNRTINFOS_PATH      本地检出目录（其下 `dist/cnrtinfos.json`）
-  CNRTINFOS_REF       产物标签，默认 20261206；构建链路必须用日期标签，`latest` 只适合只读展示
+  CNRTINFOS_REF       产物标签，默认 20261225（2026-12-25 版）；构建链路必须用不可变标签，`latest` 只适合只读展示
   CNRTINFOS_CDN       CDN 基址，默认 https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos；置空则关闭回落
   CNRTINFOS_TTL_HOURS 远端产物缓存时长（小时），默认 12（jsDelivr 分支缓存同量级）
 """

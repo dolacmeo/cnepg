@@ -1,9 +1,12 @@
-# CNEPG · 中国广播电视 EPG：可部署服务端 + 自动化采集与归档
+# CNEPG · 中国广播电视 EPG：可部署服务端 + 采集与归档
+
+> **2026-12-25 起已停止定时采集与公开分发**：每日计划任务、GitHub Actions 的归档 / 周月年打包与 `collect` 工作流均已移除，
+> GitHub Release 与 `a` 分支上的历史节目单已清除。仓库保留频道名录锚点、对齐工具、采集器与服务端代码，供本地手工运行与嵌入使用。
 
 cnepg 以 [cnrtinfos](https://github.com/dolacmeo/cnrtinfos) 的频道名录为规范锚点，采集中国内地与港澳台的电视、广播节目单，整理为统一的数据契约，并对外提供可部署的查询服务。项目由两条路线组成，二者只通过数据契约（[docs/data-contract.md](docs/data-contract.md)）耦合：
 
 - **路线一 · 可部署服务端（Rust）**：内置接入（ingest）、SQLite 存储与缓存，只消费归一化后的节目单数据，对外提供 REST `/v1`、OpenAPI 3.1 文档与 MCP；不含任何源与抓取规则。
-- **路线二 · 自动化采集与归档**：采集器按 `rules/` 中的源登记与抓取规则取数，经按档合并、质量门打包为日版 bundle，归档到 GitHub Release，并通过 `a` 分支经 jsDelivr 分发。新增或替换一个源只改 YAML，不改代码。
+- **路线二 · 采集与归档（已停止公开分发）**：采集器按 `rules/` 中的源登记与抓取规则取数，经按档合并、质量门打包为日版 bundle。新增或替换一个源只改 YAML，不改代码。
 
 整体设计见 [docs/architecture.md](docs/architecture.md)。
 
@@ -13,18 +16,15 @@ cnepg 以 [cnrtinfos](https://github.com/dolacmeo/cnrtinfos) 的频道名录为�
 rules/（源登记 sources/*.yaml · 抓取规则 rules/*.yaml · JSON Schema · 映射表，纯数据）
         │
         ▼
-collector/cli.py（采集器）fetch → merge → quality（A1–A9 硬断言）→ bundle → corrections → publish
+collector/cli.py（采集器）fetch → merge → quality（A1–A9 硬断言）→ bundle → corrections
         │   出片：site/（契约分片 d/ · ch/ · index.json · all.json 搜索索引）
         │   dist/bundle/<D>/  内部布局：manifest.json · coverage.json · checksums.json · corrections.json
         │                       guide-d0|d1.xml.gz · guide-<gb>.xml.gz · site/（窗口内分片）
         ▼
-scripts/publish_bundle_branch.py   转成对外布局，推送到 a 分支 ──▶ jsDelivr  cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/
-        │  push
-        ▼
-.github/workflows/archive.yml      归档到 GitHub Release：latest（固定地址）· d<yyyymmdd> · w<周一> · m<1 日> · y<0101>
+（公开分发已停用：publish / a 分支 / GitHub Release 归档环节已移除）
         │
         ▼
-server/ ingest                      从本地目录 / 挂载卷 / 归档包 URL 拉取 bundle，核对 checksums.json 后入库
+server/ ingest                      从本地目录 / 挂载卷拉取 bundle，核对 checksums.json 后入库
         │
         ▼
 store（SQLite）+ cache（LRU、ETag）──▶ REST /v1（OpenAPI 3.1）· MCP /mcp（6 个工具）
@@ -43,16 +43,7 @@ docker compose -f server/docker-compose.yml up -d --build
 curl -s http://127.0.0.1:8080/v1/health        # 返回 200 即就绪；接口文档在 /openapi.json
 ```
 
-本机没有 bundle 时，用 `CNEPG_BUNDLE_URLS` 指向任一日版 Release 里的归档包（内部布局），服务端启动时下载、校验并入库：
-
-```bash
-docker run -d --name cnepg-server -p 127.0.0.1:8080:8080 -v cnepg-data:/data \
-  -e CNEPG_BUNDLE_URLS=https://github.com/dolacmeo/cnepg/releases/download/d<yyyymmdd>/server-data-<yyyymmdd>.tar.gz \
-  ghcr.io/dolacmeo/cnepg-server:latest
-curl -s http://127.0.0.1:8080/v1/health
-```
-
-不用 Docker 时可直接运行日版 Release 附带的程序包，见下文「独立运行程序包」。全部环境变量见 [server/README.md](server/README.md)；把服务端嵌进自己的进程时见该文档 §10。
+公开发布的归档包已随历史 Release 一并下线（2026-12-25）；服务端现在只接入手工产出的 `dist/bundle/<D>/`（内部布局），或用 `CNEPG_BUNDLE_DIRS` 指向本地目录。没有程序包时可从源码构建（`cargo build --release`）。全部环境变量见 [server/README.md](server/README.md)；把服务端嵌进自己的进程时见该文档 §10。
 
 ### 采集器
 
@@ -63,20 +54,20 @@ docker build -t cnepg-collector:local collector/          # python:3.12-slim + c
 
 # 离线试跑：只用已有产物出片
 docker run --rm -v /path/to/cnepg:/work -v /path/to/cnrtinfos:/cnrtinfos:ro \
-  -v cnepg-cache:/cache -v cnepg-out:/out cnepg-collector:local --skip-fetch --skip-publish
+  -v cnepg-cache:/cache -v cnepg-out:/out cnepg-collector:local --skip-fetch
 
-# 正式采集并归档到 GitHub Release
+# 正式采集（只出本地 bundle；不再发布）
 docker run --rm -v /path/to/cnepg:/work -v /path/to/cnrtinfos:/cnrtinfos:ro \
-  -v cnepg-cache:/cache -v cnepg-out:/out -e GITHUB_TOKEN -e CNEPG_REPO=dolacmeo/cnepg cnepg-collector:local --prune
+  -v cnepg-cache:/cache -v cnepg-out:/out cnepg-collector:local
 ```
 
 Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`。全部参数、退出码与各阶段说明见 [collector/README.md](collector/README.md)。
 
-日常运行由本机计划任务驱动：`scripts/daily_run.py` 每天两轮（03:30 补全前一天、11:30 刷新当天），产出 bundle 后推送 `a` 分支，GitHub Actions 收到推送后归档；采集器镜像也可在能连通各上游的网络环境里通过 `collect.yml` 手动触发。调度细节见 [docs/pipeline.md](docs/pipeline.md)。
+定时链路已停用：Daily 计划任务（`scripts/daily_run.py`）、推送 `a` 分支与 GitHub Actions 归档 / 周月年打包 / `collect` 工作流均已移除。采集器仍可手工运行到 bundle，供本地服务端接入；历史链路说明保留在 [docs/pipeline.md](docs/pipeline.md)，仅作存档。
 
-## 获取数据
+## 获取数据（已停用）
 
-分发只用 **GitHub Release + jsDelivr**。所有 XMLTV 在发布前均经 [XMLTV 官方 DTD](https://github.com/XMLTV/xmltv/blob/master/xmltv.dtd) 校验；每个 Release 带 `checksums.json`（除它本身外每个资产的 sha256），`a` 分支上的文件与分支内的 `checksums.json` 核对。
+公开发布已于 2026-12-25 下线：历史 Release 与 `a` 分支已删除，下列标签、地址与资产仅描述曾经的布局。所有 XMLTV 在发布前均经 [XMLTV 官方 DTD](https://github.com/XMLTV/xmltv/blob/master/xmltv.dtd) 校验；每个 Release 带 `checksums.json`（除它本身外每个资产的 sha256）。
 
 ### 标签体系
 
@@ -90,19 +81,17 @@ Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`。全部参数、退
 | 月 | `m<yyyymmdd>`，日期为当月 1 日 | 1 日至月末 | 最近 12 个 | 同周版 |
 | 年 | `y<yyyymmdd>`，日期为当年 1 月 1 日 | 1 月 1 日至 12 月 31 日 | 长期 | `e-<起>-<止>.xml.gz`、`index.json`（该年 12 个月版 Release 的标签、资产名与 sha256）、`checksums.json`；不打包全年明细 |
 
-下载地址：`https://github.com/dolacmeo/cnepg/releases/download/<标签>/<资产>`。
+原下载地址 `https://github.com/dolacmeo/cnepg/releases/download/<标签>/<资产>` 与下列固定地址均已失效（Release 与 `a` 分支已删除）：
 
-固定地址（始终指向 `latest`）：
+- ~~https://github.com/dolacmeo/cnepg/releases/latest/download/e.xml.gz~~
+- ~~https://cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/e.xml.gz~~
+- ~~https://cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/a.json~~
 
-- https://github.com/dolacmeo/cnepg/releases/latest/download/e.xml.gz
-- https://cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/e.xml.gz
-- https://cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/a.json
-
-周 / 月 / 年版由 `scripts/build_period_release.py` 从周期内的日版合并而成：每个日期取覆盖它的最新日版（优先 `d<次日>`），同频道同日整日取自同一份日版，按「日期 → 频道 → 开始时间」排列，合并结果经 XMLTV DTD 校验；周期内缺少日版时照常生成，并在 `manifest.json` 的 `missingDays` 标注。日版过期后，节目单仍可从周 / 月 / 年版的 `e-*.xml.gz` 取得。
+周 / 月 / 年版由 `scripts/build_period_release.py`（已移除）从周期内的日版合并而成：每个日期取覆盖它的最新日版（优先 `d<次日>`），同频道同日整日取自同一份日版，按「日期 → 频道 → 开始时间」排列，合并结果经 XMLTV DTD 校验；周期内缺少日版时照常生成，并在 `manifest.json` 的 `missingDays` 标注。日版过期后，节目单仍可从周 / 月 / 年版的 `e-*.xml.gz` 取得。
 
 周 / 月版另附 `server-data-<起>-<止>.tar.gz`（内部布局）：把周期内各日版的 `server-data-<yyyymmdd>.tar.gz` 原样并入一个归档，顶层目录各为 `<D>/`。解压到同一父目录后 `CNEPG_BUNDLE_DIRS` 指向父目录，服务端即可逐日发现并入库，用于冷启动与迁移。
 
-### `a` 分支与 jsDelivr
+### `a` 分支与 jsDelivr（已停用，分支已删除）
 
 `a` 分支由采集器每次运行后以单提交强制推送，只存放对外布局的数据文件；经 jsDelivr 访问的地址为 `https://cdn.jsdelivr.net/gh/dolacmeo/cnepg@a/<路径>`。jsDelivr 缓存约 12 小时，单文件上限 20 MB。
 
@@ -117,15 +106,15 @@ Linux / CI 上加 `--user "$(id -u):$(id -g)" -e HOME=/tmp`。全部参数、退
 | `d/<date>/<id>.json` | 单频道单日节目单，字段见 [docs/data-contract.md](docs/data-contract.md) |
 | `coverage.json` · `manifest.json` · `corrections.json` · `checksums.json` | 覆盖率 · 元数据（D、窗口、来源）· 修正记录 · 分支文件校验和 |
 
-内部布局（`dist/bundle/<D>/`：`guide-d0.xml.gz`、`site/ch`、`site/d` 等）是服务端读取的格式，随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布；`site/d` 除窗口 D-1 与 D 外还带 D+1 … D+6 的未来日分片（E-10，`manifest.futureDays` 列出日期，不进归档窗口与 coverage）。周 / 月版另以 `server-data-<起>-<止>.tar.gz` 提供多日的内部布局（各日版原样并入）。推送 `a` 分支时由 `scripts/publish_bundle_branch.py` 转换成上表的对外布局。
+内部布局（`dist/bundle/<D>/`：`guide-d0.xml.gz`、`site/ch`、`site/d` 等）是服务端读取的格式，原先随日版 Release 以 `server-data-<yyyymmdd>.tar.gz` 发布；`site/d` 除窗口 D-1 与 D 外还带 D+1 … D+6 的未来日分片（E-10，`manifest.futureDays` 列出日期，不进归档窗口与 coverage）。推送 `a` 分支时由 `scripts/publish_bundle_branch.py`（已移除）转换成上表的对外布局。
 
-## 独立运行程序包
+## 独立运行程序包（已停用）
 
-每个日版 Release（`d<yyyymmdd>`）与 `latest` 都附带可单独运行的程序包，不依赖 Docker，也不依赖采集器：
+原先每个日版 Release（`d<yyyymmdd>`）与 `latest` 都附带可单独运行的程序包；Release 已删除，以下内容仅作历史说明。程序包不依赖 Docker，也不依赖采集器：
 
 | 资产 | 内容 |
 |---|---|
-| `cnepg-server-<os>-<arch>.zip` | Rust 服务端二进制（`linux-x86_64` 静态链接 musl、`windows-x86_64`、`macos-aarch64`）+ `RUN.txt`。`release-bin.yml` 在 main 上 `server/**`、`rules/**` 变化时构建并保存 90 天；`archive.yml` 归档时取最近一次构建的产物，没有时在归档任务内构建 Linux 版 |
+| `cnepg-server-<os>-<arch>.zip` | Rust 服务端二进制（`linux-x86_64` 静态链接 musl、`windows-x86_64`、`macos-aarch64`）+ `RUN.txt`。原先由 `release-bin.yml` 构建并随归档附带（两个工作流均已移除） |
 | `rules.zip` | 仓库 `rules/` 目录：源登记 `sources/*.yaml`、抓取规则 `rules/*.yaml`、JSON Schema、映射表 `*.tsv`。服务端不读取它，供采集器与人工核对使用 |
 | `server-data-<yyyymmdd>.tar.gz` | 内部布局数据，顶层目录 `<D>/`（`site/index.json`、`site/ch`、`site/d`、`guide-*.xml.gz`、`manifest.json`、`checksums.json`），与 `dist/bundle/<D>/` 同构；服务端接入时按 `checksums.json` 校验 |
 
@@ -166,10 +155,10 @@ MCP 工具与 REST 一一对应，共 6 个：`search_channels`、`get_channel`�
 
 | 路径 | 说明 |
 |---|---|
-| `collector/` | 采集器：`cli.py` 一条命令跑完 fetch → merge → quality → bundle → corrections → publish；`paths.py` 集中定义路径；`Dockerfile`；离线单测 |
+| `collector/` | 采集器：`cli.py` 一条命令跑完 fetch → merge → quality → bundle → corrections；`paths.py` 集中定义路径；`Dockerfile`；离线单测 |
 | `server/` | Rust 服务端：`src/`（api、mcp、store、ingest、cache 等）、`openapi.yaml` / `openapi.json`、`Dockerfile`、`docker-compose.yml`、集成测试 `tests/`；同 crate 的 `cnepg_server` 库可进程内嵌入（见 [server/README.md](server/README.md) §10） |
 | `rules/` | 源与规则（纯数据）：源登记 `sources/<feed>.yaml`、抓取规则 `rules/<feed>.yaml`、JSON Schema `schema/`、映射表 `upstream-*.tsv`、频道对齐表 `cnrtv-channel-map.tsv`；可用 `CNEPG_RULES_DIR` 改根目录 |
-| `scripts/` | Python 规则引擎与管线（采集器的实现）：`run_pipeline.py`、`exec_rules.py`、`build_unified.py`、`check_quality.py`、`build_bundle.py`、`apply_corrections.py`、`publish_bundle_branch.py`、`archive_release.py`、`release_tags.py`、`build_period_release.py`、`daily_run.py`、`adapters/` |
+| `scripts/` | Python 规则引擎与管线（采集器的实现）：`run_pipeline.py`、`exec_rules.py`、`build_unified.py`、`check_quality.py`、`build_bundle.py`、`apply_corrections.py`、`adapters/`；发布与调度脚本（`publish_bundle_branch.py`、`archive_release.py`、`release_tags.py`、`build_period_release.py`、`daily_run.py`）已移除 |
 | `epg/` | 运行配置：窗口契约 `window.json`（含分发面的 `publishableTiers`）、运行参数 `ops.json`；按省覆盖账目与未覆盖清单 |
 | `docs/` | 架构、管线、数据契约、来源策略、MCP、采集设计、资源额度 |
 | `data/` | 规则源原始抓取 `raw/<feed>/`、同档冲突台账 `conflicts/`、源间对拍 `crosscheck/`；源探测输出 `probe/` 只在本机保留，不入库 |
@@ -202,6 +191,7 @@ MCP 工具与 REST 一一对应，共 6 个：`search_channels`、`get_channel`�
 ## 关联项目
 
 - [cnrtinfos](https://github.com/dolacmeo/cnrtinfos) —— 频道 / ID / 台标 / 频率名录的数据锚点（`dist/cnrtinfos.json`，CC BY 4.0）。节目单的采集、归档与接口都在本仓库。
-  自 20261206 起它把产物按日期标签发布到 jsDelivr（`https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261206/min/`），
+  自 20261206 起它把产物按不可变标签发布到 jsDelivr（`https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos@20261225/min/`；
+  早期标签为日期，当前 Release `20261225` 为内容哈希），
   本仓库的锚点取用见 [collector/anchor.py](collector/anchor.py)：本地检出优先，缺失时按 `CNRTINFOS_REF` 从 CDN 回落；
   频道数据里的 `logoCdn` 就是该标签下 `images/channels/x256/<台号>.webp` 的绝对地址。

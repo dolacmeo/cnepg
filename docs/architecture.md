@@ -1,13 +1,16 @@
 # 架构
 
-本文描述 cnepg 的现行设计：两条路线及其边界、数据流、源与规则的组织方式、标签与分发、服务端的组成，以及明确不做的事。操作层面的细节见 [pipeline.md](pipeline.md)、[collector/README.md](../collector/README.md) 与 [server/README.md](../server/README.md)。
+本文描述 cnepg 的现行设计：两条路线及其边界、数据流、源与规则的组织方式、服务端的组成，以及明确不做的事。操作层面的细节见 [pipeline.md](pipeline.md)、[collector/README.md](../collector/README.md) 与 [server/README.md](../server/README.md)。
+
+> **2026-12-25 起定时采集与公开分发已停用**：每日计划任务、`a` 分支、GitHub Release 归档与周月年打包均已移除；
+> 第 2、5 节里带「发布 / 分发 / Release」的说明仅作历史存档。采集器与服务端代码保留，可本地手工运行。
 
 ## 1. 两条路线与职责边界
 
-| | 路线一：可部署服务端 | 路线二：自动化采集与归档 |
+| | 路线一：可部署服务端 | 路线二：采集与归档（公开分发已停用） |
 |---|---|---|
-| 形态 | Rust crate：二进制打包为 Docker 镜像与三平台可运行程序包；库 `cnepg_server` 也可进程内嵌入（MCP 为可选 feature） | 命令行采集器 + Docker 镜像 + GitHub Actions 工作流 |
-| 职责 | 接入、存储、缓存、长期备份；REST 接口、OpenAPI 文档与 MCP | 按源与规则抓取、合并、质检、打包，归档到 GitHub Release 并分发 |
+| 形态 | Rust crate：二进制打包为 Docker 镜像与三平台可运行程序包；库 `cnepg_server` 也可进程内嵌入（MCP 为可选 feature） | 命令行采集器 + Docker 镜像 |
+| 职责 | 接入、存储、缓存、长期备份；REST 接口、OpenAPI 文档与 MCP | 按源与规则抓取、合并、质检、打包为本地 bundle（不再公开分发） |
 | 数据关系 | **只消费**归一化后的节目单数据（bundle），不直接抓源 | 产出 `cnepg/programmes/v1` 等契约分片与 bundle |
 | 源与规则 | 不含。源与规则是数据，不进服务端 | 源登记 `rules/sources/<feed>.yaml` 与抓取规则 `rules/rules/<feed>.yaml`；新增或替换一个源只改 YAML |
 
@@ -20,9 +23,9 @@ cnepg/
   collector/            采集器：cli.py（fetch → merge → quality → bundle → corrections → publish）、paths.py、Dockerfile
   server/               服务端（cargo workspace 成员）：src/{api,mcp,store,ingest,cache}（`mcp` 为可选 feature）、openapi.yaml、Dockerfile、docker-compose.yml、tests/
   rules/                源与规则（纯数据）：sources/、rules/、schema/、upstream-*.tsv、cnrtv-channel-map.tsv
-  scripts/              Python 规则引擎与管线（采集器的实现）、Release 归档脚本、探测与对拍脚本
+  scripts/              Python 规则引擎与管线（采集器的实现）、探测与对拍脚本
   epg/                  运行配置：window.json（窗口与分发面）、ops.json（缓存、代理等运行参数）
-  .github/workflows/    archive.yml、release-*.yml、images.yml、collect.yml、ci.yml
+  .github/workflows/    images.yml、ci.yml（EPG 归档 / 周期发布 / collect 已移除）
   docs/                 本文档及其余说明
 ```
 
@@ -36,10 +39,10 @@ rules/（源登记 · 抓取规则 · Schema · 映射表）
          规则源 data/raw/<feed>/<D>.json      dist/bundle/<D>/（内部布局）      推送 a 分支（对外布局）
          适配器源 tmp/*.json                   质量门 A1–A9                       │
                                                                                ▼
-本机计划任务 daily_run.py ──▶ publish_bundle_branch.py ──▶ a 分支 ──▶ jsDelivr
+（已移除）本机计划任务 daily_run.py ──▶ publish_bundle_branch.py ──▶ a 分支 ──▶ jsDelivr
                                                                                │ push
                                                                                ▼
-                                                               archive.yml ──▶ GitHub Release（latest · d · w · m · y）
+                                                               （已移除）archive.yml ──▶ GitHub Release（latest · d · w · m · y）
                                                                                │
 服务端  ingest ◀── 本地目录 / 挂载卷 / 归档包 URL ─────────────────────────────┘
         │ 核对 checksums.json 后入库
@@ -47,7 +50,9 @@ rules/（源登记 · 抓取规则 · Schema · 映射表）
 store（SQLite）+ cache（LRU、ETag）──▶ REST /v1 · OpenAPI · MCP /mcp
 ```
 
-抓取在本机进行（部分上游只有国内网络可达），GitHub Actions 只负责归档；采集器镜像也可以在能连通全部上游的环境里通过 `collect.yml` 运行。
+抓取与出片原在本机进行（部分上游只有国内网络可达），GitHub Actions 只负责归档；这条自动链路已于 2026-12-25 停用，现在只保留手工运行。
+
+数据流图中的 `publish`、`a` 分支、`archive.yml` 与 Release 环节均已移除；`fetch → merge → quality → bundle → corrections` 仍可手工执行。
 
 与本图相关的三处补充：① `build_unified.py` 出片后会跑 `build_search_index.py` 生成 `site/all.json`，搜索索引随 bundle 与 `a` 分支的 `s.json` 分发；② 根 `site/` 与 bundle 内的 `site/` 用 `scripts/site_common.py` 拼装同一套契约字段（见 [data-contract.md](data-contract.md) §2）；③ 服务端既可以起进程，也可以把 `cnepg_server` 当库嵌入（`build_context` → `ingest::ingest_all` → `store` / `build_router`，见 [server/README.md](../server/README.md) §10）。
 
@@ -74,7 +79,7 @@ store（SQLite）+ cache（LRU、ETag）──▶ REST /v1 · OpenAPI · MCP /mc
 | 本地检出 | `CNRTINFOS_PATH` 指向的目录存在 `dist/cnrtinfos.json` | 默认 `../cnrtinfos`；离线、可审计，采集与构建的首选 |
 | jsDelivr 产物 | 本地缺失且 `CNRTINFOS_CDN` 非空 | `<cdn>@<CNRTINFOS_REF>/min/`，缓存到 `tmp/cnrtinfos/<ref>/`（带 TTL 与 `meta.json`） |
 
-地址一律用**日期标签**拼（默认 `CNRTINFOS_REF=20261206`），不读产物里的 `version.json.base`——那份文件在日期标签上
+地址一律用**不可变标签**拼（默认 `CNRTINFOS_REF=20261225`，2026-12-25 版），不读产物里的 `version.json.base`——那份文件在标签上
 仍写着 `@latest`，照它拼会随发布漂移。频道数据因此同时带 `logo`（站点内相对路径，本地已镜像时才有）与
 `logoCdn`（该标签下 `images/channels/x256/<台号>.webp` 的绝对地址），消费方优先用后者。
 
@@ -98,9 +103,11 @@ store（SQLite）+ cache（LRU、ETag）──▶ REST /v1 · OpenAPI · MCP /mc
 
 合并的原则：不插值、不补造节目；同一起点多源标题不同时记入 `data/conflicts/<D>.tsv`，不静默择一。步骤表、产物布局、质量门断言与调度见 [pipeline.md](pipeline.md)。
 
-## 5. 标签体系与保留策略
+## 5. 标签体系与保留策略（已停用，存档）
 
-Release 标签由 `scripts/release_tags.py` 定义，日期一律 `yyyymmdd`（Asia/Shanghai）：
+> 2026-12-25 起不再发布 Release；历史 Release 已删除。本节仅记录曾经的标签布局。
+
+Release 标签由 `scripts/release_tags.py` 定义（脚本已移除），日期一律 `yyyymmdd`（Asia/Shanghai）：
 
 | 类型 | 标签 | 标签日期 | 覆盖范围 | 保留 |
 |---|---|---|---|---|

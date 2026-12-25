@@ -12,7 +12,7 @@ rules/：rules/、sources/、schema/ 子目录，以及 upstream-*.tsv、cnrtv-c
   CNEPG_OPS_JSON     运行参数（proxy 等），默认 <仓库根>/epg/ops.json
   CNEPG_WINDOW_JSON  归档窗口契约，默认 <仓库根>/epg/window.json
   CNRTINFOS_PATH     频道名录锚点仓库（现有脚本已识别的同名变量），默认 <仓库根>/../cnrtinfos
-  CNRTINFOS_REF      cnrtinfos 产物标签（默认 20261206）；构建链路用日期标签，不用 latest
+  CNRTINFOS_REF      cnrtinfos 产物标签（默认 20261225，2026-12-25 版）；构建链路锁不可变标签，不用 latest
   CNRTINFOS_CDN      cnrtinfos 的 jsDelivr 基址；本地锚点缺失时回落到它，置空则关闭回落
   CNRTINFOS_TTL_HOURS 远端锚点缓存时长（小时），默认 12
   CNEPG_CACHE_DIR    tmp 缓存卷，默认 /cache（存在才启用）
@@ -37,14 +37,11 @@ ENV_ANCHOR = "CNRTINFOS_PATH"
 ENV_REF = "CNRTINFOS_REF"
 ENV_CDN = "CNRTINFOS_CDN"
 ENV_TTL = "CNRTINFOS_TTL_HOURS"
-ENV_REPO = "CNEPG_REPO"
-ENV_TOKEN = "GITHUB_TOKEN"
-DEFAULT_REPO = "dolacmeo/cnepg"
 DEFAULT_CACHE_DIR = "/cache"
 DEFAULT_OUT_DIR = "/out"
 DEFAULT_RULES_DIRNAME = "rules"   # 「源与规则根目录」的默认目录名
 DEFAULT_CDN = "https://cdn.jsdelivr.net/gh/dolacmeo/cnrtinfos"
-DEFAULT_REF = "20261206"          # cnrtinfos 首个正式版（日期即版本号）；构建链路锁标签，不用 latest
+DEFAULT_REF = "20261225"          # cnrtinfos 当前 Release（2026-12-25，内容哈希标签；早期标签为日期）；构建链路锁标签，不用 latest
 DEFAULT_TTL_HOURS = 12.0
 
 

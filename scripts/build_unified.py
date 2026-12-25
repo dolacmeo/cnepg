@@ -101,7 +101,7 @@ def load_map():
     out = {}
     for line in rows:
         parts = line.split("\t")
-        if len(parts) < 8 or parts[5] not in ("exact", "synonym", "manual") or not parts[3]:
+        if len(parts) < 8 or parts[5] not in ("exact", "alias", "synonym", "manual") or not parts[3]:
             continue
         eid, cid = parts[0], parts[3]
         # 一个频道可能对应多个 eid，保留第一个
